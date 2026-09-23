@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>专利第二意见</title>
+<style>
+:root{color-scheme:light;--canvas:#f5f7f9;--paper:#fff;--ink:#172b46;--body:#334358;--muted:#637085;--line:#e4e9ef;--faint:#f5f7fa;--accent:#305d83;--accent-soft:#eaf0f6;--warning:#845522;--warning-soft:#f7f0e5;--danger:#8e4343;--serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","SimSun",serif;--sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--canvas);color:var(--body);font:16px/1.95 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:#d5e2f0;color:var(--ink)}
+button,a,textarea{font:inherit;touch-action:manipulation}
+a{color:var(--accent);text-underline-offset:4px}button{cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+button:disabled{opacity:.5;cursor:default}
+p{margin:0 0 16px;overflow-wrap:anywhere}
+h1,h2,h3{color:var(--ink);text-wrap:balance}
+h1{font:600 34px/1.45 var(--serif);margin:0}
+h2{font:600 23px/1.6 var(--serif);margin:0}
+h3{font-size:17px;line-height:1.75;margin:0 0 10px;font-weight:600}
+.skip{position:absolute;top:-100px;left:20px;background:var(--paper);padding:10px;z-index:10}.skip:focus{top:10px}
+.masthead{background:var(--paper)}
+.masthead-inner{max-width:1376px;margin:auto;padding:19px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.brand-mark{width:29px;height:32px;flex-shrink:0}
+.brand-name{font-size:18px;font-weight:600;letter-spacing:.04em;line-height:1.4}
+.brand-en{font:10px/1.5 var(--sans);letter-spacing:.1em;color:var(--muted);margin-top:3px}
+.edition{font-size:12px;color:var(--muted)}
+.wrap{max-width:1344px;margin:0 auto;padding:0 32px}
+.toolbar{position:sticky;top:0;z-index:3;background:var(--canvas);display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:70px}
+.nav{display:flex;gap:24px;overflow:auto;white-space:nowrap;scrollbar-width:thin;scrollbar-color:#bac7d4 transparent}
+.nav a{font-size:13px;text-decoration:none;color:var(--muted);padding:20px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a[aria-current="location"]{color:var(--ink);border-bottom-color:var(--ink)}
+.nav span{font-variant-numeric:tabular-nums;margin-right:5px;color:var(--muted)}
+.print-button{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;border:1px solid #bfccd9;background:var(--paper);color:var(--ink);border-radius:8px;padding:7px 13px;font-size:12px;min-height:38px}
+.print-button svg{width:16px;height:16px}.print-button:hover{background:var(--accent-soft);border-color:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:36px;align-items:start;padding:22px 0 48px}
+.report-paper{min-width:0;background:var(--paper);border-radius:16px}
+.report-header{padding:44px 48px 26px}
+.report-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.origin-label{flex-shrink:0;color:var(--warning);background:var(--warning-soft);border-radius:6px;padding:3px 9px;font-size:11px;margin-top:8px}
+.case-title{font-size:17px;margin:12px 0 24px;color:var(--body);line-height:1.7}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin:0;font-size:12px}
+.meta>div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px}
+.meta dt{color:var(--muted)}.meta dd{margin:0;color:var(--body);overflow-wrap:anywhere}
+.section{padding:36px 48px 40px;scroll-margin-top:85px}
+.section+.section{padding-top:44px}
+.section-head{display:flex;align-items:baseline;gap:13px;margin-bottom:24px}
+.section-number{font:18px/1 var(--serif);color:var(--muted)}
+.section-note,.subtle{font-size:13px;color:var(--muted);line-height:1.9}
+.section-note{margin-top:-11px;margin-bottom:21px}
+.review-summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;font-size:13px;margin:0 0 20px}
+.review-summary strong{font-weight:600;color:var(--ink)}.review-summary span{color:var(--muted)}
+.summary{font-size:16px;line-height:2.05;text-align:justify}
+.subheading{font-size:14px;font-weight:600;color:var(--ink);margin:30px 0 8px}
+.limitations-list{padding:0;margin:0;list-style:none;counter-reset:limit}
+.limitations-list li{position:relative;padding:18px 0 18px 32px;counter-increment:limit;font-size:15px;line-height:2}
+.limitations-list li:last-child{border-bottom:0;padding-bottom:0}
+.limitations-list li:before{content:counter(limit,decimal-leading-zero);position:absolute;left:0;top:20px;font:12px/1.7 var(--sans);font-variant-numeric:tabular-nums;color:var(--muted)}
+.limitations-list p{margin-bottom:6px}
+.citations{display:flex;gap:5px 13px;flex-wrap:wrap;margin:10px 0 2px}
+.cite{background:none;border:0;padding:3px 0;color:var(--accent);font:13px/1.8 var(--sans);text-align:left;max-width:100%;text-decoration:underline;text-decoration-color:#bdcad8;text-underline-offset:4px}
+.cite:hover{color:var(--ink);background:var(--accent-soft)}.cite-number{font-variant-numeric:tabular-nums;margin-right:4px}
+.finding{margin:24px 0 34px}.finding:first-child{margin-top:0}.finding:last-child{margin-bottom:0}
+.finding-heading{display:flex;gap:13px;align-items:flex-start;margin-bottom:16px}
+.finding-number{color:var(--accent);font-size:12px;font-weight:600;line-height:2.3;flex-shrink:0}
+.finding-heading h3{margin:0}
+.tags{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:12px}
+.tag{padding:2px 9px;background:var(--warning-soft);color:var(--warning);border-radius:6px}
+.tag.question{background:var(--accent-soft);color:var(--accent)}.tag.confirmed_issue{background:#f8ebeb;color:var(--danger)}
+.priority{color:var(--muted);font-size:11px}
+.finding-body{padding-top:2px}
+.opinion-row{display:grid;grid-template-columns:78px minmax(0,1fr);gap:18px;padding:18px 0;font-size:15px;line-height:2}
+.opinion-row>p{font-size:13px;color:var(--muted);margin:1px 0 0}.opinion-row div>p:last-child{margin-bottom:0}
+.question-row{background:var(--faint);padding:22px;margin-top:18px;border-radius:12px}.question-row>p{color:var(--ink);font-weight:600}
+details{font-size:13px;color:var(--muted);margin:17px 0}
+summary{cursor:pointer;color:var(--accent);padding:3px 0;width:fit-content}
+blockquote{margin:13px 0;padding:0 0 0 14px;border-left:1px solid #aebccd;color:var(--body);line-height:1.9;overflow-wrap:anywhere}
+.empty{padding:22px;background:var(--faint);border-radius:12px}
+.empty strong{display:block;font-size:16px;font-weight:500;color:var(--ink);margin-bottom:7px}.empty p{margin:0;font-size:13px;color:var(--muted)}
+.mapping{padding:32px 0;border-top:1px solid var(--line)}.mapping:first-child{padding-top:0;border-top:0}.mapping:last-child{padding-bottom:0}
+.mapping>.subtle{font-size:14px;color:var(--body);line-height:1.95}
+.basis{font-size:12px;color:var(--muted);margin-bottom:8px}
+.location-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+.location-table th{width:132px;text-align:left;font-size:13px;font-weight:500;color:var(--muted)}
+.location-table th,.location-table td{vertical-align:top;padding:13px 0;border:0}
+.location-table th{padding-right:20px}
+.location-table tr+tr th,.location-table tr+tr td{border-top:1px solid var(--line)}
+.location-table td p{margin:0;font-size:14px}.location-table .citations{margin-top:5px}
+.label{display:block;font-size:12px;font-weight:600;color:var(--ink);margin:21px 0 9px}
+textarea{resize:vertical;display:block;width:100%;min-height:310px;border:1px solid #b5c3d2;border-radius:12px;padding:20px 22px;background:#fcfdfe;color:var(--body);font:15px/2 var(--sans);caret-color:var(--accent)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.button{background:var(--ink);border:1px solid var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;font-size:12px;min-height:40px}
+.button:hover{background:#2b486c}.button.secondary{background:var(--paper);color:var(--ink);border-color:#b5c3d2}.button.secondary:hover{background:var(--accent-soft)}
+.status-message{font-size:12px;min-height:23px;color:var(--accent);margin:9px 0 0}
+.checks{margin:22px 0}
+.check{display:grid;grid-template-columns:195px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.check-title{display:flex;gap:10px;justify-content:space-between;align-items:baseline;font-size:12px}
+.check-title strong{font-weight:500;color:var(--ink)}.check-state{white-space:nowrap;color:var(--muted);font-size:11px}
+.check p{font-size:13px;color:var(--muted);line-height:1.9;margin:0}
+.provenance{padding-top:20px;margin-top:24px;border-top:1px solid var(--line);overflow-wrap:anywhere}.provenance p{margin:0 0 8px}
+.scope-warning{background:var(--warning-soft);color:var(--warning);padding:14px 16px;border-radius:10px;font-size:13px}
+.source{position:sticky;top:92px;min-width:0;scroll-margin-top:86px}
+.source-head{padding:0 0 15px}
+.source-head h2{font:600 16px/1.6 var(--sans);margin:0 0 6px}.source-head p{margin:0;font-size:12px;color:var(--muted)}
+.source-body{position:relative;max-height:calc(100vh - 252px);min-height:250px;overflow:auto;padding:0 12px 16px;scrollbar-width:thin;scrollbar-color:#adbdce var(--canvas)}
+.document-heading{position:sticky;top:0;background:var(--canvas);z-index:1;border-bottom:1px solid var(--line);padding:14px 0 12px;margin:0 0 9px}
+.document-heading strong{display:block;color:var(--ink);font-size:13px;font-weight:500}
+.document-heading span{display:block;color:var(--muted);font-size:11px;font-weight:400;overflow-wrap:anywhere}
+.source-block{padding:13px 10px;margin:4px -7px;border-radius:10px;transition:background .18s ease-out}
+.source-block.selected{background:var(--accent-soft)}
+.block-id{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px;line-height:1.6;margin-bottom:5px;font-variant-numeric:tabular-nums}
+.block-id code{font:10px/1.6 Consolas,monospace}
+.source-text{font-size:14px;line-height:2;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.source-block mark{background:#f2dbaa;color:var(--ink);padding:1px 0}
+.source-footer{font-size:11px;color:var(--muted);padding:12px 0;line-height:1.8}
+.source-hint{padding-top:8px;color:var(--muted);font-size:11px;line-height:1.85}
+.reference-list{padding-left:25px;font-size:12px;line-height:1.8}.reference-list li{padding:6px 0;break-inside:avoid}
+.reference-list strong{font-weight:500}.reference-list p{margin:5px 0 0}.reference-list code{font:11px Consolas,monospace}
+.reference-title{font-size:13px}
+.report-end{display:flex;justify-content:space-between;gap:16px;margin:0 46px;padding:21px 0 26px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+footer{border-top:1px solid #d1d9e3;padding:22px 0 35px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:24px}
+.noscript{padding:30px;color:var(--danger)}
+@media(min-width:1600px){.wrap,.masthead-inner{max-width:1456px}.layout{grid-template-columns:minmax(0,1fr) 350px;gap:36px}.report-header,.section{padding-left:56px;padding-right:56px}}
+@media(max-width:1100px){.wrap{padding:0 24px}.layout{grid-template-columns:minmax(0,1fr) 285px;gap:20px}.report-header,.section{padding-left:30px;padding-right:30px}.report-end{margin-inline:30px}.check{grid-template-columns:1fr;gap:5px}.check-title{justify-content:flex-start;gap:14px}.meta{grid-template-columns:1fr;gap:7px}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.source{position:relative;top:0;margin:8px 0}.source-body{max-height:65vh}.toolbar{gap:12px}.nav{gap:18px}.nav a{font-size:12px}.nav span{display:none}.report-header,.section{padding-left:38px;padding-right:38px}.meta{grid-template-columns:1fr 1fr}.source-hint{display:none}.report-end{margin-inline:38px}}
+@media(max-width:560px){
+ body{font-size:14px}.masthead-inner{padding:15px 20px}.brand-name{font-size:16px}.brand-en{font-size:9px}.edition{font-size:10px}
+ .wrap{padding:0 12px}.toolbar{align-items:stretch;gap:12px;min-height:60px}.nav{gap:18px;flex:1;min-width:0}.nav a{padding:19px 0}
+ .print-button{align-self:center;padding:7px 9px;font-size:11px;min-height:34px}.print-button svg{display:none}
+ .layout{padding-top:16px;gap:24px}.report-paper{border-radius:12px}.report-header{padding:28px 23px 22px}.report-title-row{display:block}h1{font-size:28px}
+ .origin-label{display:inline-block;margin:13px 0 0}.case-title{font-size:16px;margin:13px 0 20px}.meta{grid-template-columns:1fr;gap:6px}
+ .section{padding:28px 23px 30px}.section+.section{padding-top:34px}.section-head{gap:9px;margin-bottom:22px}h2{font-size:21px}.section-number{font-size:16px}.summary{font-size:15px;line-height:2}
+ .limitations-list li{padding-left:27px;font-size:14px}.finding-heading{gap:9px}.finding-heading h3{font-size:17px}
+ .opinion-row{grid-template-columns:1fr;gap:8px;font-size:14px}.opinion-row>p{font-size:13px;color:var(--ink)}.question-row{padding:18px}
+ .location-table th{width:95px;font-size:12px;padding-right:14px}.location-table th,.location-table td{padding-block:12px}
+ textarea{padding:16px;font-size:14px}.button{font-size:11px;padding:8px 11px}.report-end{margin-inline:23px;font-size:10px}
+ footer{display:block;padding-inline:8px}footer span{display:block;margin-bottom:8px}.source{margin-inline:8px}.cite{padding:4px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@page{size:A4;margin:18mm 17mm 19mm;@bottom-right{content:counter(page);font-family:sans-serif;font-size:9pt;color:#637085}}
+@media print{
+ html{scroll-behavior:auto}body{background:white;font-size:10.5pt;line-height:1.8;color:#202b37}
+ .toolbar,.source,.skip,textarea,.actions,.status-message,footer,.edition,.reference-toggle,#edit-hint,#communication>.label,.finding details{display:none!important}
+ .masthead{border:0}.masthead-inner{padding:0 0 5mm}.brand-mark{width:21px;height:25px}.brand-name{font-size:12pt}.brand-en{font-size:7pt}
+ .wrap{max-width:none;padding:0}.layout{display:block;padding:0}.report-paper{border-radius:0;border-top:1.2pt solid #172b46}
+ .report-header{padding:8mm 0 7mm}.report-title-row{display:flex}.origin-label{font-size:8pt;margin-top:2mm;background:none;border:0;padding-right:0}h1{font-size:23pt}
+ .case-title{font-size:13pt;margin:3mm 0 5mm}.meta{grid-template-columns:1fr 1fr;font-size:9pt;gap:2mm 5mm}
+ .section,.section+.section{padding:7mm 0;break-inside:auto}.section-head{break-after:avoid;margin-bottom:4mm}h2{font-size:15pt}.section-number{font-size:12pt}
+ h3{font-size:11pt;break-after:avoid}.summary{font-size:10.5pt;line-height:1.9}.subtle,.section-note{font-size:9pt}.section-note{break-after:avoid}
+ p{orphans:3;widows:3}.review-summary{font-size:9pt}.subheading{break-after:avoid}.limitations-list li{font-size:10pt;padding-top:3mm;padding-bottom:3mm}
+ .limitations-list li:before{top:4mm}.citations{gap:3mm}.cite{font-size:8pt;line-height:1.6;color:#305d83;border:0;padding:0}
+ .finding{break-inside:auto;margin:0 0 7mm}.finding-heading{break-after:avoid}.tags{font-size:9pt}.tag{background:none;border:1px solid #bca37e}
+ .opinion-row{grid-template-columns:19mm minmax(0,1fr);font-size:10pt;padding:3.5mm 0;gap:4mm}.opinion-row>p{font-size:9pt}
+ .question-row{background:none;border-radius:0;padding:3.5mm 0;border-block:1px solid #c9d1db}
+ details{font-size:9pt}details>summary{display:none}details::details-content{content-visibility:visible;display:block}
+ blockquote{break-inside:avoid}.mapping{padding:5mm 0;break-inside:avoid}.mapping>.subtle{font-size:9pt;line-height:1.9}.location-table{font-size:9pt}.location-table th{width:31mm;font-size:9pt}.location-table td p{font-size:9pt}
+ .location-table tr{break-inside:avoid}.location-table th,.location-table td{padding:2.5mm}.check{grid-template-columns:55mm minmax(0,1fr);gap:4mm;padding:3mm 0;break-inside:avoid}
+ .check-title,.check p{font-size:9pt}.check-state{font-size:8pt}.provenance{font-size:8pt}
+ .print-communication{white-space:pre-wrap;overflow-wrap:anywhere;font-size:10pt;line-height:1.85}
+ .reference-list{font-size:8.5pt}.reference-list code{font-size:8pt}.report-end{margin:0;padding:5mm 0;font-size:8pt}
+ .source-hint{display:none}.empty{background:none}.scope-warning{background:none;border:1px solid #bca37e}
+}
+@media screen{.print-communication{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到复核意见</a>
+<header class="masthead"><div class="masthead-inner">
+ <div class="brand"><svg class="brand-mark" viewBox="0 0 29 32" fill="none" aria-hidden="true"><path d="M3 1h23v30H3zM10 8v16M19 8v16" stroke="currentColor" stroke-width="1.5"/><path d="M7 8h6M16 8h6M7 24h6M16 24h6" stroke="currentColor" stroke-width="1.5"/></svg><div><div class="brand-name">专利第二意见</div><div class="brand-en">PATENT SECOND OPINION</div></div></div><span class="edition">审阅报告 · Alpha</span>
+</div></header>
+<div class="wrap">
+<div class="toolbar">
+ <nav class="nav" aria-label="报告章节"><a href="#overview" aria-current="location"><span>01</span>稿件解读</a><a href="#findings"><span>02</span>复核发现</a><a href="#mapping"><span>03</span>技术对照</a><a href="#communication"><span>04</span>沟通清单</a><a href="#scope"><span>05</span>复核范围</a></nav>
+ <button type="button" class="print-button" id="print-report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 8V3h10v5M6 17H3V9h18v8h-3M7 14h10v7H7zM17 11h1"/></svg><span>打印 / PDF</span></button>
+</div>
+<div class="layout">
+<main id="main" class="report-paper">
+<header class="report-header"><div class="report-title-row"><h1>申请稿复核报告</h1><span id="origin-label" class="origin-label"></span></div><p class="case-title" id="case-title"></p><dl class="meta" id="meta"></dl></header>
+<section class="section" id="overview"><div class="section-head"><span class="section-number">一</span><h2>稿件解读</h2></div><p class="review-summary"><strong id="finding-count"></strong><span>具体意见见第二节；复核边界见第五节。</span></p><div id="overview-content"></div></section>
+<section class="section" id="findings"><div class="section-head"><span class="section-number">二</span><h2>复核发现与建议确认事项</h2></div><div id="findings-content"></div></section>
+<section class="section" id="mapping"><div class="section-head"><span class="section-number">三</span><h2>技术要点与记载位置</h2></div><p class="section-note">记载位置帮助核对表达；出现在说明书中，本身不等于已被权利要求覆盖。</p><div id="mapping-content"></div></section>
+<section class="section" id="communication"><div class="section-head"><span class="section-number">四</span><h2>代理师沟通清单</h2></div><p class="section-note" id="edit-hint">清单来自上方发现，可调整语气与取舍。编辑仅保留在当前页面；请复制、导出或打印保存。</p><label for="notes" class="label">可编辑的沟通清单</label><textarea id="notes" aria-describedby="edit-hint"></textarea><div class="print-communication" id="print-notes"></div><div class="actions"><button type="button" class="button" id="copy-notes">复制清单</button><button type="button" class="button secondary" id="download-notes">导出编辑后的清单</button><button type="button" class="button secondary" id="download-report">下载原始报告 Markdown</button></div><p id="action-status" class="status-message" role="status" aria-live="polite"></p></section>
+<section class="section" id="scope"><div class="section-head"><span class="section-number">五</span><h2>复核范围与依据</h2></div><div id="scope-content"></div><details id="reference-details"><summary class="reference-toggle">查看全部引用索引</summary><h3 class="reference-title">引用索引</h3><p class="subtle">编号对应正文引文。同一段落可能包含不同引文；打印版保留此索引以便核对。</p><ol class="reference-list" id="reference-list"></ol></details></section>
+<div class="report-end"><span>专利第二意见</span><span>基于本次材料的复核建议</span></div>
+</main>
+<aside class="source" id="source" aria-label="可核对的原文"><div class="source-head"><h2>材料原文</h2><p>点击正文引用，查看对应段落与上下文。</p></div><div class="source-body" id="source-body" tabindex="0" aria-label="原文段落，可滚动"></div><div class="source-footer" id="source-status" role="status" aria-live="polite">原文来自本次固定版本的抽取文本。</div><p class="source-hint">原文定位用于核对依据。引文存在，本身不代表复核推理正确。</p></aside>
+</div>
+<footer><span>专利第二意见 · 让沟通有据可依</span><span>请结合原始材料与专业判断使用本报告。</span></footer>
+</div>
+<noscript><p class="noscript">此交互报告需要 JavaScript。也可直接阅读同目录下的 report.md。</p></noscript>
+<script type="application/json" id="report-data">__PSO_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("report-data").textContent);
+const bundle=data.bundle,review=data.review,validation=data.validation;
+const $=function(id){return document.getElementById(id);};
+const el=function(tag,text,className){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;};
+const stateLabels={confirmed_issue:"确认问题",risk:"疑似风险",question:"策略确认",performed:"已执行",limited:"部分执行",not_performed:"未执行"};
+const checkLabels={claim_reading:"权利要求理解",technical_alignment:"技术材料对照",internal_consistency:"文本内部一致性",figures:"附图核对",prior_art:"现有技术检索",legal_opinion:"最终法律意见"};
+const priorityLabels={high:"优先讨论",medium:"常规关注",low:"补充确认"};
+const provenanceLabels={ai:"AI 复核",human:"人工复核",ai_with_human_review:"AI 与人工复核"};
+const locationLabels={independent_claim:"独立权利要求",dependent_claim:"从属权利要求",description:"说明书"};
+const sourceIndex=new Map(),references=new Map();
+let selected=null;
+function paragraph(parent,text,className){parent.append(el("p",text,className));}
+function goToEvidence(item){
+ const target=sourceIndex.get(item.block_id);if(!target)return;
+ if(selected){selected.node.classList.remove("selected");selected.textNode.textContent=selected.text;}
+ target.node.classList.add("selected");
+ const start=target.text.indexOf(item.quote);
+ target.textNode.replaceChildren(document.createTextNode(target.text.slice(0,start)),el("mark",item.quote),document.createTextNode(target.text.slice(start+item.quote.length)));
+ selected=target;
+ const body=$("source-body"),mark=target.textNode.querySelector("mark");
+ const headerHeight=target.heading.getBoundingClientRect().height;
+ body.scrollTop+=mark.getBoundingClientRect().top-body.getBoundingClientRect().top-headerHeight-14;
+ if(window.matchMedia("(max-width:900px)").matches)$("source").scrollIntoView({block:"start"});
+ $("source-status").textContent="已定位 "+target.label+"（"+item.block_id+"）；高亮为逐字引文。";
+}
+function evidence(items){
+ const row=el("div",undefined,"citations");
+ items.forEach(function(item){
+  const target=sourceIndex.get(item.block_id),key=JSON.stringify([item.block_id,item.quote]);
+  if(!references.has(key))references.set(key,{number:references.size+1,item:item,source:target});
+  const ref=references.get(key),button=el("button",undefined,"cite");button.type="button";
+  button.append(el("span","["+ref.number+"]","cite-number"),document.createTextNode(target.label));
+  button.title=item.block_id+"：「"+item.quote+"」";button.setAttribute("aria-label","核对 "+target.label+"，"+item.block_id+"："+item.quote);
+  button.addEventListener("click",function(){goToEvidence(item);});row.append(button);
+ });return row;
+}
+document.title=bundle.case.title+" · 专利第二意见";
+$("case-title").textContent=bundle.case.title;
+$("finding-count").textContent=review.findings.length?"本轮提出 "+review.findings.length+" 项沟通发现":"本轮未形成需沟通的发现";
+$("origin-label").textContent=bundle.case.origin==="synthetic"?"合成教学案例":"用户提供材料";
+const metaItems=[["复核对象","中国 · 发明专利申请稿"],["程序阶段",bundle.case.stage==="pre-filing"?"提交前草稿":"程序阶段未确认"],["意见来源",provenanceLabels[review.provenance.reviewer_kind]],["材料建立",bundle.created_at.slice(0,10)]];
+metaItems.forEach(function(item){const pair=el("div");pair.append(el("dt",item[0]),el("dd",item[1]));$("meta").append(pair);});
+const technicalCount=bundle.documents.filter(function(doc){return doc.role!=="application_draft";}).length;
+let technicalNumber=0;
+bundle.documents.forEach(function(doc){
+ const role=doc.role==="application_draft"?"申请稿":"技术材料";if(doc.role!=="application_draft")technicalNumber++;
+ const label=role+(role==="技术材料"&&technicalCount>1?" "+technicalNumber:"");
+ const heading=el("h3",undefined,"document-heading");heading.append(el("strong",label),el("span",doc.filename));$("source-body").append(heading);
+ doc.blocks.forEach(function(block,index){
+  const node=el("div",undefined,"source-block"),id=el("span",undefined,"block-id");
+  id.append(el("span","第 "+(index+1)+" 段"),el("code",block.id));node.append(id);
+  const textNode=el("p",block.text,"source-text");node.append(textNode);
+  sourceIndex.set(block.id,{node:node,textNode:textNode,text:block.text,label:label+" · 第"+(index+1)+"段",filename:doc.filename,heading:heading});
+  $("source-body").append(node);
+ });
+});
+paragraph($("overview-content"),review.overview.summary,"summary");
+if(review.overview.key_limitations.length)paragraph($("overview-content"),"关键限定与理解要点","subheading");
+const keyLimits=el("ol",undefined,"limitations-list");
+review.overview.key_limitations.forEach(function(item){const li=el("li");paragraph(li,item.text);li.append(evidence(item.evidence));keyLimits.append(li);});
+$("overview-content").append(keyLimits);
+if(!review.findings.length){
+ const empty=el("div",undefined,"empty");empty.append(el("strong","本轮未形成需沟通的发现"));
+ paragraph(empty,"这不等于通过全部检查或可以提交。请继续查看材料范围和未执行事项。");$("findings-content").append(empty);
+}
+function opinionRow(label,text,className){
+ const row=el("div",undefined,"opinion-row"+(className?" "+className:"")),content=el("div");
+ paragraph(content,text);paragraph(row,label);row.append(content);return{row:row,content:content};
+}
+review.findings.forEach(function(f){
+ const card=el("article",undefined,"finding"),tags=el("div",undefined,"tags");
+ tags.append(el("span",stateLabels[f.status],"tag "+f.status),el("span",priorityLabels[f.priority],"priority"));
+ const heading=el("div",undefined,"finding-heading");heading.append(el("span",f.id,"finding-number"),el("h3",f.title));card.append(tags,heading);
+ const body=el("div",undefined,"finding-body"),observation=opinionRow("观察",f.observation);observation.content.append(evidence(f.evidence));body.append(observation.row);
+ body.append(opinionRow("可能影响",f.impact).row,opinionRow("合理解释",f.alternative_explanation).row);
+ const details=el("details");details.append(el("summary","展开逐字依据"));
+ f.evidence.forEach(function(item){details.append(el("blockquote",sourceIndex.get(item.block_id).label+"（"+item.block_id+"）：「"+item.quote+"」"));});
+ body.append(details,opinionRow("建议确认",f.question,"question-row").row);card.append(body);$("findings-content").append(card);
+});
+review.technical_map.forEach(function(point){
+ const card=el("article",undefined,"mapping");card.append(el("h3",point.point));
+ paragraph(card,point.basis==="technical_material"?"依据：技术材料":"依据：仅申请稿，原始技术目标未确认","basis");card.append(evidence(point.source_evidence));
+ const table=el("table",undefined,"location-table");table.setAttribute("aria-label",point.point+"的记载位置");const tbody=el("tbody");
+ point.locations.forEach(function(location){
+  const row=el("tr"),head=el("th",locationLabels[location.kind]);head.scope="row";const cell=el("td");
+  paragraph(cell,location.label);cell.append(evidence(location.evidence));row.append(head,cell);tbody.append(row);
+ });
+ if(point.locations.length){table.append(tbody);card.append(table);}
+ paragraph(card,point.note,"subtle");$("mapping-content").append(card);
+});
+if(!review.technical_map.length)paragraph($("mapping-content"),"本轮未列出技术要点映射。","subtle");
+const notes=review.findings.map(function(f){return f.id+" · "+f.title+"\n"+f.question+"\n依据：\n"+f.evidence.map(function(e){return e.block_id+"：「"+e.quote+"」";}).join("\n");}).join("\n\n")||"本轮没有待沟通条目，可根据保护目标补充。";
+$("notes").value=notes;$("print-notes").textContent=notes;
+$("notes").addEventListener("input",function(){$("print-notes").textContent=$("notes").value;});
+function download(text,name,type){
+ const url=URL.createObjectURL(new Blob([text],{type:type})),link=el("a");link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
+ setTimeout(function(){URL.revokeObjectURL(url);},1000);
+}
+$("copy-notes").addEventListener("click",async function(){
+ try{await navigator.clipboard.writeText($("notes").value);$("action-status").textContent="沟通清单已复制。";}
+ catch(error){$("notes").focus();$("notes").select();$("action-status").textContent="浏览器未允许自动复制，已选中清单，请按 Ctrl+C 或使用系统复制。";}
+});
+$("download-notes").addEventListener("click",function(){download($("notes").value,bundle.case.id+"-questions.txt","text/plain;charset=utf-8");$("action-status").textContent="已发起编辑后清单的下载。";});
+$("download-report").addEventListener("click",function(){download(data.markdown,bundle.case.id+"-report.md","text/markdown;charset=utf-8");$("action-status").textContent="已发起原始报告下载；当前清单编辑请单独导出。";});
+let printDetails=null;
+window.addEventListener("beforeprint",function(){
+ if(printDetails)return;
+ printDetails=Array.from(document.querySelectorAll("details")).map(function(node){const state={node:node,open:node.open};node.open=true;return state;});
+ $("print-notes").textContent=$("notes").value;
+});
+window.addEventListener("afterprint",function(){if(printDetails)printDetails.forEach(function(state){state.node.open=state.open;});printDetails=null;});
+$("print-report").addEventListener("click",function(){window.print();});
+paragraph($("scope-content"),"模型声明已阅 "+validation.declared_reviewed_blocks+" / "+validation.total_blocks+" 个段落。这是阅读声明，不是完整阅读的机械证明。","subtle");
+if(validation.unreviewed_blocks.length)paragraph($("scope-content"),"部分复核：未声明阅读 "+validation.unreviewed_blocks.join("、"),"scope-warning");
+const checks=el("div",undefined,"checks");
+review.checks.forEach(function(check){
+ const card=el("div",undefined,"check"),title=el("div",undefined,"check-title");
+ title.append(el("strong",checkLabels[check.id]),el("span",stateLabels[check.status],"check-state"));card.append(title);paragraph(card,check.note);checks.append(card);
+});
+$("scope-content").append(checks);
+const limitations=el("ul",undefined,"subtle");
+Array.from(new Set(validation.warnings.concat(review.limitations))).forEach(function(text){limitations.append(el("li",text));});$("scope-content").append(limitations);
+const provenance=el("div",undefined,"provenance subtle");
+paragraph(provenance,"来源："+provenanceLabels[review.provenance.reviewer_kind]+" · 模型："+review.provenance.model+" · Skill："+review.provenance.skill_version);
+paragraph(provenance,"方法："+review.provenance.method+" · 材料建立时间："+bundle.created_at);
+paragraph(provenance,"材料包 SHA-256："+bundle.bundle_sha256);
+paragraph(provenance,"已校验 "+validation.citations_checked+" 处引用。"+validation.meaning);$("scope-content").append(provenance);
+references.forEach(function(ref){
+ const li=el("li");li.append(el("strong",ref.source.label+" · "+ref.source.filename+" "),el("code",ref.item.block_id));paragraph(li,"「"+ref.item.quote+"」");$("reference-list").append(li);
+});
+const navLinks=Array.from(document.querySelectorAll(".nav a"));
+function updateNavigation(){
+ let current="overview";document.querySelectorAll("main>.section").forEach(function(section){if(section.getBoundingClientRect().top<=130)current=section.id;});
+ navLinks.forEach(function(link){if(link.hash==="#"+current)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");});
+}
+window.addEventListener("scroll",updateNavigation,{passive:true});
+</script>
+</body>
+</html>

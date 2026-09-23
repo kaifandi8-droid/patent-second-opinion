@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+outputs/
+dist/
+runs/
+.scratch/
+PLAN.md
+HANDOFF.md
+AGENTS.md
+CONTEXT.md
+docs/agents/
+.env
+.env.*
+*.log

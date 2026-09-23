@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "tool_version": "0.1.0-alpha.1",
+  "case": {
+    "id": "draft-only",
+    "title": "设备巡检",
+    "jurisdiction": "CN",
+    "stage": "pre-filing",
+    "origin": "synthetic"
+  },
+  "created_at": "2026-09-20T04:53:48.635116+00:00",
+  "documents": [
+    {
+      "id": "draft",
+      "role": "application_draft",
+      "filename": "draft.md",
+      "sha256": "ae06977c75d307e2d2b576f5b004255b11a572f8c7e3086a02d22e2f6be4196b",
+      "format": "md",
+      "blocks": [
+        {
+          "id": "draft:p0001",
+          "text": "# 教学申请稿：设备巡检记录",
+          "kind": "heading"
+        },
+        {
+          "id": "draft:p0002",
+          "text": "合成教学材料，不对应真实专利。仅提供申请稿，无原始交底。版本：初稿 A。",
+          "kind": "paragraph"
+        },
+        {
+          "id": "draft:p0003",
+          "text": "# 权利要求书",
+          "kind": "heading"
+        },
+        {
+          "id": "draft:p0004",
+          "text": "1. 一种设备巡检记录方法，包括：巡检终端读取设备标识；根据设备标识获取检查项目；接收各检查项目的检查结果；将设备标识、检查结果及采集时间写入记录。",
+          "kind": "paragraph"
+        },
+        {
+          "id": "draft:p0005",
+          "text": "2. 根据权利要求1所述的方法，其中巡检终端每五分钟向服务器上传新增记录。",
+          "kind": "paragraph"
+        },
+        {
+          "id": "draft:p0006",
+          "text": "# 说明书",
+          "kind": "heading"
+        },
+        {
+          "id": "draft:p0007",
+          "text": "[0001] 巡检人员通过终端读取设备标识并完成逐项检查，终端在本地保存检查记录。",
+          "kind": "paragraph"
+        },
+        {
+          "id": "draft:p0008",
+          "text": "[0002] 本实施例中，终端的上传周期固定为两小时，上传后保留本地副本。",
+          "kind": "paragraph"
+        },
+        {
+          "id": "draft:p0009",
+          "text": "[0003] 本稿未说明五分钟上传周期与两小时上传周期的适用条件，也未提供附图。",
+          "kind": "paragraph"
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "warnings": [
+    "未执行现有技术检索、新颖性/创造性、FTO 或最终法律结论评估。",
+    "技术材料未提供：不能判断原始发明是否被遗漏。"
+  ],
+  "bundle_sha256": "4f498de01a12118de15573d2e3def38771bcb26bc9dfac64059e8cb33c27bb44"
+}
