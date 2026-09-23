@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>专利第二意见</title>
+<style>
+:root{color-scheme:light;--canvas:#f5f7f9;--paper:#fff;--ink:#172b46;--body:#334358;--muted:#637085;--line:#e4e9ef;--faint:#f5f7fa;--accent:#305d83;--accent-soft:#eaf0f6;--warning:#845522;--warning-soft:#f7f0e5;--danger:#8e4343;--serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","SimSun",serif;--sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--canvas);color:var(--body);font:16px/1.95 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:#d5e2f0;color:var(--ink)}
+button,a,textarea{font:inherit;touch-action:manipulation}
+a{color:var(--accent);text-underline-offset:4px}button{cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+button:disabled{opacity:.5;cursor:default}
+p{margin:0 0 16px;overflow-wrap:anywhere}
+h1,h2,h3{color:var(--ink);text-wrap:balance}
+h1{font:600 34px/1.45 var(--serif);margin:0}
+h2{font:600 23px/1.6 var(--serif);margin:0}
+h3{font-size:17px;line-height:1.75;margin:0 0 10px;font-weight:600}
+.skip{position:absolute;top:-100px;left:20px;background:var(--paper);padding:10px;z-index:10}.skip:focus{top:10px}
+.masthead{background:var(--paper)}
+.masthead-inner{max-width:1376px;margin:auto;padding:19px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.brand-mark{width:29px;height:32px;flex-shrink:0}
+.brand-name{font-size:18px;font-weight:600;letter-spacing:.04em;line-height:1.4}
+.brand-en{font:10px/1.5 var(--sans);letter-spacing:.1em;color:var(--muted);margin-top:3px}
+.edition{font-size:12px;color:var(--muted)}
+.wrap{max-width:1344px;margin:0 auto;padding:0 32px}
+.toolbar{position:sticky;top:0;z-index:3;background:var(--canvas);display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:70px}
+.nav{display:flex;gap:24px;overflow:auto;white-space:nowrap;scrollbar-width:thin;scrollbar-color:#bac7d4 transparent}
+.nav a{font-size:13px;text-decoration:none;color:var(--muted);padding:20px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a[aria-current="location"]{color:var(--ink);border-bottom-color:var(--ink)}
+.nav span{font-variant-numeric:tabular-nums;margin-right:5px;color:var(--muted)}
+.print-button{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;border:1px solid #bfccd9;background:var(--paper);color:var(--ink);border-radius:8px;padding:7px 13px;font-size:12px;min-height:38px}
+.print-button svg{width:16px;height:16px}.print-button:hover{background:var(--accent-soft);border-color:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:36px;align-items:start;padding:22px 0 48px}
+.report-paper{min-width:0;background:var(--paper);border-radius:16px}
+.report-header{padding:44px 48px 26px}
+.report-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.origin-label{flex-shrink:0;color:var(--warning);background:var(--warning-soft);border-radius:6px;padding:3px 9px;font-size:11px;margin-top:8px}
+.case-title{font-size:17px;margin:12px 0 24px;color:var(--body);line-height:1.7}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin:0;font-size:12px}
+.meta>div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px}
+.meta dt{color:var(--muted)}.meta dd{margin:0;color:var(--body);overflow-wrap:anywhere}
+.section{padding:36px 48px 40px;scroll-margin-top:85px}
+.section+.section{padding-top:44px}
+.section-head{display:flex;align-items:baseline;gap:13px;margin-bottom:24px}
+.section-number{font:18px/1 var(--serif);color:var(--muted)}
+.section-note,.subtle{font-size:13px;color:var(--muted);line-height:1.9}
+.section-note{margin-top:-11px;margin-bottom:21px}
+.review-summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;font-size:13px;margin:0 0 20px}
+.review-summary strong{font-weight:600;color:var(--ink)}.review-summary span{color:var(--muted)}
+.summary{font-size:16px;line-height:2.05;text-align:justify}
+.subheading{font-size:14px;font-weight:600;color:var(--ink);margin:30px 0 8px}
+.limitations-list{padding:0;margin:0;list-style:none;counter-reset:limit}
+.limitations-list li{position:relative;padding:18px 0 18px 32px;counter-increment:limit;font-size:15px;line-height:2}
+.limitations-list li:last-child{border-bottom:0;padding-bottom:0}
+.limitations-list li:before{content:counter(limit,decimal-leading-zero);position:absolute;left:0;top:20px;font:12px/1.7 var(--sans);font-variant-numeric:tabular-nums;color:var(--muted)}
+.limitations-list p{margin-bottom:6px}
+.citations{display:flex;gap:5px 13px;flex-wrap:wrap;margin:10px 0 2px}
+.cite{background:none;border:0;padding:3px 0;color:var(--accent);font:13px/1.8 var(--sans);text-align:left;max-width:100%;text-decoration:underline;text-decoration-color:#bdcad8;text-underline-offset:4px}
+.cite:hover{color:var(--ink);background:var(--accent-soft)}.cite-number{font-variant-numeric:tabular-nums;margin-right:4px}
+.finding{margin:24px 0 34px}.finding:first-child{margin-top:0}.finding:last-child{margin-bottom:0}
+.finding-heading{display:flex;gap:13px;align-items:flex-start;margin-bottom:16px}
+.finding-number{color:var(--accent);font-size:12px;font-weight:600;line-height:2.3;flex-shrink:0}
+.finding-heading h3{margin:0}
+.tags{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:12px}
+.tag{padding:2px 9px;background:var(--warning-soft);color:var(--warning);border-radius:6px}
+.tag.question{background:var(--accent-soft);color:var(--accent)}.tag.confirmed_issue{background:#f8ebeb;color:var(--danger)}
+.priority{color:var(--muted);font-size:11px}
+.finding-body{padding-top:2px}
+.opinion-row{display:grid;grid-template-columns:78px minmax(0,1fr);gap:18px;padding:18px 0;font-size:15px;line-height:2}
+.opinion-row>p{font-size:13px;color:var(--muted);margin:1px 0 0}.opinion-row div>p:last-child{margin-bottom:0}
+.question-row{background:var(--faint);padding:22px;margin-top:18px;border-radius:12px}.question-row>p{color:var(--ink);font-weight:600}
+details{font-size:13px;color:var(--muted);margin:17px 0}
+summary{cursor:pointer;color:var(--accent);padding:3px 0;width:fit-content}
+blockquote{margin:13px 0;padding:0 0 0 14px;border-left:1px solid #aebccd;color:var(--body);line-height:1.9;overflow-wrap:anywhere}
+.empty{padding:22px;background:var(--faint);border-radius:12px}
+.empty strong{display:block;font-size:16px;font-weight:500;color:var(--ink);margin-bottom:7px}.empty p{margin:0;font-size:13px;color:var(--muted)}
+.mapping{padding:32px 0;border-top:1px solid var(--line)}.mapping:first-child{padding-top:0;border-top:0}.mapping:last-child{padding-bottom:0}
+.mapping>.subtle{font-size:14px;color:var(--body);line-height:1.95}
+.basis{font-size:12px;color:var(--muted);margin-bottom:8px}
+.location-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+.location-table th{width:132px;text-align:left;font-size:13px;font-weight:500;color:var(--muted)}
+.location-table th,.location-table td{vertical-align:top;padding:13px 0;border:0}
+.location-table th{padding-right:20px}
+.location-table tr+tr th,.location-table tr+tr td{border-top:1px solid var(--line)}
+.location-table td p{margin:0;font-size:14px}.location-table .citations{margin-top:5px}
+.label{display:block;font-size:12px;font-weight:600;color:var(--ink);margin:21px 0 9px}
+textarea{resize:vertical;display:block;width:100%;min-height:310px;border:1px solid #b5c3d2;border-radius:12px;padding:20px 22px;background:#fcfdfe;color:var(--body);font:15px/2 var(--sans);caret-color:var(--accent)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.button{background:var(--ink);border:1px solid var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;font-size:12px;min-height:40px}
+.button:hover{background:#2b486c}.button.secondary{background:var(--paper);color:var(--ink);border-color:#b5c3d2}.button.secondary:hover{background:var(--accent-soft)}
+.status-message{font-size:12px;min-height:23px;color:var(--accent);margin:9px 0 0}
+.checks{margin:22px 0}
+.check{display:grid;grid-template-columns:195px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.check-title{display:flex;gap:10px;justify-content:space-between;align-items:baseline;font-size:12px}
+.check-title strong{font-weight:500;color:var(--ink)}.check-state{white-space:nowrap;color:var(--muted);font-size:11px}
+.check p{font-size:13px;color:var(--muted);line-height:1.9;margin:0}
+.provenance{padding-top:20px;margin-top:24px;border-top:1px solid var(--line);overflow-wrap:anywhere}.provenance p{margin:0 0 8px}
+.scope-warning{background:var(--warning-soft);color:var(--warning);padding:14px 16px;border-radius:10px;font-size:13px}
+.source{position:sticky;top:92px;min-width:0;scroll-margin-top:86px}
+.source-head{padding:0 0 15px}
+.source-head h2{font:600 16px/1.6 var(--sans);margin:0 0 6px}.source-head p{margin:0;font-size:12px;color:var(--muted)}
+.source-body{position:relative;max-height:calc(100vh - 252px);min-height:250px;overflow:auto;padding:0 12px 16px;scrollbar-width:thin;scrollbar-color:#adbdce var(--canvas)}
+.document-heading{position:sticky;top:0;background:var(--canvas);z-index:1;border-bottom:1px solid var(--line);padding:14px 0 12px;margin:0 0 9px}
+.document-heading strong{display:block;color:var(--ink);font-size:13px;font-weight:500}
+.document-heading span{display:block;color:var(--muted);font-size:11px;font-weight:400;overflow-wrap:anywhere}
+.source-block{padding:13px 10px;margin:4px -7px;border-radius:10px;transition:background .18s ease-out}
+.source-block.selected{background:var(--accent-soft)}
+.block-id{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px;line-height:1.6;margin-bottom:5px;font-variant-numeric:tabular-nums}
+.block-id code{font:10px/1.6 Consolas,monospace}
+.source-text{font-size:14px;line-height:2;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.source-block mark{background:#f2dbaa;color:var(--ink);padding:1px 0}
+.source-footer{font-size:11px;color:var(--muted);padding:12px 0;line-height:1.8}
+.source-hint{padding-top:8px;color:var(--muted);font-size:11px;line-height:1.85}
+.reference-list{padding-left:25px;font-size:12px;line-height:1.8}.reference-list li{padding:6px 0;break-inside:avoid}
+.reference-list strong{font-weight:500}.reference-list p{margin:5px 0 0}.reference-list code{font:11px Consolas,monospace}
+.reference-title{font-size:13px}
+.report-end{display:flex;justify-content:space-between;gap:16px;margin:0 46px;padding:21px 0 26px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+footer{border-top:1px solid #d1d9e3;padding:22px 0 35px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:24px}
+.noscript{padding:30px;color:var(--danger)}
+@media(min-width:1600px){.wrap,.masthead-inner{max-width:1456px}.layout{grid-template-columns:minmax(0,1fr) 350px;gap:36px}.report-header,.section{padding-left:56px;padding-right:56px}}
+@media(max-width:1100px){.wrap{padding:0 24px}.layout{grid-template-columns:minmax(0,1fr) 285px;gap:20px}.report-header,.section{padding-left:30px;padding-right:30px}.report-end{margin-inline:30px}.check{grid-template-columns:1fr;gap:5px}.check-title{justify-content:flex-start;gap:14px}.meta{grid-template-columns:1fr;gap:7px}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.source{position:relative;top:0;margin:8px 0}.source-body{max-height:65vh}.toolbar{gap:12px}.nav{gap:18px}.nav a{font-size:12px}.nav span{display:none}.report-header,.section{padding-left:38px;padding-right:38px}.meta{grid-template-columns:1fr 1fr}.source-hint{display:none}.report-end{margin-inline:38px}}
+@media(max-width:560px){
+ body{font-size:14px}.masthead-inner{padding:15px 20px}.brand-name{font-size:16px}.brand-en{font-size:9px}.edition{font-size:10px}
+ .wrap{padding:0 12px}.toolbar{align-items:stretch;gap:12px;min-height:60px}.nav{gap:18px;flex:1;min-width:0}.nav a{padding:19px 0}
+ .print-button{align-self:center;padding:7px 9px;font-size:11px;min-height:34px}.print-button svg{display:none}
+ .layout{padding-top:16px;gap:24px}.report-paper{border-radius:12px}.report-header{padding:28px 23px 22px}.report-title-row{display:block}h1{font-size:28px}
+ .origin-label{display:inline-block;margin:13px 0 0}.case-title{font-size:16px;margin:13px 0 20px}.meta{grid-template-columns:1fr;gap:6px}
+ .section{padding:28px 23px 30px}.section+.section{padding-top:34px}.section-head{gap:9px;margin-bottom:22px}h2{font-size:21px}.section-number{font-size:16px}.summary{font-size:15px;line-height:2}
+ .limitations-list li{padding-left:27px;font-size:14px}.finding-heading{gap:9px}.finding-heading h3{font-size:17px}
+ .opinion-row{grid-template-columns:1fr;gap:8px;font-size:14px}.opinion-row>p{font-size:13px;color:var(--ink)}.question-row{padding:18px}
+ .location-table th{width:95px;font-size:12px;padding-right:14px}.location-table th,.location-table td{padding-block:12px}
+ textarea{padding:16px;font-size:14px}.button{font-size:11px;padding:8px 11px}.report-end{margin-inline:23px;font-size:10px}
+ footer{display:block;padding-inline:8px}footer span{display:block;margin-bottom:8px}.source{margin-inline:8px}.cite{padding:4px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@page{size:A4;margin:18mm 17mm 19mm;@bottom-right{content:counter(page);font-family:sans-serif;font-size:9pt;color:#637085}}
+@media print{
+ html{scroll-behavior:auto}body{background:white;font-size:10.5pt;line-height:1.8;color:#202b37}
+ .toolbar,.source,.skip,textarea,.actions,.status-message,footer,.edition,.reference-toggle,#edit-hint,#communication>.label,.finding details{display:none!important}
+ .masthead{border:0}.masthead-inner{padding:0 0 5mm}.brand-mark{width:21px;height:25px}.brand-name{font-size:12pt}.brand-en{font-size:7pt}
+ .wrap{max-width:none;padding:0}.layout{display:block;padding:0}.report-paper{border-radius:0;border-top:1.2pt solid #172b46}
+ .report-header{padding:8mm 0 7mm}.report-title-row{display:flex}.origin-label{font-size:8pt;margin-top:2mm;background:none;border:0;padding-right:0}h1{font-size:23pt}
+ .case-title{font-size:13pt;margin:3mm 0 5mm}.meta{grid-template-columns:1fr 1fr;font-size:9pt;gap:2mm 5mm}
+ .section,.section+.section{padding:7mm 0;break-inside:auto}.section-head{break-after:avoid;margin-bottom:4mm}h2{font-size:15pt}.section-number{font-size:12pt}
+ h3{font-size:11pt;break-after:avoid}.summary{font-size:10.5pt;line-height:1.9}.subtle,.section-note{font-size:9pt}.section-note{break-after:avoid}
+ p{orphans:3;widows:3}.review-summary{font-size:9pt}.subheading{break-after:avoid}.limitations-list li{font-size:10pt;padding-top:3mm;padding-bottom:3mm}
+ .limitations-list li:before{top:4mm}.citations{gap:3mm}.cite{font-size:8pt;line-height:1.6;color:#305d83;border:0;padding:0}
+ .finding{break-inside:auto;margin:0 0 7mm}.finding-heading{break-after:avoid}.tags{font-size:9pt}.tag{background:none;border:1px solid #bca37e}
+ .opinion-row{grid-template-columns:19mm minmax(0,1fr);font-size:10pt;padding:3.5mm 0;gap:4mm}.opinion-row>p{font-size:9pt}
+ .question-row{background:none;border-radius:0;padding:3.5mm 0;border-block:1px solid #c9d1db}
+ details{font-size:9pt}details>summary{display:none}details::details-content{content-visibility:visible;display:block}
+ blockquote{break-inside:avoid}.mapping{padding:5mm 0;break-inside:avoid}.mapping>.subtle{font-size:9pt;line-height:1.9}.location-table{font-size:9pt}.location-table th{width:31mm;font-size:9pt}.location-table td p{font-size:9pt}
+ .location-table tr{break-inside:avoid}.location-table th,.location-table td{padding:2.5mm}.check{grid-template-columns:55mm minmax(0,1fr);gap:4mm;padding:3mm 0;break-inside:avoid}
+ .check-title,.check p{font-size:9pt}.check-state{font-size:8pt}.provenance{font-size:8pt}
+ .print-communication{white-space:pre-wrap;overflow-wrap:anywhere;font-size:10pt;line-height:1.85}
+ .reference-list{font-size:8.5pt}.reference-list code{font-size:8pt}.report-end{margin:0;padding:5mm 0;font-size:8pt}
+ .source-hint{display:none}.empty{background:none}.scope-warning{background:none;border:1px solid #bca37e}
+}
+@media screen{.print-communication{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到复核意见</a>
+<header class="masthead"><div class="masthead-inner">
+ <div class="brand"><svg class="brand-mark" viewBox="0 0 29 32" fill="none" aria-hidden="true"><path d="M3 1h23v30H3zM10 8v16M19 8v16" stroke="currentColor" stroke-width="1.5"/><path d="M7 8h6M16 8h6M7 24h6M16 24h6" stroke="currentColor" stroke-width="1.5"/></svg><div><div class="brand-name">专利第二意见</div><div class="brand-en">PATENT SECOND OPINION</div></div></div><span class="edition">审阅报告 · Alpha</span>
+</div></header>
+<div class="wrap">
+<div class="toolbar">
+ <nav class="nav" aria-label="报告章节"><a href="#overview" aria-current="location"><span>01</span>稿件解读</a><a href="#findings"><span>02</span>复核发现</a><a href="#mapping"><span>03</span>技术对照</a><a href="#communication"><span>04</span>沟通清单</a><a href="#scope"><span>05</span>复核范围</a></nav>
+ <button type="button" class="print-button" id="print-report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 8V3h10v5M6 17H3V9h18v8h-3M7 14h10v7H7zM17 11h1"/></svg><span>打印 / PDF</span></button>
+</div>
+<div class="layout">
+<main id="main" class="report-paper">
+<header class="report-header"><div class="report-title-row"><h1>申请稿复核报告</h1><span id="origin-label" class="origin-label"></span></div><p class="case-title" id="case-title"></p><dl class="meta" id="meta"></dl></header>
+<section class="section" id="overview"><div class="section-head"><span class="section-number">一</span><h2>稿件解读</h2></div><p class="review-summary"><strong id="finding-count"></strong><span>具体意见见第二节；复核边界见第五节。</span></p><div id="overview-content"></div></section>
+<section class="section" id="findings"><div class="section-head"><span class="section-number">二</span><h2>复核发现与建议确认事项</h2></div><div id="findings-content"></div></section>
+<section class="section" id="mapping"><div class="section-head"><span class="section-number">三</span><h2>技术要点与记载位置</h2></div><p class="section-note">记载位置帮助核对表达；出现在说明书中，本身不等于已被权利要求覆盖。</p><div id="mapping-content"></div></section>
+<section class="section" id="communication"><div class="section-head"><span class="section-number">四</span><h2>代理师沟通清单</h2></div><p class="section-note" id="edit-hint">清单来自上方发现，可调整语气与取舍。编辑仅保留在当前页面；请复制、导出或打印保存。</p><label for="notes" class="label">可编辑的沟通清单</label><textarea id="notes" aria-describedby="edit-hint"></textarea><div class="print-communication" id="print-notes"></div><div class="actions"><button type="button" class="button" id="copy-notes">复制清单</button><button type="button" class="button secondary" id="download-notes">导出编辑后的清单</button><button type="button" class="button secondary" id="download-report">下载原始报告 Markdown</button></div><p id="action-status" class="status-message" role="status" aria-live="polite"></p></section>
+<section class="section" id="scope"><div class="section-head"><span class="section-number">五</span><h2>复核范围与依据</h2></div><div id="scope-content"></div><details id="reference-details"><summary class="reference-toggle">查看全部引用索引</summary><h3 class="reference-title">引用索引</h3><p class="subtle">编号对应正文引文。同一段落可能包含不同引文；打印版保留此索引以便核对。</p><ol class="reference-list" id="reference-list"></ol></details></section>
+<div class="report-end"><span>专利第二意见</span><span>基于本次材料的复核建议</span></div>
+</main>
+<aside class="source" id="source" aria-label="可核对的原文"><div class="source-head"><h2>材料原文</h2><p>点击正文引用，查看对应段落与上下文。</p></div><div class="source-body" id="source-body" tabindex="0" aria-label="原文段落，可滚动"></div><div class="source-footer" id="source-status" role="status" aria-live="polite">原文来自本次固定版本的抽取文本。</div><p class="source-hint">原文定位用于核对依据。引文存在，本身不代表复核推理正确。</p></aside>
+</div>
+<footer><span>专利第二意见 · 让沟通有据可依</span><span>请结合原始材料与专业判断使用本报告。</span></footer>
+</div>
+<noscript><p class="noscript">此交互报告需要 JavaScript。也可直接阅读同目录下的 report.md。</p></noscript>
+<script type="application/json" id="report-data">{"bundle": {"schema_version": "1.0", "tool_version": "0.1.0-alpha.1", "case": {"id": "draft-only", "title": "设备巡检", "jurisdiction": "CN", "stage": "pre-filing", "origin": "synthetic"}, "created_at": "2026-09-20T04:53:48.635116+00:00", "documents": [{"id": "draft", "role": "application_draft", "filename": "draft.md", "sha256": "ae06977c75d307e2d2b576f5b004255b11a572f8c7e3086a02d22e2f6be4196b", "format": "md", "blocks": [{"id": "draft:p0001", "text": "# 教学申请稿：设备巡检记录", "kind": "heading"}, {"id": "draft:p0002", "text": "合成教学材料，不对应真实专利。仅提供申请稿，无原始交底。版本：初稿 A。", "kind": "paragraph"}, {"id": "draft:p0003", "text": "# 权利要求书", "kind": "heading"}, {"id": "draft:p0004", "text": "1. 一种设备巡检记录方法，包括：巡检终端读取设备标识；根据设备标识获取检查项目；接收各检查项目的检查结果；将设备标识、检查结果及采集时间写入记录。", "kind": "paragraph"}, {"id": "draft:p0005", "text": "2. 根据权利要求1所述的方法，其中巡检终端每五分钟向服务器上传新增记录。", "kind": "paragraph"}, {"id": "draft:p0006", "text": "# 说明书", "kind": "heading"}, {"id": "draft:p0007", "text": "[0001] 巡检人员通过终端读取设备标识并完成逐项检查，终端在本地保存检查记录。", "kind": "paragraph"}, {"id": "draft:p0008", "text": "[0002] 本实施例中，终端的上传周期固定为两小时，上传后保留本地副本。", "kind": "paragraph"}, {"id": "draft:p0009", "text": "[0003] 本稿未说明五分钟上传周期与两小时上传周期的适用条件，也未提供附图。", "kind": "paragraph"}], "warnings": []}], "warnings": ["未执行现有技术检索、新颖性/创造性、FTO 或最终法律结论评估。", "技术材料未提供：不能判断原始发明是否被遗漏。"], "bundle_sha256": "4f498de01a12118de15573d2e3def38771bcb26bc9dfac64059e8cb33c27bb44"}, "review": {"schema_version": "1.0", "bundle_sha256": "4f498de01a12118de15573d2e3def38771bcb26bc9dfac64059e8cb33c27bb44", "case_id": "draft-only", "provenance": {"reviewer_kind": "ai", "model": "unknown", "method": "skill-guided", "skill_version": "0.1.0-alpha.1"}, "reviewed_block_ids": ["draft:p0001", "draft:p0002", "draft:p0003", "draft:p0004", "draft:p0005", "draft:p0006", "draft:p0007", "draft:p0008", "draft:p0009"], "overview": {"summary": "这份合成教学初稿涉及设备巡检记录。独立权利要求1把读取设备标识、按标识获取检查项目、接收各项目结果，以及把标识、结果和采集时间写入记录列为方法的组合步骤；它没有限定上传周期。权利要求2在该组合上增加每五分钟向服务器上传新增记录。说明书记载了终端本地保存记录，以及本实施例固定每两小时上传并保留本地副本，但未说明两种上传周期的适用关系。当前只可解释稿件本身，不能据此判断发明人的原始方案是否完整进入稿件。", "key_limitations": [{"text": "权利要求1要求由巡检终端读取设备标识。", "evidence": [{"block_id": "draft:p0004", "quote": "巡检终端读取设备标识"}]}, {"text": "权利要求1要求检查项目根据设备标识获取，标识与项目之间存在明确的获取关系。", "evidence": [{"block_id": "draft:p0004", "quote": "根据设备标识获取检查项目"}]}, {"text": "权利要求1要求接收各检查项目的检查结果。", "evidence": [{"block_id": "draft:p0004", "quote": "接收各检查项目的检查结果"}]}, {"text": "权利要求1要求写入记录的内容包括设备标识、检查结果和采集时间。", "evidence": [{"block_id": "draft:p0004", "quote": "将设备标识、检查结果及采集时间写入记录"}]}, {"text": "权利要求2引用权利要求1，进一步限定巡检终端每五分钟向服务器上传新增记录。这个附加限定没有写入权利要求1。", "evidence": [{"block_id": "draft:p0005", "quote": "2. 根据权利要求1所述的方法，其中巡检终端每五分钟向服务器上传新增记录。"}]}]}, "technical_map": [{"point": "巡检终端读取设备标识。", "basis": "draft_only", "source_evidence": [{"block_id": "draft:p0004", "quote": "巡检终端读取设备标识"}], "locations": [{"kind": "independent_claim", "label": "权利要求1", "evidence": [{"block_id": "draft:p0004", "quote": "巡检终端读取设备标识"}]}, {"kind": "description", "label": "说明书[0001]", "evidence": [{"block_id": "draft:p0007", "quote": "巡检人员通过终端读取设备标识"}]}], "note": "这是从申请稿归纳的要点；没有原始技术材料用于确认其是否对应发明人的技术目标。"}, {"point": "根据设备标识获取检查项目。", "basis": "draft_only", "source_evidence": [{"block_id": "draft:p0004", "quote": "根据设备标识获取检查项目"}], "locations": [{"kind": "independent_claim", "label": "权利要求1", "evidence": [{"block_id": "draft:p0004", "quote": "根据设备标识获取检查项目"}]}], "note": "全文已读。[0001]提到读取标识并完成逐项检查，但没有明确写出依据标识获取项目的关系，因此未把该段列为这个完整关系的说明书定位。该定位结果不等于对说明书支持程度作法律判断。"}, {"point": "接收各检查项目的结果，并把设备标识、检查结果和采集时间写入记录。", "basis": "draft_only", "source_evidence": [{"block_id": "draft:p0004", "quote": "接收各检查项目的检查结果；将设备标识、检查结果及采集时间写入记录"}], "locations": [{"kind": "independent_claim", "label": "权利要求1", "evidence": [{"block_id": "draft:p0004", "quote": "接收各检查项目的检查结果；将设备标识、检查结果及采集时间写入记录"}]}], "note": "说明书[0001]仅概括本地保存检查记录，没有列明三个记录字段，因而未将其标为这一完整字段组合的说明书定位。不能从没有原始技术材料推断这些字段属于多写或遗漏。"}, {"point": "稿件列有五分钟与固定两小时两种上传周期。", "basis": "draft_only", "source_evidence": [{"block_id": "draft:p0005", "quote": "巡检终端每五分钟向服务器上传新增记录"}, {"block_id": "draft:p0008", "quote": "本实施例中，终端的上传周期固定为两小时"}], "locations": [{"kind": "dependent_claim", "label": "权利要求2", "evidence": [{"block_id": "draft:p0005", "quote": "巡检终端每五分钟向服务器上传新增记录"}]}, {"kind": "description", "label": "说明书[0002]", "evidence": [{"block_id": "draft:p0008", "quote": "本实施例中，终端的上传周期固定为两小时"}]}], "note": "权利要求2限定五分钟及上传对象为服务器、新增记录；[0002]记载本实施例两小时上传。两者是不同文字限定，不能视为同一周期。它们可能属于不同实施方式，但现有稿件没有交代适用关系，见F1。"}, {"point": "终端在本地保存检查记录，并在上传后保留本地副本。", "basis": "draft_only", "source_evidence": [{"block_id": "draft:p0007", "quote": "终端在本地保存检查记录"}, {"block_id": "draft:p0008", "quote": "上传后保留本地副本"}], "locations": [{"kind": "description", "label": "说明书[0001]", "evidence": [{"block_id": "draft:p0007", "quote": "终端在本地保存检查记录"}]}, {"kind": "description", "label": "说明书[0002]", "evidence": [{"block_id": "draft:p0008", "quote": "上传后保留本地副本"}]}], "note": "已读权利要求1和2均未明确限定本地存储及上传后的副本保留；权利要求1的一般写入记录表述不自动等于这两个明确限定。这是稿件位置和层次的说明，不据此认定应当增加限定或原始发明被遗漏。"}], "findings": [{"id": "F1", "status": "risk", "priority": "medium", "title": "五分钟与两小时上传周期的适用关系未说明", "observation": "权利要求2要求巡检终端每五分钟向服务器上传新增记录；说明书[0002]则称本实施例的上传周期固定为两小时。[0003]明确表示稿件未说明两种周期的适用条件。独立权利要求1没有限定上传周期，且[0002]使用了本实施例这一表述，因此不能仅凭周期不同认定整个方法无法成立。", "impact": "目前无法从稿件判断权利要求2与两小时实施例是否意在描述同一上传安排，也不清楚五分钟安排适用于什么情形。这会影响发明人和代理师对从属方案与实施例关系的共同理解，值得在定稿前确认。", "alternative_explanation": "两种周期可能用于不同实施方式、不同运行场景或不同上传安排，也可能是初稿版本中的数值未统一。这些都只是可能解释，现有材料没有确认任何一种，也没有依据认定应保留哪个周期。", "question": "权利要求2的每五分钟上传与说明书[0002]的固定两小时上传分别适用于什么情形？如果意在描述同一上传安排，请确认预期周期并统一表述；如果属于不同安排，请说明二者的适用条件和关系，以及权利要求2对应哪一种。", "evidence": [{"block_id": "draft:p0005", "quote": "2. 根据权利要求1所述的方法，其中巡检终端每五分钟向服务器上传新增记录。"}, {"block_id": "draft:p0008", "quote": "[0002] 本实施例中，终端的上传周期固定为两小时，上传后保留本地副本。"}, {"block_id": "draft:p0009", "quote": "本稿未说明五分钟上传周期与两小时上传周期的适用条件"}]}], "checks": [{"id": "claim_reading", "status": "performed", "note": "已阅读全部9个段落，解释权利要求1的组合步骤、权利要求2的附加限定及与说明书的关系。阅读范围仅为本材料包提供的初稿A。"}, {"id": "technical_alignment", "status": "not_performed", "note": "未提供原始交底或其他技术材料；无法对照真实技术目标，也不能判断原始发明是否遗漏。technical_map全部采用draft_only。"}, {"id": "internal_consistency", "status": "performed", "note": "在全部已读稿件内核对术语、记录内容、步骤关系及上传周期，并在考虑不同实施方式的可能性后列出F1。完成该文本检查不表示技术正确性或提交条件已获确认。"}, {"id": "figures", "status": "not_performed", "note": "材料未提供附图，本次也未执行附图本身的检查。"}, {"id": "prior_art", "status": "not_performed", "note": "未检索或比较现有技术，未评估新颖性、创造性或授权概率。"}, {"id": "legal_opinion", "status": "not_performed", "note": "未出具法律意见，未作FTO、最终法律结论或提交适格性判断。"}], "limitations": ["本案例明确为合成教学材料，不对应真实专利；结论仅限所给初稿A。", "本review由AI按Skill进行语义复核；当前会话未提供可核验的精确模型标识，因此model为unknown。", "没有人工审阅或人工验收；本结果不能当作代理师、发明人或独立人工确认。", "已读全部9个段落，但仅有申请稿，没有原始交底或技术材料，不能判断原始发明是否遗漏，也不能代替发明人确认技术意图。", "候选问题已结合上下文和不同实施方式的可能性复核；F1属于需要确认的表达风险，不是无效、不能实施或应删除某一周期的结论。", "未检查附图、未作现有技术检索、专利性评估、FTO或最终法律结论。", "结构与逐字引文校验只证明格式和引用存在，不证明模型推理或技术判断正确。"]}, "validation": {"status": "valid", "citations_checked": 23, "declared_reviewed_blocks": 9, "total_blocks": 9, "unreviewed_blocks": [], "warnings": ["未执行现有技术检索、新颖性/创造性、FTO 或最终法律结论评估。", "技术材料未提供：不能判断原始发明是否被遗漏。"], "meaning": "仅验证结构、版本及引文存在，不证明语义或法律判断正确。"}, "markdown": "# 专利第二意见 · 设备巡检\n\n版本 0.1.0-alpha.1 · 合成教学案例\n\n## 稿件在说什么\n\n这份合成教学初稿涉及设备巡检记录。独立权利要求1把读取设备标识、按标识获取检查项目、接收各项目结果，以及把标识、结果和采集时间写入记录列为方法的组合步骤；它没有限定上传周期。权利要求2在该组合上增加每五分钟向服务器上传新增记录。说明书记载了终端本地保存记录，以及本实施例固定每两小时上传并保留本地副本，但未说明两种上传周期的适用关系。当前只可解释稿件本身，不能据此判断发明人的原始方案是否完整进入稿件。\n\n权利要求1要求由巡检终端读取设备标识。\n\n- draft:p0004：「巡检终端读取设备标识」\n\n权利要求1要求检查项目根据设备标识获取，标识与项目之间存在明确的获取关系。\n\n- draft:p0004：「根据设备标识获取检查项目」\n\n权利要求1要求接收各检查项目的检查结果。\n\n- draft:p0004：「接收各检查项目的检查结果」\n\n权利要求1要求写入记录的内容包括设备标识、检查结果和采集时间。\n\n- draft:p0004：「将设备标识、检查结果及采集时间写入记录」\n\n权利要求2引用权利要求1，进一步限定巡检终端每五分钟向服务器上传新增记录。这个附加限定没有写入权利要求1。\n\n- draft:p0005：「2. 根据权利要求1所述的方法，其中巡检终端每五分钟向服务器上传新增记录。」\n\n## 值得沟通的发现\n\n### F1 · 五分钟与两小时上传周期的适用关系未说明\n\n疑似风险 · 优先级 medium\n\n权利要求2要求巡检终端每五分钟向服务器上传新增记录；说明书\\[0002\\]则称本实施例的上传周期固定为两小时。\\[0003\\]明确表示稿件未说明两种周期的适用条件。独立权利要求1没有限定上传周期，且\\[0002\\]使用了本实施例这一表述，因此不能仅凭周期不同认定整个方法无法成立。\n\n**为什么值得关注**\n\n目前无法从稿件判断权利要求2与两小时实施例是否意在描述同一上传安排，也不清楚五分钟安排适用于什么情形。这会影响发明人和代理师对从属方案与实施例关系的共同理解，值得在定稿前确认。\n\n**可能的合理解释**\n\n两种周期可能用于不同实施方式、不同运行场景或不同上传安排，也可能是初稿版本中的数值未统一。这些都只是可能解释，现有材料没有确认任何一种，也没有依据认定应保留哪个周期。\n\n- draft:p0005：「2. 根据权利要求1所述的方法，其中巡检终端每五分钟向服务器上传新增记录。」\n\n- draft:p0008：「\\[0002\\] 本实施例中，终端的上传周期固定为两小时，上传后保留本地副本。」\n\n- draft:p0009：「本稿未说明五分钟上传周期与两小时上传周期的适用条件」\n\n## 技术要点与记载位置\n\n### 巡检终端读取设备标识。\n\n依据：仅申请稿\n\n- draft:p0004：「巡检终端读取设备标识」\n\n权利要求1\n\n- draft:p0004：「巡检终端读取设备标识」\n\n说明书\\[0001\\]\n\n- draft:p0007：「巡检人员通过终端读取设备标识」\n\n这是从申请稿归纳的要点；没有原始技术材料用于确认其是否对应发明人的技术目标。\n\n### 根据设备标识获取检查项目。\n\n依据：仅申请稿\n\n- draft:p0004：「根据设备标识获取检查项目」\n\n权利要求1\n\n- draft:p0004：「根据设备标识获取检查项目」\n\n全文已读。\\[0001\\]提到读取标识并完成逐项检查，但没有明确写出依据标识获取项目的关系，因此未把该段列为这个完整关系的说明书定位。该定位结果不等于对说明书支持程度作法律判断。\n\n### 接收各检查项目的结果，并把设备标识、检查结果和采集时间写入记录。\n\n依据：仅申请稿\n\n- draft:p0004：「接收各检查项目的检查结果；将设备标识、检查结果及采集时间写入记录」\n\n权利要求1\n\n- draft:p0004：「接收各检查项目的检查结果；将设备标识、检查结果及采集时间写入记录」\n\n说明书\\[0001\\]仅概括本地保存检查记录，没有列明三个记录字段，因而未将其标为这一完整字段组合的说明书定位。不能从没有原始技术材料推断这些字段属于多写或遗漏。\n\n### 稿件列有五分钟与固定两小时两种上传周期。\n\n依据：仅申请稿\n\n- draft:p0005：「巡检终端每五分钟向服务器上传新增记录」\n\n- draft:p0008：「本实施例中，终端的上传周期固定为两小时」\n\n权利要求2\n\n- draft:p0005：「巡检终端每五分钟向服务器上传新增记录」\n\n说明书\\[0002\\]\n\n- draft:p0008：「本实施例中，终端的上传周期固定为两小时」\n\n权利要求2限定五分钟及上传对象为服务器、新增记录；\\[0002\\]记载本实施例两小时上传。两者是不同文字限定，不能视为同一周期。它们可能属于不同实施方式，但现有稿件没有交代适用关系，见F1。\n\n### 终端在本地保存检查记录，并在上传后保留本地副本。\n\n依据：仅申请稿\n\n- draft:p0007：「终端在本地保存检查记录」\n\n- draft:p0008：「上传后保留本地副本」\n\n说明书\\[0001\\]\n\n- draft:p0007：「终端在本地保存检查记录」\n\n说明书\\[0002\\]\n\n- draft:p0008：「上传后保留本地副本」\n\n已读权利要求1和2均未明确限定本地存储及上传后的副本保留；权利要求1的一般写入记录表述不自动等于这两个明确限定。这是稿件位置和层次的说明，不据此认定应当增加限定或原始发明被遗漏。\n\n## 给代理师的沟通清单\n\nF1 · 权利要求2的每五分钟上传与说明书\\[0002\\]的固定两小时上传分别适用于什么情形？如果意在描述同一上传安排，请确认预期周期并统一表述；如果属于不同安排，请说明二者的适用条件和关系，以及权利要求2对应哪一种。\n\n- draft:p0005：「2. 根据权利要求1所述的方法，其中巡检终端每五分钟向服务器上传新增记录。」\n\n- draft:p0008：「\\[0002\\] 本实施例中，终端的上传周期固定为两小时，上传后保留本地副本。」\n\n- draft:p0009：「本稿未说明五分钟上传周期与两小时上传周期的适用条件」\n\n## 复核范围与限制\n\n模型声明已阅 9/9 个段落。这是阅读声明，不是完整阅读的机械证明。\n\n- 权利要求理解：已执行。 已阅读全部9个段落，解释权利要求1的组合步骤、权利要求2的附加限定及与说明书的关系。阅读范围仅为本材料包提供的初稿A。\n\n- 技术材料对照：未执行。 未提供原始交底或其他技术材料；无法对照真实技术目标，也不能判断原始发明是否遗漏。technical\\_map全部采用draft\\_only。\n\n- 文本内部一致性：已执行。 在全部已读稿件内核对术语、记录内容、步骤关系及上传周期，并在考虑不同实施方式的可能性后列出F1。完成该文本检查不表示技术正确性或提交条件已获确认。\n\n- 附图核对：未执行。 材料未提供附图，本次也未执行附图本身的检查。\n\n- 现有技术检索：未执行。 未检索或比较现有技术，未评估新颖性、创造性或授权概率。\n\n- 最终法律意见：未执行。 未出具法律意见，未作FTO、最终法律结论或提交适格性判断。\n\n- 未执行现有技术检索、新颖性/创造性、FTO 或最终法律结论评估。\n\n- 技术材料未提供：不能判断原始发明是否被遗漏。\n\n- 本案例明确为合成教学材料，不对应真实专利；结论仅限所给初稿A。\n\n- 本review由AI按Skill进行语义复核；当前会话未提供可核验的精确模型标识，因此model为unknown。\n\n- 没有人工审阅或人工验收；本结果不能当作代理师、发明人或独立人工确认。\n\n- 已读全部9个段落，但仅有申请稿，没有原始交底或技术材料，不能判断原始发明是否遗漏，也不能代替发明人确认技术意图。\n\n- 候选问题已结合上下文和不同实施方式的可能性复核；F1属于需要确认的表达风险，不是无效、不能实施或应删除某一周期的结论。\n\n- 未检查附图、未作现有技术检索、专利性评估、FTO或最终法律结论。\n\n- 结构与逐字引文校验只证明格式和引用存在，不证明模型推理或技术判断正确。\n\n## 来源与版本\n\n意见来源：ai\n\n模型：unknown\n\n方法：skill-guided\n\nSkill 版本：0.1.0-alpha.1\n\n材料包 SHA-256：4f498de01a12118de15573d2e3def38771bcb26bc9dfac64059e8cb33c27bb44\n\n仅验证结构、版本及引文存在，不证明语义或法律判断正确。\n\nHTML 报告包含可逐段核对的完整抽取文本。\n"}</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("report-data").textContent);
+const bundle=data.bundle,review=data.review,validation=data.validation;
+const $=function(id){return document.getElementById(id);};
+const el=function(tag,text,className){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;};
+const stateLabels={confirmed_issue:"确认问题",risk:"疑似风险",question:"策略确认",performed:"已执行",limited:"部分执行",not_performed:"未执行"};
+const checkLabels={claim_reading:"权利要求理解",technical_alignment:"技术材料对照",internal_consistency:"文本内部一致性",figures:"附图核对",prior_art:"现有技术检索",legal_opinion:"最终法律意见"};
+const priorityLabels={high:"优先讨论",medium:"常规关注",low:"补充确认"};
+const provenanceLabels={ai:"AI 复核",human:"人工复核",ai_with_human_review:"AI 与人工复核"};
+const locationLabels={independent_claim:"独立权利要求",dependent_claim:"从属权利要求",description:"说明书"};
+const sourceIndex=new Map(),references=new Map();
+let selected=null;
+function paragraph(parent,text,className){parent.append(el("p",text,className));}
+function goToEvidence(item){
+ const target=sourceIndex.get(item.block_id);if(!target)return;
+ if(selected){selected.node.classList.remove("selected");selected.textNode.textContent=selected.text;}
+ target.node.classList.add("selected");
+ const start=target.text.indexOf(item.quote);
+ target.textNode.replaceChildren(document.createTextNode(target.text.slice(0,start)),el("mark",item.quote),document.createTextNode(target.text.slice(start+item.quote.length)));
+ selected=target;
+ const body=$("source-body"),mark=target.textNode.querySelector("mark");
+ const headerHeight=target.heading.getBoundingClientRect().height;
+ body.scrollTop+=mark.getBoundingClientRect().top-body.getBoundingClientRect().top-headerHeight-14;
+ if(window.matchMedia("(max-width:900px)").matches)$("source").scrollIntoView({block:"start"});
+ $("source-status").textContent="已定位 "+target.label+"（"+item.block_id+"）；高亮为逐字引文。";
+}
+function evidence(items){
+ const row=el("div",undefined,"citations");
+ items.forEach(function(item){
+  const target=sourceIndex.get(item.block_id),key=JSON.stringify([item.block_id,item.quote]);
+  if(!references.has(key))references.set(key,{number:references.size+1,item:item,source:target});
+  const ref=references.get(key),button=el("button",undefined,"cite");button.type="button";
+  button.append(el("span","["+ref.number+"]","cite-number"),document.createTextNode(target.label));
+  button.title=item.block_id+"：「"+item.quote+"」";button.setAttribute("aria-label","核对 "+target.label+"，"+item.block_id+"："+item.quote);
+  button.addEventListener("click",function(){goToEvidence(item);});row.append(button);
+ });return row;
+}
+document.title=bundle.case.title+" · 专利第二意见";
+$("case-title").textContent=bundle.case.title;
+$("finding-count").textContent=review.findings.length?"本轮提出 "+review.findings.length+" 项沟通发现":"本轮未形成需沟通的发现";
+$("origin-label").textContent=bundle.case.origin==="synthetic"?"合成教学案例":"用户提供材料";
+const metaItems=[["复核对象","中国 · 发明专利申请稿"],["程序阶段",bundle.case.stage==="pre-filing"?"提交前草稿":"程序阶段未确认"],["意见来源",provenanceLabels[review.provenance.reviewer_kind]],["材料建立",bundle.created_at.slice(0,10)]];
+metaItems.forEach(function(item){const pair=el("div");pair.append(el("dt",item[0]),el("dd",item[1]));$("meta").append(pair);});
+const technicalCount=bundle.documents.filter(function(doc){return doc.role!=="application_draft";}).length;
+let technicalNumber=0;
+bundle.documents.forEach(function(doc){
+ const role=doc.role==="application_draft"?"申请稿":"技术材料";if(doc.role!=="application_draft")technicalNumber++;
+ const label=role+(role==="技术材料"&&technicalCount>1?" "+technicalNumber:"");
+ const heading=el("h3",undefined,"document-heading");heading.append(el("strong",label),el("span",doc.filename));$("source-body").append(heading);
+ doc.blocks.forEach(function(block,index){
+  const node=el("div",undefined,"source-block"),id=el("span",undefined,"block-id");
+  id.append(el("span","第 "+(index+1)+" 段"),el("code",block.id));node.append(id);
+  const textNode=el("p",block.text,"source-text");node.append(textNode);
+  sourceIndex.set(block.id,{node:node,textNode:textNode,text:block.text,label:label+" · 第"+(index+1)+"段",filename:doc.filename,heading:heading});
+  $("source-body").append(node);
+ });
+});
+paragraph($("overview-content"),review.overview.summary,"summary");
+if(review.overview.key_limitations.length)paragraph($("overview-content"),"关键限定与理解要点","subheading");
+const keyLimits=el("ol",undefined,"limitations-list");
+review.overview.key_limitations.forEach(function(item){const li=el("li");paragraph(li,item.text);li.append(evidence(item.evidence));keyLimits.append(li);});
+$("overview-content").append(keyLimits);
+if(!review.findings.length){
+ const empty=el("div",undefined,"empty");empty.append(el("strong","本轮未形成需沟通的发现"));
+ paragraph(empty,"这不等于通过全部检查或可以提交。请继续查看材料范围和未执行事项。");$("findings-content").append(empty);
+}
+function opinionRow(label,text,className){
+ const row=el("div",undefined,"opinion-row"+(className?" "+className:"")),content=el("div");
+ paragraph(content,text);paragraph(row,label);row.append(content);return{row:row,content:content};
+}
+review.findings.forEach(function(f){
+ const card=el("article",undefined,"finding"),tags=el("div",undefined,"tags");
+ tags.append(el("span",stateLabels[f.status],"tag "+f.status),el("span",priorityLabels[f.priority],"priority"));
+ const heading=el("div",undefined,"finding-heading");heading.append(el("span",f.id,"finding-number"),el("h3",f.title));card.append(tags,heading);
+ const body=el("div",undefined,"finding-body"),observation=opinionRow("观察",f.observation);observation.content.append(evidence(f.evidence));body.append(observation.row);
+ body.append(opinionRow("可能影响",f.impact).row,opinionRow("合理解释",f.alternative_explanation).row);
+ const details=el("details");details.append(el("summary","展开逐字依据"));
+ f.evidence.forEach(function(item){details.append(el("blockquote",sourceIndex.get(item.block_id).label+"（"+item.block_id+"）：「"+item.quote+"」"));});
+ body.append(details,opinionRow("建议确认",f.question,"question-row").row);card.append(body);$("findings-content").append(card);
+});
+review.technical_map.forEach(function(point){
+ const card=el("article",undefined,"mapping");card.append(el("h3",point.point));
+ paragraph(card,point.basis==="technical_material"?"依据：技术材料":"依据：仅申请稿，原始技术目标未确认","basis");card.append(evidence(point.source_evidence));
+ const table=el("table",undefined,"location-table");table.setAttribute("aria-label",point.point+"的记载位置");const tbody=el("tbody");
+ point.locations.forEach(function(location){
+  const row=el("tr"),head=el("th",locationLabels[location.kind]);head.scope="row";const cell=el("td");
+  paragraph(cell,location.label);cell.append(evidence(location.evidence));row.append(head,cell);tbody.append(row);
+ });
+ if(point.locations.length){table.append(tbody);card.append(table);}
+ paragraph(card,point.note,"subtle");$("mapping-content").append(card);
+});
+if(!review.technical_map.length)paragraph($("mapping-content"),"本轮未列出技术要点映射。","subtle");
+const notes=review.findings.map(function(f){return f.id+" · "+f.title+"\n"+f.question+"\n依据：\n"+f.evidence.map(function(e){return e.block_id+"：「"+e.quote+"」";}).join("\n");}).join("\n\n")||"本轮没有待沟通条目，可根据保护目标补充。";
+$("notes").value=notes;$("print-notes").textContent=notes;
+$("notes").addEventListener("input",function(){$("print-notes").textContent=$("notes").value;});
+function download(text,name,type){
+ const url=URL.createObjectURL(new Blob([text],{type:type})),link=el("a");link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
+ setTimeout(function(){URL.revokeObjectURL(url);},1000);
+}
+$("copy-notes").addEventListener("click",async function(){
+ try{await navigator.clipboard.writeText($("notes").value);$("action-status").textContent="沟通清单已复制。";}
+ catch(error){$("notes").focus();$("notes").select();$("action-status").textContent="浏览器未允许自动复制，已选中清单，请按 Ctrl+C 或使用系统复制。";}
+});
+$("download-notes").addEventListener("click",function(){download($("notes").value,bundle.case.id+"-questions.txt","text/plain;charset=utf-8");$("action-status").textContent="已发起编辑后清单的下载。";});
+$("download-report").addEventListener("click",function(){download(data.markdown,bundle.case.id+"-report.md","text/markdown;charset=utf-8");$("action-status").textContent="已发起原始报告下载；当前清单编辑请单独导出。";});
+let printDetails=null;
+window.addEventListener("beforeprint",function(){
+ if(printDetails)return;
+ printDetails=Array.from(document.querySelectorAll("details")).map(function(node){const state={node:node,open:node.open};node.open=true;return state;});
+ $("print-notes").textContent=$("notes").value;
+});
+window.addEventListener("afterprint",function(){if(printDetails)printDetails.forEach(function(state){state.node.open=state.open;});printDetails=null;});
+$("print-report").addEventListener("click",function(){window.print();});
+paragraph($("scope-content"),"模型声明已阅 "+validation.declared_reviewed_blocks+" / "+validation.total_blocks+" 个段落。这是阅读声明，不是完整阅读的机械证明。","subtle");
+if(validation.unreviewed_blocks.length)paragraph($("scope-content"),"部分复核：未声明阅读 "+validation.unreviewed_blocks.join("、"),"scope-warning");
+const checks=el("div",undefined,"checks");
+review.checks.forEach(function(check){
+ const card=el("div",undefined,"check"),title=el("div",undefined,"check-title");
+ title.append(el("strong",checkLabels[check.id]),el("span",stateLabels[check.status],"check-state"));card.append(title);paragraph(card,check.note);checks.append(card);
+});
+$("scope-content").append(checks);
+const limitations=el("ul",undefined,"subtle");
+Array.from(new Set(validation.warnings.concat(review.limitations))).forEach(function(text){limitations.append(el("li",text));});$("scope-content").append(limitations);
+const provenance=el("div",undefined,"provenance subtle");
+paragraph(provenance,"来源："+provenanceLabels[review.provenance.reviewer_kind]+" · 模型："+review.provenance.model+" · Skill："+review.provenance.skill_version);
+paragraph(provenance,"方法："+review.provenance.method+" · 材料建立时间："+bundle.created_at);
+paragraph(provenance,"材料包 SHA-256："+bundle.bundle_sha256);
+paragraph(provenance,"已校验 "+validation.citations_checked+" 处引用。"+validation.meaning);$("scope-content").append(provenance);
+references.forEach(function(ref){
+ const li=el("li");li.append(el("strong",ref.source.label+" · "+ref.source.filename+" "),el("code",ref.item.block_id));paragraph(li,"「"+ref.item.quote+"」");$("reference-list").append(li);
+});
+const navLinks=Array.from(document.querySelectorAll(".nav a"));
+function updateNavigation(){
+ let current="overview";document.querySelectorAll("main>.section").forEach(function(section){if(section.getBoundingClientRect().top<=130)current=section.id;});
+ navLinks.forEach(function(link){if(link.hash==="#"+current)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");});
+}
+window.addEventListener("scroll",updateNavigation,{passive:true});
+</script>
+</body>
+</html>
