@@ -6,9 +6,9 @@
 
 A portable AI Skill for reviewing Chinese invention patent application drafts. It helps inventors, applicants and IP practitioners explain claim limitations, compare supplied technical material and prepare questions for their patent attorney.
 
-[中文](README.md) · [Three interactive examples](demo/index.html) · [Validation record](docs/evaluation.md)
+[中文](README.md) · [Live examples](https://kaifandi8-droid.github.io/patent-second-opinion/) · [Download Alpha](https://github.com/kaifandi8-droid/patent-second-opinion/releases/tag/v0.1.0-alpha.1) · [Validation record](docs/evaluation.md)
 
-Version **0.1.0-alpha.1** is a local alpha candidate. Three synthetic cases have been reviewed by AI agents using the Skill. Human professional acceptance, real-user validation and comparative benchmarks are still pending.
+Version **0.1.0-alpha.1** is a public alpha. Three synthetic cases have been reviewed by AI agents using the Skill. Human professional acceptance, real-user validation and comparative benchmarks are still pending.
 
 ## What it produces
 
@@ -23,7 +23,9 @@ Zero findings is a valid outcome. Narrower claims are not automatically mistakes
 
 ## Try it
 
-Download the project and open **demo/index.html** locally. GitHub's file view does not execute the HTML; a hosted demo URL has not been configured.
+Open the [live demo](https://kaifandi8-droid.github.io/patent-second-opinion/) to explore source citations, edit the question list and print a report. These are saved reports from synthetic cases; the website does not accept uploads or run a new AI review.
+
+For offline use, get the package from the [Alpha release](https://github.com/kaifandi8-droid/patent-second-opinion/releases/tag/v0.1.0-alpha.1), extract it and open **demo/index.html** locally. The online and offline reports contain the same material.
 
 For your own case, copy the complete **skills/patent-second-opinion/** folder into the Skill directory configured by your AI host, then invoke **patent-second-opinion** with explicit input paths. It needs Python 3.10+ and a host that can read files and run scripts. You can also ask the host to read the repository's SKILL.md directly.
 

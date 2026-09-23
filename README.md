@@ -10,7 +10,7 @@
 
 **当前版本：0.1.0-alpha.1。** 已完成三份合成材料上的 AI 前向试用；尚未经过人工专业验收、真实用户验证或竞品效果对照。
 
-[查看三个演示案例](demo/index.html) · [English](README.en.md) · [使用说明](docs/usage.md) · [验证记录](docs/evaluation.md)
+[在线体验三个案例](https://kaifandi8-droid.github.io/patent-second-opinion/) · [下载 Alpha](https://github.com/kaifandi8-droid/patent-second-opinion/releases/tag/v0.1.0-alpha.1) · [English](README.en.md) · [使用说明](docs/usage.md) · [验证记录](docs/evaluation.md)
 
 ## 一次复核，你会拿到什么
 
@@ -25,7 +25,9 @@
 
 ## 先看效果
 
-下载项目后，在浏览器打开 **demo/index.html**。不需要安装依赖、提供 API Key 或上传文件。GitHub 文件页面不会直接运行 HTML，请先下载到本地；尚未配置在线演示地址。
+打开 [在线演示](https://kaifandi8-droid.github.io/patent-second-opinion/)，即可体验三个报告的原文定位、沟通清单编辑与打印功能。不需要安装依赖、提供 API Key 或上传文件。演示展示的是合成案例的已有报告，不提供在线上传或实时分析。
+
+也可以从 [Alpha 下载页](https://github.com/kaifandi8-droid/patent-second-opinion/releases/tag/v0.1.0-alpha.1) 获取试用包，解压后在浏览器打开 **demo/index.html**。离线报告与在线演示使用相同内容。
 
 | 案例 | 场景 | 本次 AI 输出 |
 | --- | --- | --- |
