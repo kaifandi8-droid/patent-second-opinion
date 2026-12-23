@@ -11,7 +11,7 @@ permissions: {}
 
 jobs:
   publish:
-    if: github.repository == 'kaifandi8-droid/patent-second-opinion' && github.event.before == '1d591048de8d4fb92e4d3c82164764b5d7c6932a'
+    if: github.repository == 'kaifandi8-droid/patent-second-opinion' && github.event.before == 'cd8700f8fe114f1a485260933a9aaa34ddaac676'
     runs-on: ubuntu-latest
     timeout-minutes: 4
     permissions:
@@ -28,7 +28,10 @@ jobs:
         run: |
           set -euo pipefail
           file="patent-second-opinion-$TAG.zip"
-          gh api "repos/$GH_REPO/contents/downloads/$file?ref=$SITE" -H 'Accept: application/vnd.github.raw+json' > "$file"
+          changes=$(gh api "repos/$GH_REPO/compare/$SOURCE...$GITHUB_SHA" --jq '.files[].filename')
+          test "$changes" = '.github/workflows/publish-alpha.yml'
+          curl --fail --silent --show-error --retry 2 --output "$file" \
+            "https://raw.githubusercontent.com/$GH_REPO/$SITE/downloads/$file"
           printf '%s  %s\n' "$DIGEST" "$file" > SHA256SUMS.txt
           sha256sum --check SHA256SUMS.txt
           cat > notes.md <<'NOTES'
@@ -49,5 +52,5 @@ jobs:
           40 项自动化测试通过。WPS 已验证样稿批注位置和正文保留。尚未完成 Microsoft Word 客户端验证、真实用户测试、专业盲评或同条件竞品对照。
           NOTES
           gh release create "$TAG" "$file" SHA256SUMS.txt --repo "$GH_REPO" \
-            --target "$SOURCE" --prerelease --title "专利第二意见 $TAG · 返稿复核与 Word 原稿批注" \
+            --target "$GITHUB_SHA" --prerelease --title "专利第二意见 $TAG · 返稿复核与 Word 原稿批注" \
             --notes-file notes.md
