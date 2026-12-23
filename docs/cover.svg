@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 276" width="1200" height="276" role="img" aria-labelledby="title">
+<title id="title">专利第二意见。初稿、批注、返稿，按原文追踪每个问题</title>
+<rect width="1200" height="276" rx="12" fill="#103e37"/>
+<path d="M50 45H225M48 221H648" stroke="#87ad99"/>
+<g font-family="Segoe UI,Microsoft Yahei,sans-serif" fill="#f7f6ed">
+<text x="50" y="79" font-size="18" letter-spacing="4" fill="#d5e8da">PATENT SECOND OPINION</text>
+<text x="46" y="152" font-family="Songti SC,SimSun,serif" font-size="64" font-weight="700">专利第二意见</text>
+<text x="50" y="199" font-size="22">从初稿到返稿，追踪每一个值得问的问题。</text>
+<g transform="translate(756 23) rotate(-7 174 127)">
+<rect x="0" y="22" width="308" height="192" rx="7" fill="#98baab"/><rect x="16" y="8" width="310" height="202" rx="7" fill="#fffdf3"/>
+<text x="42" y="46" font-family="Georgia,serif" font-weight="bold" font-size="20" fill="#173e37">02</text>
+<path d="M93 39H299 M43 67H299 M43 92H255 M43 116H289 M43 140H220 M43 165H134" stroke="#a5b5ab" stroke-width="5" stroke-linecap="round"/>
+<path d="M56 116H212" stroke="#e9a641" stroke-width="20" opacity=".63"/><path d="M205 123l25 22" stroke="#d9a449" stroke-width="3"/>
+</g>
+<rect x="903" y="156" width="249" height="77" rx="7" fill="#ffdfa6"/>
+<text x="921" y="183" font-size="15" font-weight="bold" fill="#92472b">F1　部分回应</text>
+<text x="921" y="211" font-size="19" fill="#173e37">断网后，谁来报警？</text>
+</g></svg>

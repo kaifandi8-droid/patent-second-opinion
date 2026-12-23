@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>冷链终端 · 返稿复核</title><style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(94%,1060px);color:#173b36;background:#f7f6ef;
+font:16px/1.75 'Segoe UI','Microsoft YaHei',sans-serif;overflow-wrap:anywhere;padding:32px 8px 70px}
+header{border-top:5px solid #135b51;padding-top:17px}h1{font-size:clamp(27px,4vw,44px);line-height:1.25;margin:12px 0}
+h2{margin:34px 0 10px;font-size:21px}h3{font-size:17px;margin:10px 0}small,summary{color:#425e59}
+a{color:#0b6153;text-underline-offset:4px}nav{display:flex;gap:24px;flex-wrap:wrap}
+article,details{background:#fffefa;padding:18px 22px;border:1px solid #cad6cd;margin:12px 0}
+mark{background:#ffdfa1;color:#532a10}strong{color:#914423}blockquote{border-left:3px solid #bad4ca;margin:12px 0;padding-left:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.grid div{min-width:0;background:#f8f2e7;padding:14px}
+.grid div+div{background:#edf5f0}p{margin:9px 0;white-space:pre-wrap}summary{cursor:pointer}
+:target{outline:2px solid #b6713f;outline-offset:4px}section:target{outline:0}
+@media(max-width:700px){.grid{grid-template-columns:1fr}article,details{padding:15px}}
+@media print{nav{display:none}body{width:100%;padding:0;font:11pt/1.45 serif}article,h2{break-inside:avoid}h2{break-after:avoid}}
+</style><body><header>专利第二意见　/　合成教学案例
+<h1>冷链终端　返稿复核</h1><small>原稿 abcc3db2b2a9 → 返稿 0c0430155624</small>
+<p>逐项核对上轮问题，再检查清单之外的变化。段落差异由程序计算，回应状态来自复核记录。原句消失或保留都不能证明问题已经解决。</p>
+<nav><a href="#issues">上轮意见 1</a><a href="#changes">变化区段 2</a><a href="#added">新增提问 1</a><a href="#text">返稿全文</a></nav></header>
+<section id="issues"><h2>上轮问题有回应吗？</h2>
+<article><strong>F1　部分回应</strong>
+
+<h3>说明书写了断网时能现场报警，权利要求 2 写的是保存和补传数据，现场报警这一步准备怎么保护？</h3>
+<p>教学判断：返稿权利要求 2 增加了断网时由本地控制器判断超温的步骤，仍需确认是否有意让现场蜂鸣只出现在说明书中。请代理师说明与权利要求 1 的云端指令如何衔接。</p>
+<small>本次判断的返稿依据</small><blockquote><a href="#draft:p0005">返稿 · 权利要求2</a>　由本地控制器判断是否超温</blockquote><blockquote><a href="#draft:p0010">返稿 · 说明书[0003]</a>　超过阈值时直接驱动蜂鸣器</blockquote>
+<details><summary>核对上轮申请稿引文及去向</summary>
+<p>原稿 · 说明书[0003]　原句仍在　<a href="#draft:p0010">返稿 · 说明书[0003]</a><br>[0003] 在通信中断时，本地控制器仍将采样值与预存阈值比较，超过阈值时直接驱动蜂鸣器，并保存待上传记录。</p>
+<p>原稿 · 权利要求1　原句仍在　<a href="#draft:p0004">返稿 · 权利要求1</a><br>将每个采样值发送至云端服务器；由云端服务器判断所述采样值是否超过阈值并返回报警指令；由采集终端根据接收到的报警指令触发蜂鸣器。</p>
+<p>原稿 · 权利要求2　未找到原句<br>2. 根据权利要求1所述的方法，其特征在于，采集终端在通信中断时将所述采样值存入本地存储器，在通信恢复后按采集顺序上传。</p>
+<p>原稿 · 权利要求3　未找到原句<br>3. 根据权利要求1所述的方法，其特征在于，所述温度传感器的采样周期为一分钟。</p>
+</details></article>
+</section><section id="changes"><h2>逐段对照</h2>
+<article><strong>改写</strong><div class="grid">
+<div><b>原稿</b><p><small>原稿 · 第1段</small><br>冷链采集终端　<mark>初</mark>稿 <mark>A</mark></p><p><small>原稿 · 第2段</small><br>本文件为合成教学材料，不对应真实专利、客户或授权结论。版本：<mark>初</mark>稿 <mark>A</mark>。</p></div>
+<div><b>返稿</b><p><small>返稿 · 第1段</small><br>冷链采集终端　<mark>返</mark>稿 <mark>B</mark></p><p><small>返稿 · 第2段</small><br>本文件为合成教学材料，不对应真实专利、客户或授权结论。版本：<mark>返</mark>稿 <mark>B</mark>。</p></div>
+</div></article>
+<article><strong>改写</strong><div class="grid">
+<div><b>原稿</b><p><small>原稿 · 权利要求2</small><br>2. 根据权利要求1所述的方法，其特征在于，采集终端在通信中断时将所述采样值存入本地存储器，在通信恢复后按采集顺序上传。</p><p><small>原稿 · 权利要求3</small><br>3. 根据权利要求1所述的方法，其特征在于，所述温度传感器的采样周期为<mark>一</mark>分钟。</p></div>
+<div><b>返稿</b><p><small>返稿 · 权利要求2</small><br>2. 根据权利要求1所述的方法，其特征在于，采集终端在通信中断时<mark>由本地控制器判断是否超温，并</mark>将所述采样值存入本地存储器，在通信恢复后按采集顺序上传。</p><p><small>返稿 · 权利要求3</small><br>3. 根据权利要求1所述的方法，其特征在于，所述温度传感器的采样周期为<mark>十</mark>分钟。</p></div>
+</div></article>
+</section><section id="added"><h2>这次还要问什么？</h2>
+<article>权利要求 3 的采样周期从一分钟变为十分钟。这项变化是否经过研发确认？<blockquote><a href="#draft:p0006">返稿 · 权利要求3</a>　采样周期为十分钟</blockquote></article>
+</section><h2>核对范围</h2><p>仅比较所抽取的两版申请稿。段落移动可能显示成删除和新增。技术材料沿用上轮，未核对变动的技术目标。未进行授权判断。</p>
+<p>未执行现有技术检索、新颖性/创造性、FTO 或最终法律结论评估。</p>
+<details><summary>上轮复核限制与未完整执行的检查</summary>
+<p>本版由AI按2026-10-11作者反馈修订原始示例，保留原始阅读声明；不是一次新的前向测试，也不表示全部专业结论已获作者或独立专家验收。</p>
+<p>原始AI试用的案件输入为指定bundle.json及reading.md中的初稿A和配套技术说明，声明已读全部19个段落；本次仅基于既有示例及作者反馈作报告修订，不新增案件材料。</p>
+<p>未获得已确认的权利要求取舍理由、实物运行记录、附图或实验数据，不能判断未明示的设计目的，也不能把技术材料陈述当成已经验证的效果。</p>
+<p>技术材料所说可以调整采样周期未说明是设计选型、人工设置还是运行时自动调整；本次不补造控制机制或实施例。</p>
+<p>未开展现有技术检索、新颖性或创造性判断、FTO及最终法律意见，也未核实具体案件适用的法律条文。</p>
+<p>引文和格式校验只能检查输出结构及引用与指定段落的对应关系，不能证明本次语义推理、优先级或保护策略判断正确。</p>
+<p>模型精确标识在本次执行上下文中不可见，按unknown记录；本地脚本处理材料不表示模型分析在离线环境完成。</p>
+<p>附图核对（未执行）材料明确未提供附图；本次未作附图核对。</p>
+<p>现有技术检索（未执行）没有进行现有技术检索或新颖性、创造性评估；教学技术材料也不证明新颖性。</p>
+<p>最终法律意见（未执行）仅作草稿理解和技术表达对照，不作最终保护范围、充分公开、支持性、授权概率、FTO或其他最终法律结论。</p>
+</details>
+<section id="text"><h2>本次返稿全文</h2>
+<article id="draft:p0001"><p><small>返稿 · 第1段</small><br>冷链采集终端　返稿 B</p><a href="#issues">回到上轮意见</a></article>
+<article id="draft:p0002"><p><small>返稿 · 第2段</small><br>本文件为合成教学材料，不对应真实专利、客户或授权结论。版本：返稿 B。</p><a href="#issues">回到上轮意见</a></article>
+<article id="draft:p0003"><p><small>返稿 · 第3段</small><br>权利要求书</p><a href="#issues">回到上轮意见</a></article>
+<article id="draft:p0004"><p><small>返稿 · 权利要求1</small><br>1. 一种冷链温度采集方法，其特征在于，包括：由采集终端读取温度传感器的采样值；将每个采样值发送至云端服务器；由云端服务器判断所述采样值是否超过阈值并返回报警指令；由采集终端根据接收到的报警指令触发蜂鸣器。</p><a href="#issues">回到上轮意见</a></article>
+<article id="draft:p0005"><p><small>返稿 · 权利要求2</small><br>2. 根据权利要求1所述的方法，其特征在于，采集终端在通信中断时由本地控制器判断是否超温，并将所述采样值存入本地存储器，在通信恢复后按采集顺序上传。</p><a href="#issues">回到上轮意见</a></article>
+<article id="draft:p0006"><p><small>返稿 · 权利要求3</small><br>3. 根据权利要求1所述的方法，其特征在于，所述温度传感器的采样周期为十分钟。</p><a href="#issues">回到上轮意见</a></article>
+<article id="draft:p0007"><p><small>返稿 · 第7段</small><br>说明书</p><a href="#issues">回到上轮意见</a></article>
+<article id="draft:p0008"><p><small>返稿 · 说明书[0001]</small><br>[0001] 本方案用于冷链运输中的温度记录与报警。采集终端包括温度传感器、本地控制器、本地存储器、无线通信模块和蜂鸣器。</p><a href="#issues">回到上轮意见</a></article>
+<article id="draft:p0009"><p><small>返稿 · 说明书[0002]</small><br>[0002] 在通信正常时，终端将采样值上传云端，由云端判断是否超温并返回报警指令。</p><a href="#issues">回到上轮意见</a></article>
+<article id="draft:p0010"><p><small>返稿 · 说明书[0003]</small><br>[0003] 在通信中断时，本地控制器仍将采样值与预存阈值比较，超过阈值时直接驱动蜂鸣器，并保存待上传记录。</p><a href="#issues">回到上轮意见</a></article>
+<article id="draft:p0011"><p><small>返稿 · 说明书[0004]</small><br>[0004] 通信恢复后，终端上传本地保存的记录。本教学稿未提供附图或实验数据。</p><a href="#issues">回到上轮意见</a></article>
+</section></body></html>

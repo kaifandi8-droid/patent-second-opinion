@@ -1,11 +1,11 @@
 {
   "status": "valid",
-  "citations_checked": 25,
+  "citations_checked": 29,
   "declared_reviewed_blocks": 19,
   "total_blocks": 19,
   "unreviewed_blocks": [],
   "warnings": [
     "未执行现有技术检索、新颖性/创造性、FTO 或最终法律结论评估。"
   ],
-  "meaning": "仅验证结构、版本及引文存在，不证明语义或法律判断正确。"
+  "meaning": "仅核对版本、结构、逐字引文及可识别的位置标记。引文是否支持意见、技术对照是否充分仍需人工判断。"
 }

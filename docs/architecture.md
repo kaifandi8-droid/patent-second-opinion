@@ -8,7 +8,7 @@
         ↓ 当前 AI 宿主按 Skill 逐段复核
     review.json
         ↓ validate / render
-    report.html + report.md + validation.json
+    report.html + report.md + report.docx + [questions.docx] + validation.json
 
 ## 确定性辅助层
 
@@ -31,3 +31,11 @@ Skill 要求先读全材料，再解释和核对；没有问题数量指标。�
 未引入第三方 Python 代码或运行时包。Skill 与报告模板从本项目编写；外部参考仅以链接保留。
 
 不建立云端案件库、遥测、账号、支付或自动发送功能。模型宿主仍可能使用远端服务。
+
+## 离线 Word 导出
+
+仅在意见校验通过后构建两种文档。word_export.py 从同一报告视图生成静态 OOXML 部件和清单前后片段，命令行通过标准库封装 DOCX。单文件 HTML 使用同一组部件，只把当前清单作为已转义的纯文本放入预留位置，再用浏览器在本地封装。沟通单从独立的最小字段集构建，不通过隐藏或删除内部报告内容生成。完整 HTML 仍包含材料，不能当作对外文件。
+
+## 第二轮复核
+
+recheck 用同一份返稿字节抽取正文并计算版本指纹，把上轮材料、上轮意见和本轮返稿三个指纹写入 decisions.json。文字差异和复核状态分离。与程序提取结果冲突的返稿引文不得作为判断依据。annotate 只接受上轮已校验的申请稿引文，按段落和唯一子串定位，在保留原文的副本中写入原生批注范围。详见[使用示例](followup.md)。

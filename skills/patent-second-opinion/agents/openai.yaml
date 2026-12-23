@@ -1,4 +1,4 @@
 interface:
   display_name: "专利第二意见"
-  short_description: "读懂中国发明专利申请稿，核对技术表达，生成有原文依据的沟通清单"
+  short_description: "复核中国发明专利草稿，追踪代理返稿，在选定原句添加 Word 批注"
   default_prompt: "使用 $patent-second-opinion 复核这份申请稿，并生成可追溯的第二意见报告。"

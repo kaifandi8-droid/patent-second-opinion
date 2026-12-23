@@ -3,16 +3,20 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import html
 import json
 import re
 import sys
 import zipfile
 import xml.etree.ElementTree as ET
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "0.1.0-alpha.1"
+from word_export import word_plan, write_word
+
+VERSION = "0.2.0-alpha.1"
 MAX_INPUT_BYTES = 20 * 1024 * 1024
 MAX_TOTAL_TEXT = 180000
 
@@ -140,7 +144,7 @@ def read_document(path, doc_id, role):
     raw = path.read_bytes()
     warnings = []
     if path.suffix.lower() == ".docx":
-        pieces, warnings = docx_blocks(path)
+        pieces, warnings = docx_blocks(io.BytesIO(raw))
     elif path.suffix.lower() in {".md", ".txt"}:
         try:
             text = raw.decode("utf-8-sig")
@@ -311,6 +315,7 @@ def validate_data(bundle, review):
         require_object(limit, "key_limitation")
         require_text(limit.get("text"), "key_limitation.text")
         evidence(limit.get("evidence"), "key_limitation.evidence", "application_draft")
+    positions = source_positions(bundle)
     for item in require_list(review.get("technical_map"), "technical_map"):
         require_object(item, "technical_map item")
         require_text(item.get("point"), "technical_map.point")
@@ -321,10 +326,11 @@ def validate_data(bundle, review):
         evidence(item.get("source_evidence"), "source_evidence", role)
         for location in require_list(item.get("locations"), "locations"):
             require_object(location, "location")
-            if location.get("kind") not in ("independent_claim", "dependent_claim", "description"):
+            if location.get("kind") not in ("independent_claim", "dependent_claim", "description", "paragraph"):
                 raise ReviewError("未知记载位置类型。")
             require_text(location.get("label"), "location.label")
             evidence(location.get("evidence"), "location.evidence", "application_draft")
+            check_location(location, positions)
     ids = set()
     for finding in require_list(review.get("findings"), "findings"):
         require_object(finding, "finding")
@@ -339,6 +345,14 @@ def validate_data(bundle, review):
         for key in ("title", "observation", "impact", "alternative_explanation", "question"):
             require_text(finding.get(key), "finding." + key)
         evidence(finding.get("evidence"), "finding.evidence")
+        if "scope" in finding or "focus" in overview:
+            if finding.get("scope") not in ("cross_material", "draft_only"):
+                raise ReviewError("请指定 finding.scope 为 cross_material 或 draft_only。")
+            roles = {role_index[e["block_id"]] for e in finding["evidence"]}
+            if finding["scope"] == "cross_material" and roles != {"technical_material", "application_draft"}:
+                raise ReviewError(fid + " 跨材料意见需要技术材料与申请稿两侧的逐字依据。")
+            if finding["scope"] == "draft_only" and roles != {"application_draft"}:
+                raise ReviewError(fid + " 稿内意见只能引用申请稿。")
     checks = require_list(review.get("checks"), "checks")
     required_checks = {"claim_reading", "technical_alignment", "internal_consistency", "figures", "prior_art", "legal_opinion"}
     check_ids = set()
@@ -356,8 +370,21 @@ def validate_data(bundle, review):
             raise ReviewError("当前版本未支持该检查，不得宣称已执行: " + cid)
         if cid == "technical_alignment" and not has_technical and check["status"] != "not_performed":
             raise ReviewError("未提供技术材料，不能宣称完成技术对照。")
+        if cid == "technical_alignment" and check["status"] != "not_performed":
+            if not any(p["basis"] == "technical_material" for p in review["technical_map"]):
+                raise ReviewError("technical_map 缺少来自技术材料的要点，不能标记技术对照已执行或部分执行。")
     if check_ids != required_checks:
         raise ReviewError("必须完整列出六项检查及其状态。")
+    if "focus" in overview:
+        focus = require_object(overview["focus"], "overview.focus")
+        require_text(focus.get("goal"), "focus.goal")
+        evidence(focus.get("evidence"), "focus.evidence")
+        roles = {role_index[e["block_id"]] for e in focus["evidence"]}
+        compared = any(c["id"] == "technical_alignment" and c["status"] != "not_performed" for c in checks)
+        if "application_draft" not in roles or (compared and "technical_material" not in roles):
+            raise ReviewError("首屏须引用申请稿，已做技术对照时还须引用技术材料。")
+        if not any(not optional(f) for f in review["findings"]):
+            require_text(focus.get("reason"), "focus.reason")
     for limitation in require_list(review.get("limitations"), "limitations"):
         require_text(limitation, "limitation")
     missing = sorted(set(block_index) - reviewed_set)
@@ -367,7 +394,7 @@ def validate_data(bundle, review):
     return {"status": "valid", "citations_checked": citation_count,
             "declared_reviewed_blocks": len(reviewed_set), "total_blocks": len(block_index),
             "unreviewed_blocks": missing, "warnings": warnings,
-            "meaning": "仅验证结构、版本及引文存在，不证明语义或法律判断正确。"}
+            "meaning": "仅核对版本、结构、逐字引文及可识别的位置标记。引文是否支持意见、技术对照是否充分仍需人工判断。"}
 
 
 def validate(args):
@@ -393,17 +420,137 @@ def markdown_text(value):
     return value
 
 
-def markdown_report(bundle, review, validation):
+def source_positions(bundle):
+    """Extract explicit document numbers. Never infer claim scope from prose."""
+    positions = {}
+    technical_count = sum(doc["role"] == "technical_material" for doc in bundle["documents"])
+    technical_number = 0
+    for doc in bundle["documents"]:
+        is_draft = doc["role"] == "application_draft"
+        if is_draft:
+            document_label = "申请稿"
+        else:
+            technical_number += 1
+            document_label = "技术材料" + (str(technical_number) if technical_count > 1 else "")
+        section = None
+        candidates = {}
+        for number, block in enumerate(doc["blocks"], 1):
+            text = block["text"].strip()
+            heading = re.sub(r"^#{1,6}\s*", "", text).strip()
+            positions[block["id"]] = (document_label + f" · 第{number}段", None, None)
+            if is_draft:
+                if heading in {"权利要求书", "权利要求"}:
+                    section = "claims"
+                elif heading == "说明书":
+                    section = "description"
+                elif heading in {"摘要", "说明书摘要", "附图", "说明书附图"}:
+                    section = None
+                elif block.get("kind") != "heading" and not text.startswith("#"):
+                    claim = re.match(r"^([1-9][0-9]*)[.．、]\s*(?=[^\d\s])", text)
+                    paragraph = re.match(r"^\[([0-9]{4,})\]\s*(?=\S)", text)
+                    if section == "claims" and claim:
+                        candidates[block["id"]] = ("claims", claim.group(1))
+                    elif section == "description" and paragraph:
+                        candidates[block["id"]] = ("description", paragraph.group(1))
+                else:
+                    section = None
+        counts = Counter(candidates.values())
+        for bid, (family, number) in candidates.items():
+            if counts[family, number] == 1:
+                title = "权利要求" + number if family == "claims" else "说明书[" + number + "]"
+                positions[bid] = (document_label + " · " + title, family, number)
+    return positions
+
+
+def check_location(location, positions):
+    """Check structured contradictions only. Uncertain labels are never published."""
+    label = re.sub(r"\s+", "", location["label"]).split("（")[0].split("(")[0]
+    claims = re.findall(r"权利要求第?(\d+)", label)
+    paragraphs = re.findall(r"[\[【](\d+)[\]】]", label)
+    known = [positions[e["block_id"]] for e in location["evidence"]]
+    for title, family, number in known:
+        if family is None:
+            continue
+        kind = location["kind"]
+        if family == "claims":
+            conflict = kind == "description" or "说明书" in label or paragraphs or (claims and number not in claims)
+        else:
+            conflict = kind.endswith("_claim") or "权利要求" in label or (paragraphs and number not in paragraphs)
+        if conflict:
+            raise ReviewError("记载位置与引用段落不符，请核对 " + title + "。")
+    if all(family for _, family, _ in known):
+        if set(claims + paragraphs) - {number for _, _, number in known}:
+            raise ReviewError("记载位置包含没有对应引文的编号。")
+
+
+def optional(finding):
+    return finding["status"] == "question" and finding["priority"] == "low"
+
+
+def display_locations(review, positions):
+    """Replace reviewer labels with actual sources. Keep claim type as an attributed opinion."""
+    points = []
+    for point in review["technical_map"]:
+        rows = []
+        for loc in point["locations"]:
+            for item in loc["evidence"]:
+                title, family, _ = positions[item["block_id"]]
+                classification = ""
+                if family == "claims":
+                    classification = {"independent_claim": "复核归类为独立权利要求",
+                                      "dependent_claim": "复核归类为从属权利要求"}.get(loc["kind"], "")
+                rows.append({"label": title, "classification": classification, "evidence": [item]})
+        points.append({**point, "locations": rows})
+    return {**review, "technical_map": points}
+
+
+def report_view(bundle, review, labels):
+    """One reading order, question list and source index for all formats."""
+    focus = review["overview"].get("focus")
+    active = [f for f in review["findings"] if not optional(f)]
+    active.sort(key=lambda f: ("high", "medium", "low").index(f["priority"]))
+    notes = []
+    for n, finding in enumerate(active, 1):
+        refs = dict.fromkeys(labels[e["block_id"]] for e in finding["evidence"])
+        notes.append(f"{n}. " + finding["question"] + "\n参考位置：" + "、".join(refs))
+    technical = any(doc["role"] == "technical_material" for doc in bundle["documents"])
+    alignment = next(c["status"] for c in review["checks"] if c["id"] == "technical_alignment")
+    boundary = ""
+    if not technical:
+        boundary = "只有申请稿。原始技术目标未确认，无法判断有无遗漏。"
+    elif alignment != "performed":
+        boundary = "技术材料对照" + STATUS_LABELS[alignment] + "，无法判断有无遗漏。"
+    if focus:
+        heading = "技术目标" if alignment != "not_performed" else "稿件描述"
+        goal, excerpts = focus["goal"], focus["evidence"]
+    else:
+        heading, goal = "稿件摘要", review["overview"]["summary"]
+        limits = review["overview"]["key_limitations"]
+        excerpts = active[0]["evidence"] if active else limits[0]["evidence"] if limits else []
+    return {"heading": heading, "goal": goal, "excerpts": excerpts, "boundary": boundary,
+            "action": "先问代理师" if active else "本轮暂无必问项",
+            "message": active[0]["question"] if active else focus["reason"] if focus else
+                       "本轮没有列出必问项，仍需核对材料范围和未执行事项。",
+            "notes": "\n\n".join(notes)}
+
+
+def markdown_report(bundle, review, validation, view, labels):
     t = markdown_text
     lines = ["# 专利第二意见 · " + t(bundle["case"]["title"]), "",
              "版本 " + VERSION + " · " +
              ("合成教学案例" if bundle["case"]["origin"] == "synthetic" else "用户提供材料"), "",
-             "## 稿件在说什么", "", t(review["overview"]["summary"]), ""]
+             "## " + view["heading"], "", t(view["goal"]), ""]
 
     def citations(evidence):
         for item in evidence:
-            lines.extend(["- " + t(item["block_id"]) + "：「" + t(item["quote"]) + "」", ""])
+            lines.extend(["- " + t(labels[item["block_id"]]) + "：「" + t(item["quote"]) + "」", ""])
 
+    if view["boundary"]:
+        lines.extend([view["boundary"], ""])
+    citations(view["excerpts"])
+    lines.extend(["**" + view["action"] + "**", "", t(view["message"]), ""])
+    if "focus" in review["overview"]:
+        lines.extend(["## 稿件解读", "", t(review["overview"]["summary"]), ""])
     for item in review["overview"]["key_limitations"]:
         lines.extend([t(item["text"]), ""])
         citations(item["evidence"])
@@ -416,23 +563,22 @@ def markdown_report(bundle, review, validation):
                       t(finding["observation"]), "", "**为什么值得关注**", "", t(finding["impact"]), "",
                       "**可能的合理解释**", "", t(finding["alternative_explanation"]), ""])
         citations(finding["evidence"])
+        if optional(finding):
+            lines.extend(["**后续可选 · 不列入默认清单**", "", t(finding["question"]), ""])
     lines.extend(["## 技术要点与记载位置", ""])
     for point in review["technical_map"]:
         lines.extend(["### " + t(point["point"]), "",
                       "依据：" + ("技术材料" if point["basis"] == "technical_material" else "仅申请稿"), ""])
         citations(point["source_evidence"])
         for location in point["locations"]:
-            lines.extend([t(location["label"]), ""])
+            if location["classification"]:
+                lines.extend([location["classification"], ""])
             citations(location["evidence"])
         lines.extend([t(point["note"]), ""])
     if not review["technical_map"]:
         lines.extend(["本轮未列出技术要点映射。", ""])
     lines.extend(["## 给代理师的沟通清单", ""])
-    for finding in review["findings"]:
-        lines.extend([finding["id"] + " · " + t(finding["question"]), ""])
-        citations(finding["evidence"])
-    if not review["findings"]:
-        lines.extend(["本轮没有待沟通条目，可根据保护目标补充。", ""])
+    lines.extend([t(view["notes"]).replace("\n参考位置", "\n\n参考位置") or "本轮暂无必问项。", ""])
     lines.extend(["## 复核范围与限制", "",
                   f"模型声明已阅 {validation['declared_reviewed_blocks']}/{validation['total_blocks']} 个段落。"
                   "这是阅读声明，不是完整阅读的机械证明。", ""])
@@ -442,7 +588,7 @@ def markdown_report(bundle, review, validation):
     for limitation in dict.fromkeys(validation["warnings"] + review["limitations"]):
         lines.extend(["- " + t(limitation), ""])
     if validation["unreviewed_blocks"]:
-        lines.extend(["未声明阅读的段落：" + ", ".join(validation["unreviewed_blocks"]), ""])
+        lines.extend(["未声明阅读的段落：" + "、".join(t(labels[bid]) for bid in validation["unreviewed_blocks"]), ""])
     lines.extend(["## 来源与版本", "",
                   "意见来源：" + t(review["provenance"]["reviewer_kind"]), "",
                   "模型：" + t(review["provenance"]["model"]), "",
@@ -458,12 +604,21 @@ def render(args):
     bundle, review = load_json(args.bundle), load_json(args.review)
     validation = validate_data(bundle, review)
     output = Path(args.out).resolve()
-    targets = ("report.html", "report.md", "validation.json")
+    targets = ("report.html", "report.md", "validation.json", "report.docx", "questions.docx")
     if any((output / name).exists() for name in targets):
         raise ReviewError("目标目录已有报告，请使用新目录，避免覆盖已有意见。")
-    markdown = markdown_report(bundle, review, validation)
-    payload = json.dumps({"bundle": bundle, "review": review, "validation": validation,
-                          "markdown": markdown}, ensure_ascii=False)
+    positions = source_positions(bundle)
+    labels = {bid: pos[0] for bid, pos in positions.items()}
+    review = display_locations(review, positions)
+    view = report_view(bundle, review, labels)
+    markdown = markdown_report(bundle, review, validation, view, labels)
+    plan = word_plan(bundle, review, validation, view, labels, CHECK_LABELS, STATUS_LABELS)
+    documents = {"report.docx": write_word(plan, "report", view["notes"])}
+    if view["notes"].strip():
+        documents["questions.docx"] = write_word(plan, "questions", view["notes"])
+    payload = json.dumps({"word": plan, "bundle": bundle, "review": review, "validation": validation,
+                          "markdown": markdown, "source_labels": labels,
+                          "view": view}, ensure_ascii=False)
     for character, escaped in (("&", "\\u0026"), ("<", "\\u003c"), (">", "\\u003e"),
                                ("\u2028", "\\u2028"), ("\u2029", "\\u2029")):
         payload = payload.replace(character, escaped)
@@ -474,8 +629,57 @@ def render(args):
     (output / "report.html").write_text(template.replace("__PSO_DATA__", payload), encoding="utf-8")
     (output / "report.md").write_text(markdown, encoding="utf-8")
     write_json(output / "validation.json", validation)
-    return {"status": "rendered", "html": str(output / "report.html"),
+    for name, content in documents.items():
+        with (output / name).open("xb") as handle:
+            handle.write(content)
+    return {"status": "rendered", "word": [str(output / name) for name in documents],
+            "html": str(output / "report.html"),
             "markdown": str(output / "report.md"), "validation": validation}
+
+
+def followup(args):
+    bundle, review = load_json(args.bundle), load_json(args.review)
+    valid = validate_data(bundle, review)
+    drafts = [d for d in bundle["documents"] if d["role"] == "application_draft"]
+    if len(drafts) != 1 or drafts[0]["id"] != "draft" or not drafts[0]["blocks"]:
+        raise ReviewError("需要一份有正文的原申请稿。")
+    draft = drafts[0]
+    digest = require_text(draft.get("sha256"), "draft.sha256")
+    if not re.fullmatch("[0-9a-f]{64}", digest):
+        raise ReviewError("申请稿指纹格式无效。")
+    out = Path(args.out).resolve()
+    if out.exists():
+        raise ReviewError("操作需要新的输出目录，请保留已有结果。")
+    if args.command == "annotate":
+        from annotate import annotate
+        path = Path(args.draft)
+        if path.suffix.lower() != ".docx" or draft.get("format") != "docx":
+            raise ReviewError("请用 prepare 时的原始 DOCX 执行批注。")
+        if not path.is_file() or path.stat().st_size > MAX_INPUT_BYTES:
+            raise ReviewError("文件不存在或过大。")
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise ReviewError("原稿版本不一致，不能写批注。")
+        pieces, _ = docx_blocks(io.BytesIO(data))
+        expected = [{"id": f"draft:p{n:04d}", "text": text, "kind": kind}
+                    for n, (text, kind) in enumerate(pieces, 1)]
+        if expected != draft["blocks"]:
+            raise ReviewError("原稿抽取结果与材料包不一致。")
+        return annotate(data, draft, review, load_json(args.anchors), out)
+    from recheck import compare, write_result
+    revised = read_document(Path(args.revision), "draft", "application_draft")
+    if sum(len(b["text"]) for b in revised["blocks"]) > MAX_TOTAL_TEXT:
+        raise ReviewError("返稿过长，请缩小范围。")
+    identity = {"bundle_sha256": bundle["bundle_sha256"], "review_sha256": canonical_hash(review),
+                "revision_sha256": revised["sha256"]}
+    decisions = load_json(args.decisions) if args.decisions else None
+    result, decisions = compare(bundle, review, draft, revised, identity, decisions, valid)
+    for name, doc, prefix in (("old_labels",draft,"原稿"), ("new_labels",revised,"返稿")):
+        result[name] = {key: val[0].replace("申请稿", prefix, 1)
+                        for key, val in source_positions({"documents": [doc]}).items()}
+    result["prior_checks"] = [CHECK_LABELS[row["id"]] + "（" + STATUS_LABELS[row["status"]] + "）" + row["note"]
+                              for row in review["checks"] if row["status"] != "performed"]
+    return write_result(out, result, decisions)
 
 
 def main():
@@ -495,15 +699,26 @@ def main():
     val.add_argument("--bundle", required=True)
     val.add_argument("--review", required=True)
     val.set_defaults(handler=validate)
-    report = sub.add_parser("render", help="校验后生成可回查原文的 HTML 和 Markdown 报告。")
+    report = sub.add_parser("render", help="校验后生成 HTML、Markdown、内部 Word 报告及非空的 Word 沟通单。")
     report.add_argument("--bundle", required=True)
     report.add_argument("--review", required=True)
     report.add_argument("--out", required=True)
     report.set_defaults(handler=render)
+    for name, help_text in (("recheck", "逐项核对返稿与上轮问题。"), ("annotate", "在原稿副本写入所选的原生 Word 批注。")):
+        action = sub.add_parser(name, help=help_text)
+        for flag in ("--bundle", "--review", "--out"):
+            action.add_argument(flag, required=True)
+        if name == "recheck":
+            action.add_argument("--revision", required=True)
+            action.add_argument("--decisions")
+        else:
+            action.add_argument("--draft", required=True)
+            action.add_argument("--anchors", required=True)
+        action.set_defaults(handler=followup)
     args = parser.parse_args()
     try:
         result = args.handler(args)
-    except (ReviewError, OSError, json.JSONDecodeError) as exc:
+    except (ValueError, OSError, zipfile.BadZipFile) as exc:
         print(json.dumps({"status": "error", "message": str(exc)}, ensure_ascii=False), file=sys.stderr)
         return 2
     print(json.dumps(result, ensure_ascii=False, indent=2))
