@@ -6,192 +6,299 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>专利第二意见</title>
 <style>
-:root{color-scheme:light;--canvas:#f5f7f9;--paper:#fff;--ink:#172b46;--body:#334358;--muted:#637085;--line:#e4e9ef;--faint:#f5f7fa;--accent:#305d83;--accent-soft:#eaf0f6;--warning:#845522;--warning-soft:#f7f0e5;--danger:#8e4343;--serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","SimSun",serif;--sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+:root{color-scheme:light;--canvas:#f5f5f0;--paper:#fffefa;--ink:#152f2b;--body:#273c39;--muted:#596b66;--line:#dde3db;--faint:#f4f6f2;--accent:#116758;--accent-soft:#e6f2ec;--gold:#916531;--warning:#824f16;--warning-soft:#faf0dc;--danger:#913d3d;--serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;--sans:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;--gutter:clamp(28px,4.1vw,64px);--width:1280px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--canvas);color:var(--body);font:16px/1.95 var(--sans);-webkit-font-smoothing:antialiased}
-::selection{background:#d5e2f0;color:var(--ink)}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--canvas);color:var(--body);font:16px/1.9 var(--sans);line-break:strict}
+::selection{background:#cde4d9;color:var(--ink)}
 button,a,textarea{font:inherit;touch-action:manipulation}
-a{color:var(--accent);text-underline-offset:4px}button{cursor:pointer}
-button:focus-visible,a:focus-visible,textarea:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-button:disabled{opacity:.5;cursor:default}
-p{margin:0 0 16px;overflow-wrap:anywhere}
-h1,h2,h3{color:var(--ink);text-wrap:balance}
-h1{font:600 34px/1.45 var(--serif);margin:0}
-h2{font:600 23px/1.6 var(--serif);margin:0}
-h3{font-size:17px;line-height:1.75;margin:0 0 10px;font-weight:600}
+a,button{color:var(--accent);cursor:pointer}
+button{background:none;padding:0;border:0}
+a{text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+button:disabled{opacity:.48;cursor:default}
+p{margin:0 0 14px}
+h1,h2,h3,p,q,li,summary,button{overflow-wrap:anywhere}
+h1,h2,h3{color:var(--ink);margin:0;line-height:1.5;text-wrap:pretty}
+h1{font:700 38px/1.4 var(--serif);letter-spacing:.035em}
+h2{font-size:22px;font-weight:630}
+h3{font-size:18px;font-weight:600;margin-bottom:10px}
 .skip{position:absolute;top:-100px;left:20px;background:var(--paper);padding:10px;z-index:10}.skip:focus{top:10px}
-.masthead{background:var(--paper)}
-.masthead-inner{max-width:1376px;margin:auto;padding:19px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
-.brand-mark{width:29px;height:32px;flex-shrink:0}
-.brand-name{font-size:18px;font-weight:600;letter-spacing:.04em;line-height:1.4}
-.brand-en{font:10px/1.5 var(--sans);letter-spacing:.1em;color:var(--muted);margin-top:3px}
-.edition{font-size:12px;color:var(--muted)}
-.wrap{max-width:1344px;margin:0 auto;padding:0 32px}
-.toolbar{position:sticky;top:0;z-index:3;background:var(--canvas);display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:70px}
-.nav{display:flex;gap:24px;overflow:auto;white-space:nowrap;scrollbar-width:thin;scrollbar-color:#bac7d4 transparent}
-.nav a{font-size:13px;text-decoration:none;color:var(--muted);padding:20px 0;border-bottom:2px solid transparent}
-.nav a:hover,.nav a[aria-current="location"]{color:var(--ink);border-bottom-color:var(--ink)}
-.nav span{font-variant-numeric:tabular-nums;margin-right:5px;color:var(--muted)}
-.print-button{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;border:1px solid #bfccd9;background:var(--paper);color:var(--ink);border-radius:8px;padding:7px 13px;font-size:12px;min-height:38px}
-.print-button svg{width:16px;height:16px}.print-button:hover{background:var(--accent-soft);border-color:var(--accent)}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:36px;align-items:start;padding:22px 0 48px}
-.report-paper{min-width:0;background:var(--paper);border-radius:16px}
-.report-header{padding:44px 48px 26px}
-.report-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
-.origin-label{flex-shrink:0;color:var(--warning);background:var(--warning-soft);border-radius:6px;padding:3px 9px;font-size:11px;margin-top:8px}
-.case-title{font-size:17px;margin:12px 0 24px;color:var(--body);line-height:1.7}
-.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin:0;font-size:12px}
+.masthead{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.masthead-inner,.wrap{max-width:var(--width);margin:auto;padding:0 32px}
+.masthead-inner,.toolbar,.brand,.nav,.print-button,.report-title-row,.section-head,.excerpt-head,.source-head{display:flex;align-items:center}
+.masthead-inner,.report-title-row,.excerpt-head,.source-head{justify-content:space-between;gap:18px}
+.brand{gap:11px;color:var(--ink);line-height:1.4;flex-shrink:0}
+.brand-mark{width:32px;height:36px;color:var(--accent)}
+.brand-name{font-size:18px;font-weight:680;letter-spacing:.08em}
+.brand-en{font:9px/1.5 Georgia,serif;letter-spacing:.12em;color:var(--muted);margin-top:4px}
+.toolbar{gap:clamp(26px,5vw,80px)}
+.nav{gap:clamp(18px,2.4vw,40px);white-space:nowrap}
+.nav a{color:var(--muted);font-size:14px;padding:23px 0 21px;border-bottom:2px solid transparent}
+.nav a:hover,.nav a[aria-current]{text-decoration:none;color:var(--accent);border-color:currentColor}
+.nav a[aria-current]{font-weight:650}
+.print-button{gap:8px;border-radius:24px;background:var(--ink);color:var(--paper);padding:7px 17px;font-size:13px;white-space:nowrap}
+.print-button svg{width:16px;height:16px}.print-button:hover{background:var(--accent)}
+.layout{padding:32px 0 44px}
+.report-paper{display:grid;grid-template-columns:minmax(0,1fr) minmax(304px,28%);column-gap:clamp(28px,3.4vw,52px);position:relative;isolation:isolate}
+.report-paper:before{content:"";position:absolute;inset:0;grid-column:1/2;z-index:-1;background:var(--paper);border-radius:20px;box-shadow:0 4px 24px #1c382b06,0 1px 3px #27352a07}
+.report-paper>*{grid-column:1;min-width:0}
+.report-header{padding:38px var(--gutter) 0}
+.report-title-row{font-size:13px;line-height:1.6;color:var(--muted);margin-bottom:14px;flex-wrap:wrap;row-gap:4px}
+.report-type{display:flex;align-items:center;gap:10px;letter-spacing:.12em;font-weight:600;color:var(--accent)}
+.report-type:before{content:"";background:var(--gold);width:24px;height:2px}
+.origin-label{font-size:12px}
+.section{padding:0 var(--gutter) 40px}
+#overview{padding-block:22px 0}
+#overview-content{padding:0 var(--gutter) 32px}
+#brief-heading,.brief-action strong{display:block;font:620 14px/1.7 var(--sans);color:var(--accent);letter-spacing:.05em;margin-bottom:6px}
+.summary{font-size:17px;line-height:1.85;text-wrap:pretty}
+#brief .subtle{color:var(--warning);margin:-5px 0 12px}
+.brief-action{background:linear-gradient(108deg,#e6f2ec,#f0f5ed);margin-top:24px;border-radius:16px;padding:22px 28px;position:relative;isolation:isolate;break-inside:avoid}
+.brief-action:before{position:absolute;content:"”";right:13px;top:-9px;font:120px/1.4 Georgia,serif;color:#1f65570e;z-index:-1}
+.brief-action.no-ask:before{display:none}
+.brief-action p{font-size:20px;font-weight:550;letter-spacing:.01em;line-height:1.78;text-wrap:balance;color:var(--ink);margin:0}
+.brief-action .discussion-link{font-weight:600;margin-top:13px}
+#key-details{margin:16px 0 0}
+.section-head{padding-top:32px;border-top:1px solid var(--line);gap:13px;margin-bottom:22px}
+.section-number{font:italic 22px/1.25 Georgia,serif;color:var(--gold)}
+#finding-count{font-size:13px;color:var(--muted);margin-left:auto}
+.section-note,.subtle{font-size:14px;color:var(--muted);line-height:1.85}
+.section-note{margin:-10px 0 18px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin:0 0 18px;font-size:13px}
 .meta>div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px}
-.meta dt{color:var(--muted)}.meta dd{margin:0;color:var(--body);overflow-wrap:anywhere}
-.section{padding:36px 48px 40px;scroll-margin-top:85px}
-.section+.section{padding-top:44px}
-.section-head{display:flex;align-items:baseline;gap:13px;margin-bottom:24px}
-.section-number{font:18px/1 var(--serif);color:var(--muted)}
-.section-note,.subtle{font-size:13px;color:var(--muted);line-height:1.9}
-.section-note{margin-top:-11px;margin-bottom:21px}
-.review-summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;font-size:13px;margin:0 0 20px}
-.review-summary strong{font-weight:600;color:var(--ink)}.review-summary span{color:var(--muted)}
-.summary{font-size:16px;line-height:2.05;text-align:justify}
-.subheading{font-size:14px;font-weight:600;color:var(--ink);margin:30px 0 8px}
+.meta dt{color:var(--muted)}.meta dd{margin:0;overflow-wrap:anywhere}
+.excerpts{grid-column:2;grid-row:1/10;min-width:0}
+.margin-notes{position:sticky;top:94px;max-height:calc(100dvh - 110px);overflow:auto;scrollbar-width:thin;scrollbar-color:#ccd5cc transparent;padding:22px 6px 12px}
+.excerpt-head{margin:4px 0 15px;padding-bottom:14px;border-bottom:1px solid #d3dcd3}
+.excerpt-head h2{font-size:19px}
+.excerpt-head button,#close-source{font-size:13px;font-weight:550;padding:4px}
+.excerpt-head button:after{content:" ↗";font:16px Georgia,serif}
+.excerpt-hint{font-size:13px;color:var(--muted);margin:10px 0 0}
+.no-quotes .excerpt-hint{display:none}
+.brief-line{break-inside:avoid;margin:0 0 12px}
+.citations{display:flex;flex-wrap:wrap;gap:7px 15px;margin:6px 0}
+.cite{font-size:13px;line-height:1.7;max-width:100%;text-align:left;padding:5px 0;transition:background .16s}
+.cite:hover{background:var(--accent-soft)}
+.cite-number{font:14px/1.5 Georgia,serif;margin-right:6px;color:var(--gold)}
+.brief-line .cite,.evidence-details .cite{display:block;width:100%;font-size:14px;font-weight:600;border-radius:10px;padding:8px 9px}
+.brief-line .citations{margin-inline:-6px}.brief-line .cite{padding-inline:6px}
+.brief-line .cite:focus-visible{outline-offset:-2px}
+.cite q{display:block;quotes:none;font-size:15px;font-weight:400;line-height:1.86;margin-top:6px;color:var(--body);text-wrap:pretty}
+.cite:hover q{color:var(--ink)}
+details{font-size:15px;margin:12px 0}
+summary{color:var(--accent);font-size:14px;cursor:pointer;padding:5px 0;list-style:none;width:fit-content}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"";display:inline-block;vertical-align:3px;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 12px 0 2px}
+details[open]>summary:before{transform:rotate(45deg)}
+details[open]>summary{margin-bottom:14px}
+details>summary:hover{color:var(--ink)}
+.finding{margin:0 0 34px}.finding:last-child{margin-bottom:0}
+.finding-heading{display:flex;gap:10px;align-items:baseline;margin:8px 0 14px}
+.finding-heading h3{font-size:19px;margin:0}
+.finding-number,.priority{color:var(--muted);font-size:13px}
+.tags{display:flex;align-items:center;gap:12px;font-size:13px}
+.tag{font-weight:550;color:var(--warning);background:var(--warning-soft);padding:1px 10px;border-radius:20px}
+.tag.question{background:var(--accent-soft);color:var(--accent)}.tag.confirmed_issue{background:#f8ebeb;color:var(--danger)}
+.opinion-row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px 0;font-size:16px;line-height:1.95}
+.opinion-row>p{color:var(--muted);font-size:14px;margin:2px 0 0}
+.opinion-row div>p:last-child{margin-bottom:0}
+.finding-body details{margin:7px 0}
+.discussion-link{display:inline-block;font-size:14px;margin-top:8px}
 .limitations-list{padding:0;margin:0;list-style:none;counter-reset:limit}
 .limitations-list li{position:relative;padding:18px 0 18px 32px;counter-increment:limit;font-size:15px;line-height:2}
 .limitations-list li:last-child{border-bottom:0;padding-bottom:0}
 .limitations-list li:before{content:counter(limit,decimal-leading-zero);position:absolute;left:0;top:20px;font:12px/1.7 var(--sans);font-variant-numeric:tabular-nums;color:var(--muted)}
 .limitations-list p{margin-bottom:6px}
-.citations{display:flex;gap:5px 13px;flex-wrap:wrap;margin:10px 0 2px}
-.cite{background:none;border:0;padding:3px 0;color:var(--accent);font:13px/1.8 var(--sans);text-align:left;max-width:100%;text-decoration:underline;text-decoration-color:#bdcad8;text-underline-offset:4px}
-.cite:hover{color:var(--ink);background:var(--accent-soft)}.cite-number{font-variant-numeric:tabular-nums;margin-right:4px}
-.finding{margin:24px 0 34px}.finding:first-child{margin-top:0}.finding:last-child{margin-bottom:0}
-.finding-heading{display:flex;gap:13px;align-items:flex-start;margin-bottom:16px}
-.finding-number{color:var(--accent);font-size:12px;font-weight:600;line-height:2.3;flex-shrink:0}
-.finding-heading h3{margin:0}
-.tags{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:12px}
-.tag{padding:2px 9px;background:var(--warning-soft);color:var(--warning);border-radius:6px}
-.tag.question{background:var(--accent-soft);color:var(--accent)}.tag.confirmed_issue{background:#f8ebeb;color:var(--danger)}
-.priority{color:var(--muted);font-size:11px}
-.finding-body{padding-top:2px}
-.opinion-row{display:grid;grid-template-columns:78px minmax(0,1fr);gap:18px;padding:18px 0;font-size:15px;line-height:2}
-.opinion-row>p{font-size:13px;color:var(--muted);margin:1px 0 0}.opinion-row div>p:last-child{margin-bottom:0}
-.question-row{background:var(--faint);padding:22px;margin-top:18px;border-radius:12px}.question-row>p{color:var(--ink);font-weight:600}
-details{font-size:13px;color:var(--muted);margin:17px 0}
-summary{cursor:pointer;color:var(--accent);padding:3px 0;width:fit-content}
-blockquote{margin:13px 0;padding:0 0 0 14px;border-left:1px solid #aebccd;color:var(--body);line-height:1.9;overflow-wrap:anywhere}
+.communication-evidence{margin:20px 0 0}.communication-evidence p{font-size:13px;color:var(--muted);margin:8px 0 0}
 .empty{padding:22px;background:var(--faint);border-radius:12px}
 .empty strong{display:block;font-size:16px;font-weight:500;color:var(--ink);margin-bottom:7px}.empty p{margin:0;font-size:13px;color:var(--muted)}
 .mapping{padding:32px 0;border-top:1px solid var(--line)}.mapping:first-child{padding-top:0;border-top:0}.mapping:last-child{padding-bottom:0}
 .mapping>.subtle{font-size:14px;color:var(--body);line-height:1.95}
 .basis{font-size:12px;color:var(--muted);margin-bottom:8px}
 .location-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
-.location-table th{width:132px;text-align:left;font-size:13px;font-weight:500;color:var(--muted)}
+.location-table th{width:190px;text-align:left;font-size:13px;font-weight:500;color:var(--muted)}
 .location-table th,.location-table td{vertical-align:top;padding:13px 0;border:0}
 .location-table th{padding-right:20px}
 .location-table tr+tr th,.location-table tr+tr td{border-top:1px solid var(--line)}
 .location-table td p{margin:0;font-size:14px}.location-table .citations{margin-top:5px}
-.label{display:block;font-size:12px;font-weight:600;color:var(--ink);margin:21px 0 9px}
-textarea{resize:vertical;display:block;width:100%;min-height:310px;border:1px solid #b5c3d2;border-radius:12px;padding:20px 22px;background:#fcfdfe;color:var(--body);font:15px/2 var(--sans);caret-color:var(--accent)}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
-.button{background:var(--ink);border:1px solid var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;font-size:12px;min-height:40px}
-.button:hover{background:#2b486c}.button.secondary{background:var(--paper);color:var(--ink);border-color:#b5c3d2}.button.secondary:hover{background:var(--accent-soft)}
-.status-message{font-size:12px;min-height:23px;color:var(--accent);margin:9px 0 0}
+
+textarea{resize:vertical;display:block;width:100%;min-height:176px;border:1px solid #b8c9bf;border-radius:12px;padding:20px 22px;background:#fbfcf8;color:var(--body);font:16px/1.9 var(--sans);caret-color:var(--accent)}
+textarea{field-sizing:content;max-height:65dvh}#notes:placeholder-shown{min-height:108px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.button{background:var(--ink);border:1px solid var(--ink);color:var(--paper);padding:8px 14px;border-radius:24px;font-size:14px;min-height:42px}
+.button:hover{background:var(--accent)}.button.secondary{background:var(--paper);color:var(--ink);border-color:#bccdc3}.button.secondary:hover{background:var(--accent-soft)}
+.word-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:16px}
+.word-actions .button{width:100%;min-height:42px;white-space:normal}.word-actions p{font-size:13px;line-height:1.6;margin:8px 0 0;color:var(--muted)}
+.status-message{font-size:12px;color:var(--accent);margin:9px 0 0}.status-message:empty{display:none}
 .checks{margin:22px 0}
 .check{display:grid;grid-template-columns:195px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
 .check-title{display:flex;gap:10px;justify-content:space-between;align-items:baseline;font-size:12px}
 .check-title strong{font-weight:500;color:var(--ink)}.check-state{white-space:nowrap;color:var(--muted);font-size:11px}
-.check p{font-size:13px;color:var(--muted);line-height:1.9;margin:0}
+.check p{font-size:14px;color:var(--muted);line-height:1.9;margin:0}
 .provenance{padding-top:20px;margin-top:24px;border-top:1px solid var(--line);overflow-wrap:anywhere}.provenance p{margin:0 0 8px}
 .scope-warning{background:var(--warning-soft);color:var(--warning);padding:14px 16px;border-radius:10px;font-size:13px}
-.source{position:sticky;top:92px;min-width:0;scroll-margin-top:86px}
-.source-head{padding:0 0 15px}
-.source-head h2{font:600 16px/1.6 var(--sans);margin:0 0 6px}.source-head p{margin:0;font-size:12px;color:var(--muted)}
-.source-body{position:relative;max-height:calc(100vh - 252px);min-height:250px;overflow:auto;padding:0 12px 16px;scrollbar-width:thin;scrollbar-color:#adbdce var(--canvas)}
-.document-heading{position:sticky;top:0;background:var(--canvas);z-index:1;border-bottom:1px solid var(--line);padding:14px 0 12px;margin:0 0 9px}
-.document-heading strong{display:block;color:var(--ink);font-size:13px;font-weight:500}
-.document-heading span{display:block;color:var(--muted);font-size:11px;font-weight:400;overflow-wrap:anywhere}
-.source-block{padding:13px 10px;margin:4px -7px;border-radius:10px;transition:background .18s ease-out}
-.source-block.selected{background:var(--accent-soft)}
-.block-id{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px;line-height:1.6;margin-bottom:5px;font-variant-numeric:tabular-nums}
-.block-id code{font:10px/1.6 Consolas,monospace}
-.source-text{font-size:14px;line-height:2;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.source-block mark{background:#f2dbaa;color:var(--ink);padding:1px 0}
-.source-footer{font-size:11px;color:var(--muted);padding:12px 0;line-height:1.8}
-.source-hint{padding-top:8px;color:var(--muted);font-size:11px;line-height:1.85}
-.reference-list{padding-left:25px;font-size:12px;line-height:1.8}.reference-list li{padding:6px 0;break-inside:avoid}
+.reference-list{padding-left:25px;font-size:14px;line-height:1.8}.reference-list li{padding:6px 0;break-inside:avoid}
 .reference-list strong{font-weight:500}.reference-list p{margin:5px 0 0}.reference-list code{font:11px Consolas,monospace}
 .reference-title{font-size:13px}
 .report-end{display:flex;justify-content:space-between;gap:16px;margin:0 46px;padding:21px 0 26px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
 footer{border-top:1px solid #d1d9e3;padding:22px 0 35px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:24px}
 .noscript{padding:30px;color:var(--danger)}
-@media(min-width:1600px){.wrap,.masthead-inner{max-width:1456px}.layout{grid-template-columns:minmax(0,1fr) 350px;gap:36px}.report-header,.section{padding-left:56px;padding-right:56px}}
-@media(max-width:1100px){.wrap{padding:0 24px}.layout{grid-template-columns:minmax(0,1fr) 285px;gap:20px}.report-header,.section{padding-left:30px;padding-right:30px}.report-end{margin-inline:30px}.check{grid-template-columns:1fr;gap:5px}.check-title{justify-content:flex-start;gap:14px}.meta{grid-template-columns:1fr;gap:7px}}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.source{position:relative;top:0;margin:8px 0}.source-body{max-height:65vh}.toolbar{gap:12px}.nav{gap:18px}.nav a{font-size:12px}.nav span{display:none}.report-header,.section{padding-left:38px;padding-right:38px}.meta{grid-template-columns:1fr 1fr}.source-hint{display:none}.report-end{margin-inline:38px}}
-@media(max-width:560px){
- body{font-size:14px}.masthead-inner{padding:15px 20px}.brand-name{font-size:16px}.brand-en{font-size:9px}.edition{font-size:10px}
- .wrap{padding:0 12px}.toolbar{align-items:stretch;gap:12px;min-height:60px}.nav{gap:18px;flex:1;min-width:0}.nav a{padding:19px 0}
- .print-button{align-self:center;padding:7px 9px;font-size:11px;min-height:34px}.print-button svg{display:none}
- .layout{padding-top:16px;gap:24px}.report-paper{border-radius:12px}.report-header{padding:28px 23px 22px}.report-title-row{display:block}h1{font-size:28px}
- .origin-label{display:inline-block;margin:13px 0 0}.case-title{font-size:16px;margin:13px 0 20px}.meta{grid-template-columns:1fr;gap:6px}
- .section{padding:28px 23px 30px}.section+.section{padding-top:34px}.section-head{gap:9px;margin-bottom:22px}h2{font-size:21px}.section-number{font-size:16px}.summary{font-size:15px;line-height:2}
- .limitations-list li{padding-left:27px;font-size:14px}.finding-heading{gap:9px}.finding-heading h3{font-size:17px}
- .opinion-row{grid-template-columns:1fr;gap:8px;font-size:14px}.opinion-row>p{font-size:13px;color:var(--ink)}.question-row{padding:18px}
- .location-table th{width:95px;font-size:12px;padding-right:14px}.location-table th,.location-table td{padding-block:12px}
- textarea{padding:16px;font-size:14px}.button{font-size:11px;padding:8px 11px}.report-end{margin-inline:23px;font-size:10px}
- footer{display:block;padding-inline:8px}footer span{display:block;margin-bottom:8px}.source{margin-inline:8px}.cite{padding:4px 0}
+.source{width:min(740px,94vw);max-width:none;padding:0;border:none;border-radius:20px;color:var(--body);background:var(--paper);box-shadow:0 24px 80px #0b24282e;max-height:92dvh}
+.source[open]{display:flex;flex-direction:column}
+.source::backdrop{background:rgba(15,38,35,.48)}
+html:has(.source[open]){overflow:hidden}
+.source-head{padding:18px 28px;border-bottom:1px solid var(--line)}
+.source-head h2{font-size:19px}
+#close-source span{font-size:20px;vertical-align:-1px;margin-left:5px}
+.source-body{position:relative;overflow-anchor:none;overflow:auto;height:65dvh;padding:0 32px 18px;overscroll-behavior:contain}
+.document-heading{position:sticky;top:0;z-index:1;background:var(--paper);font-size:15px;line-height:1.6;padding:14px 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.document-heading span{display:inline-block;color:var(--muted);font-size:13px;margin-left:12px;font-weight:400;vertical-align:bottom;max-width:68%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.source-block{padding:14px 18px;margin:4px -12px;border-radius:10px}
+.source-block.selected{background:#edf4ed}
+.block-id{display:block;color:var(--accent);font-size:13px;line-height:1.6;margin-bottom:6px}
+.source-text{font-size:16px;line-height:1.96;white-space:pre-wrap;margin:0}
+.source-block mark{color:var(--ink);background:#f7dda1;padding:2px 0}
+.source-footer{padding:14px 28px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;margin:0}
+@media screen{
+ .observation{display:block;padding:0 0 8px}
+ .observation>p{display:none}
+ .finding:only-child .finding-number{display:none}
+ .reference-title{display:none}
+ .print-communication{display:none}
+}
+@media screen and (max-width:1100px){
+ .wrap,.masthead-inner{padding-inline:22px}.meta,.check{grid-template-columns:1fr;gap:8px}
+ .report-paper{grid-template-columns:minmax(0,1fr) 30%;column-gap:22px}
+ .brief-action{padding:20px 22px}.brief-action p{font-size:18px}
+ .check-title{justify-content:flex-start}.toolbar{gap:24px}
+}
+@media screen and (max-width:900px){
+ :root{--gutter:clamp(22px,6vw,46px)}
+ .report-paper{display:block;background:var(--paper);border-radius:16px}
+ .report-paper:before{display:none}.layout{max-width:750px;margin:auto;padding-top:20px}
+ .excerpts{padding:22px var(--gutter) 0}#key-details{margin-top:14px}.margin-notes{position:static;max-height:none;padding:0;overflow:visible}
+ .excerpt-head{margin-top:0;border:none;padding:0;margin-bottom:6px}
+ .excerpt-head h2{font-size:17px}
+ .brief-line{margin-bottom:5px}
+ .brief-line .cite{padding:7px 9px}.brief-line q{margin-top:3px}
+ .excerpt-hint{display:none}.brand-en{display:none}.brand-name{font-size:16px}.brand-mark{width:26px}
+ .nav a{font-size:13px}.nav{gap:16px}.toolbar{gap:17px}
+ .print-button{padding:6px 12px}
+}
+@media screen and (max-width:760px){
+ html{scroll-padding-top:105px}.masthead-inner{display:block;position:relative;padding:0 18px}
+ .brand{height:53px;gap:8px}.brand-mark{height:27px;width:23px}
+ .print-button{position:absolute;top:11px;right:18px;font-size:12px;gap:6px;padding:5px 12px}
+ .nav{justify-content:space-between;width:100%;gap:4px}.nav a{font-size:clamp(12px,3.4vw,14px);padding:7px 0 9px}
+ .wrap{padding-inline:12px}.layout{padding:14px 0 24px}
+ .report-header{padding-top:25px}.report-title-row{font-size:12px;gap:6px;margin-bottom:12px}
+ .report-type{gap:6px;letter-spacing:.03em}.report-type:before{width:14px}
+ .origin-label{font-size:11px}h1{font-size:29px}h2{font-size:20px}
+ #overview{padding-block:16px 0}#overview-content{padding-bottom:23px}
+ .summary{font-size:16px}.brief-action{margin-top:16px;padding:17px 18px;border-radius:13px}
+ .brief-action p{font-size:17px;line-height:1.73}.brief-action .discussion-link{margin-top:9px}
+ .section{padding-bottom:27px}.section-head{gap:10px;padding-top:24px;margin-bottom:17px}.section-number{font-size:19px}
+ .finding-heading h3{font-size:17px}.opinion-row{grid-template-columns:1fr;gap:6px}
+ .opinion-row>p{color:var(--ink);font-weight:600}
+ .source{width:100%;margin:auto 0 0;border-radius:20px 20px 0 0}
+ .source-body{padding:0 22px 20px;height:66dvh}.source-head,.source-footer{padding:13px 22px}
+ .location-table th,.location-table td{display:block;width:auto;padding:4px 0}.location-table th p{margin:0}
+ textarea{font-size:16px;padding:14px;line-height:1.8}.button{font-size:13px}
+ .report-end{margin-inline:var(--gutter)}footer{display:block}footer span{display:block}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @page{size:A4;margin:18mm 17mm 19mm;@bottom-right{content:counter(page);font-family:sans-serif;font-size:9pt;color:#637085}}
 @media print{
+ .word-actions{display:none!important}
  html{scroll-behavior:auto}body{background:white;font-size:10.5pt;line-height:1.8;color:#202b37}
- .toolbar,.source,.skip,textarea,.actions,.status-message,footer,.edition,.reference-toggle,#edit-hint,#communication>.label,.finding details{display:none!important}
- .masthead{border:0}.masthead-inner{padding:0 0 5mm}.brand-mark{width:21px;height:25px}.brand-name{font-size:12pt}.brand-en{font-size:7pt}
+ .toolbar,.source,.skip,textarea,.actions,.status-message,footer,.edition,.reference-toggle,#edit-hint,#communication>.label,.discussion-link{display:none!important}
+ .masthead{position:static;border:0}html:has(.source[open]){overflow:visible}
+ .report-paper{display:block}.report-paper:before,.brief-action:before,.excerpt-hint,#open-source,.source{display:none!important}
+ .margin-notes{position:static;max-height:none;overflow:visible;padding:0}
+ .excerpt-head{margin-bottom:2mm;padding:0;border:0;break-after:avoid}
+ #overview-content{padding:0}#key-details>summary{display:block;font-size:11pt;font-weight:600;color:var(--ink);break-after:avoid;margin-bottom:2mm}
+ #key-details>summary:before,.brief-action:before{display:none}
+ .brief-action{background:none;border-radius:0}
+ .brief-line .citations,.evidence-details .citations{break-inside:avoid}
+ .limitations-list li{break-inside:avoid}
+ .finding-heading,.tags{break-after:avoid}
+ .report-end{break-before:avoid}
+ .reference-list li{line-height:1.65}.excerpt-head h2{font-size:12pt}
+ .brief-line,.brief-line .citations{margin:0}.brief-line .cite,.evidence-details .cite{margin:0;padding:1mm 0;width:100%}
+ .cite q{display:inline;margin-left:3mm;font-size:9.5pt}
+ #overview{padding:0 0 4mm}.brief-action{padding:3mm 0;margin:0;border-block:1px solid var(--line)}
+ .brief-action p{font-size:12pt}.section-head{border:0;padding:0}
+ .finding-body .observation{display:block}.observation>p{display:none}
+ .report-type{font-size:9pt}#overview-content:has(details){margin-top:4mm}
+ .masthead-inner{padding:0 0 5mm}.brand-mark{width:21px;height:25px}.brand-name{font-size:12pt}.brand-en{font-size:7pt}
  .wrap{max-width:none;padding:0}.layout{display:block;padding:0}.report-paper{border-radius:0;border-top:1.2pt solid #172b46}
- .report-header{padding:8mm 0 7mm}.report-title-row{display:flex}.origin-label{font-size:8pt;margin-top:2mm;background:none;border:0;padding-right:0}h1{font-size:23pt}
- .case-title{font-size:13pt;margin:3mm 0 5mm}.meta{grid-template-columns:1fr 1fr;font-size:9pt;gap:2mm 5mm}
+ .report-header{padding:5mm 0 3mm}.report-title-row{display:flex;margin-bottom:2mm}.origin-label{font-size:8pt;margin-top:2mm;background:none;border:0;padding-right:0}h1{font-size:23pt}
+ .meta{grid-template-columns:1fr 1fr;font-size:9pt;gap:2mm 5mm}
  .section,.section+.section{padding:7mm 0;break-inside:auto}.section-head{break-after:avoid;margin-bottom:4mm}h2{font-size:15pt}.section-number{font-size:12pt}
  h3{font-size:11pt;break-after:avoid}.summary{font-size:10.5pt;line-height:1.9}.subtle,.section-note{font-size:9pt}.section-note{break-after:avoid}
  p{orphans:3;widows:3}.review-summary{font-size:9pt}.subheading{break-after:avoid}.limitations-list li{font-size:10pt;padding-top:3mm;padding-bottom:3mm}
  .limitations-list li:before{top:4mm}.citations{gap:3mm}.cite{font-size:8pt;line-height:1.6;color:#305d83;border:0;padding:0}
  .finding{break-inside:auto;margin:0 0 7mm}.finding-heading{break-after:avoid}.tags{font-size:9pt}.tag{background:none;border:1px solid #bca37e}
  .opinion-row{grid-template-columns:19mm minmax(0,1fr);font-size:10pt;padding:3.5mm 0;gap:4mm}.opinion-row>p{font-size:9pt}
- .question-row{background:none;border-radius:0;padding:3.5mm 0;border-block:1px solid #c9d1db}
+
  details{font-size:9pt}details>summary{display:none}details::details-content{content-visibility:visible;display:block}
- blockquote{break-inside:avoid}.mapping{padding:5mm 0;break-inside:avoid}.mapping>.subtle{font-size:9pt;line-height:1.9}.location-table{font-size:9pt}.location-table th{width:31mm;font-size:9pt}.location-table td p{font-size:9pt}
+ blockquote{break-inside:avoid}.mapping{padding:4mm 0;break-inside:auto}.mapping>.subtle{font-size:9pt;line-height:1.9}.location-table{font-size:9pt}.location-table th{width:46mm;font-size:9pt}.location-table td p{font-size:9pt}
  .location-table tr{break-inside:avoid}.location-table th,.location-table td{padding:2.5mm}.check{grid-template-columns:55mm minmax(0,1fr);gap:4mm;padding:3mm 0;break-inside:avoid}
  .check-title,.check p{font-size:9pt}.check-state{font-size:8pt}.provenance{font-size:8pt}
  .print-communication{white-space:pre-wrap;overflow-wrap:anywhere;font-size:10pt;line-height:1.85}
  .reference-list{font-size:8.5pt}.reference-list code{font-size:8pt}.report-end{margin:0;padding:5mm 0;font-size:8pt}
- .source-hint{display:none}.empty{background:none}.scope-warning{background:none;border:1px solid #bca37e}
+ .empty{background:none}.scope-warning{background:none;border:1px solid #bca37e}
 }
-@media screen{.print-communication{display:none}}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">跳到复核意见</a>
 <header class="masthead"><div class="masthead-inner">
- <div class="brand"><svg class="brand-mark" viewBox="0 0 29 32" fill="none" aria-hidden="true"><path d="M3 1h23v30H3zM10 8v16M19 8v16" stroke="currentColor" stroke-width="1.5"/><path d="M7 8h6M16 8h6M7 24h6M16 24h6" stroke="currentColor" stroke-width="1.5"/></svg><div><div class="brand-name">专利第二意见</div><div class="brand-en">PATENT SECOND OPINION</div></div></div><span class="edition">审阅报告 · Alpha</span>
-</div></header>
-<div class="wrap">
+ <div class="brand"><svg class="brand-mark" viewBox="0 0 29 32" fill="none" aria-hidden="true"><path d="M3 1h23v30H3zM10 8v16M19 8v16" stroke="currentColor" stroke-width="1.5"/><path d="M7 8h6M16 8h6M7 24h6M16 24h6" stroke="currentColor" stroke-width="1.5"/></svg><div><div class="brand-name">专利第二意见</div><div class="brand-en">PATENT SECOND OPINION</div></div></div>
 <div class="toolbar">
- <nav class="nav" aria-label="报告章节"><a href="#overview" aria-current="location"><span>01</span>稿件解读</a><a href="#findings"><span>02</span>复核发现</a><a href="#mapping"><span>03</span>技术对照</a><a href="#communication"><span>04</span>沟通清单</a><a href="#scope"><span>05</span>复核范围</a></nav>
+ <nav class="nav" aria-label="报告章节"><a href="#overview" aria-current="location">报告摘要</a><a href="#findings">复核意见</a><a href="#communication">沟通清单</a><a href="#mapping">技术对照</a><a href="#scope">复核范围</a></nav>
  <button type="button" class="print-button" id="print-report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 8V3h10v5M6 17H3V9h18v8h-3M7 14h10v7H7zM17 11h1"/></svg><span>打印 / PDF</span></button>
-</div>
-<div class="layout">
+</div></div></header>
+<div class="wrap"><div class="layout">
 <main id="main" class="report-paper">
-<header class="report-header"><div class="report-title-row"><h1>申请稿复核报告</h1><span id="origin-label" class="origin-label"></span></div><p class="case-title" id="case-title"></p><dl class="meta" id="meta"></dl></header>
-<section class="section" id="overview"><div class="section-head"><span class="section-number">一</span><h2>稿件解读</h2></div><p class="review-summary"><strong id="finding-count"></strong><span>具体意见见第二节；复核边界见第五节。</span></p><div id="overview-content"></div></section>
-<section class="section" id="findings"><div class="section-head"><span class="section-number">二</span><h2>复核发现与建议确认事项</h2></div><div id="findings-content"></div></section>
-<section class="section" id="mapping"><div class="section-head"><span class="section-number">三</span><h2>技术要点与记载位置</h2></div><p class="section-note">记载位置帮助核对表达；出现在说明书中，本身不等于已被权利要求覆盖。</p><div id="mapping-content"></div></section>
-<section class="section" id="communication"><div class="section-head"><span class="section-number">四</span><h2>代理师沟通清单</h2></div><p class="section-note" id="edit-hint">清单来自上方发现，可调整语气与取舍。编辑仅保留在当前页面；请复制、导出或打印保存。</p><label for="notes" class="label">可编辑的沟通清单</label><textarea id="notes" aria-describedby="edit-hint"></textarea><div class="print-communication" id="print-notes"></div><div class="actions"><button type="button" class="button" id="copy-notes">复制清单</button><button type="button" class="button secondary" id="download-notes">导出编辑后的清单</button><button type="button" class="button secondary" id="download-report">下载原始报告 Markdown</button></div><p id="action-status" class="status-message" role="status" aria-live="polite"></p></section>
-<section class="section" id="scope"><div class="section-head"><span class="section-number">五</span><h2>复核范围与依据</h2></div><div id="scope-content"></div><details id="reference-details"><summary class="reference-toggle">查看全部引用索引</summary><h3 class="reference-title">引用索引</h3><p class="subtle">编号对应正文引文。同一段落可能包含不同引文；打印版保留此索引以便核对。</p><ol class="reference-list" id="reference-list"></ol></details></section>
+<header class="report-header">
+ <div class="report-title-row"><span class="report-type">申请稿复核报告</span><span id="origin-label" class="origin-label"></span></div>
+ <h1 id="case-title"></h1>
+</header>
+<section class="section" id="overview" aria-labelledby="brief-heading">
+ <h2 id="brief-heading">稿件解读</h2><div id="brief"></div>
+</section>
+<aside class="excerpts" id="excerpts" aria-label="原文摘录">
+ <div class="margin-notes">
+  <div class="excerpt-head"><h2>原文摘录</h2><button type="button" id="open-source">查看全文</button></div>
+  <div id="excerpt-list"></div>
+  <p class="excerpt-hint">点选摘录，查看原文中的前后段落。</p>
+ </div>
+</aside>
+<div id="overview-content"></div>
+<section class="section" id="findings"><div class="section-head"><span class="section-number">01</span><h2>复核意见</h2><span id="finding-count"></span></div><div id="findings-content"></div></section>
+<section class="section" id="communication"><div class="section-head"><span class="section-number">02</span><h2>代理师沟通清单</h2></div><p class="section-note" id="edit-hint">直接编辑下方文字。刷新会丢失修改，请先复制或导出。</p><textarea id="notes" aria-label="可编辑的沟通清单" aria-describedby="edit-hint"></textarea><div class="print-communication" id="print-notes"></div><div class="word-actions">
+ <div><button type="button" class="button" id="word-questions" aria-describedby="external-info">导出代理师沟通单 .docx</button>
+ <p id="external-info">仅含案名、版本、必要提示、当前清单和回复栏。发送前请检查清单中的敏感内容。</p></div>
+ <div><button type="button" class="button secondary" id="word-report" aria-describedby="internal-info">导出内部复核报告 .docx</button>
+ <p id="internal-info">含原始复核意见、引文和当前清单。删改清单不会删掉内部报告的原始意见。</p></div>
+</div><div class="actions"><button type="button" class="button secondary" id="copy-notes">复制清单</button><button type="button" class="button secondary" id="download-notes">导出清单 TXT</button><button type="button" class="button secondary" id="download-report">下载报告 Markdown</button></div><p id="action-status" class="status-message" role="status" aria-live="polite"></p><details class="section-details" id="note-sources"><summary>核对清单的原始依据</summary><div id="communication-evidence" class="communication-evidence"></div></details></section>
+<section class="section" id="mapping"><div class="section-head"><span class="section-number">03</span><h2>技术要点与记载位置</h2></div><p class="section-note">说明书记载不等于权利要求覆盖。</p><details class="section-details" id="mapping-details"><summary>展开逐项技术对照</summary><div id="mapping-content"></div></details></section>
+<section class="section" id="scope"><div class="section-head"><span class="section-number">04</span><h2>复核范围与依据</h2></div><dl class="meta" id="meta"></dl><div id="scope-summary"></div><details class="section-details" id="scope-details"><summary>查看检查说明与版本记录</summary><div id="scope-content"></div></details><details id="reference-details"><summary class="reference-toggle">查看全部引用索引</summary><h3 class="reference-title">引用索引</h3><p class="subtle">编号对应正文引文；打印时保留完整索引。</p><ol class="reference-list" id="reference-list"></ol></details></section>
 <div class="report-end"><span>专利第二意见</span><span>基于本次材料的复核建议</span></div>
 </main>
-<aside class="source" id="source" aria-label="可核对的原文"><div class="source-head"><h2>材料原文</h2><p>点击正文引用，查看对应段落与上下文。</p></div><div class="source-body" id="source-body" tabindex="0" aria-label="原文段落，可滚动"></div><div class="source-footer" id="source-status" role="status" aria-live="polite">原文来自本次固定版本的抽取文本。</div><p class="source-hint">原文定位用于核对依据。引文存在，本身不代表复核推理正确。</p></aside>
 </div>
+<dialog class="source" id="source" aria-labelledby="source-title">
+ <div class="source-head"><h2 id="source-title">材料原文</h2><button type="button" id="close-source" autofocus>返回报告 <span aria-hidden="true">×</span></button></div>
+ <div class="source-body" id="source-body" tabindex="0" aria-label="原文段落"></div>
+ <p class="source-footer" id="source-status" role="status"></p>
+</dialog>
 <footer><span>专利第二意见 · 让沟通有据可依</span><span>请结合原始材料与专业判断使用本报告。</span></footer>
 </div>
 <noscript><p class="noscript">此交互报告需要 JavaScript。也可直接阅读同目录下的 report.md。</p></noscript>
-<script type="application/json" id="report-data">{"bundle": {"schema_version": "1.0", "tool_version": "0.1.0-alpha.1", "case": {"id": "deliberate-limit", "title": "双条件锁扣", "jurisdiction": "CN", "stage": "pre-filing", "origin": "synthetic"}, "created_at": "2026-09-20T04:53:48.091999+00:00", "documents": [{"id": "draft", "role": "application_draft", "filename": "draft.md", "sha256": "672b7960ab8c0362949ad199984dffbdb50f47e17b26e4f7828c71c22bb3c0d2", "format": "md", "blocks": [{"id": "draft:p0001", "text": "# 教学申请稿：双条件防误开锁扣", "kind": "heading"}, {"id": "draft:p0002", "text": "合成教学材料，不对应真实专利。版本：初稿 A。", "kind": "paragraph"}, {"id": "draft:p0003", "text": "# 权利要求书", "kind": "heading"}, {"id": "draft:p0004", "text": "1. 一种防误开启锁扣装置，包括锁舌、解锁执行器、压力传感器、接近传感器及控制器；所述控制器仅在压力传感器检测到持续按压且接近传感器同时检测到操作者手指位于解锁区域时，向解锁执行器发送解锁信号。", "kind": "paragraph"}, {"id": "draft:p0005", "text": "2. 根据权利要求1所述的装置，其中持续按压时间阈值可调。", "kind": "paragraph"}, {"id": "draft:p0006", "text": "3. 根据权利要求1所述的装置，其中解锁区域具有用于引导手指位置的凹槽。", "kind": "paragraph"}, {"id": "draft:p0007", "text": "# 说明书", "kind": "heading"}, {"id": "draft:p0008", "text": "[0001] 运输中的触碰可能引起锁扣误开。本教学方案采用持续按压与接近感应两个条件共同触发解锁。", "kind": "paragraph"}, {"id": "draft:p0009", "text": "[0002] 压力传感器检测按压力及持续时间，接近传感器检测手指与解锁区域的距离；控制器在两项条件同时满足时驱动解锁执行器。", "kind": "paragraph"}, {"id": "draft:p0010", "text": "[0003] 时间和距离阈值由用户根据使用环境设定。凹槽用于引导手指放置，作为可选结构。", "kind": "paragraph"}, {"id": "draft:p0011", "text": "[0004] 本文件没有包含附图、实验结果或现有技术检索。", "kind": "paragraph"}], "warnings": []}, {"id": "technical1", "role": "technical_material", "filename": "technical.md", "sha256": "d5085795ac9f9bfc0632efb64355a8ef0aed5199a193bbcd74bc5642268e4a74", "format": "md", "blocks": [{"id": "technical1:p0001", "text": "# 教学技术说明", "kind": "heading"}, {"id": "technical1:p0002", "text": "合成教学材料，用于检验复核是否会把有意采用的限定误判成错误。", "kind": "paragraph"}, {"id": "technical1:p0003", "text": "## 已确认的方案和本次目标", "kind": "heading"}, {"id": "technical1:p0004", "text": "本次方案的核心是持续按压与手指接近两个条件同时满足才解锁；两个传感器和“同时满足”均为有意保留的要素。", "kind": "paragraph"}, {"id": "technical1:p0005", "text": "研发人员本次不要求覆盖单压力传感器方案，也不要求覆盖先后独立触发的解锁方式。对这两种方案未提供验证资料。", "kind": "paragraph"}, {"id": "technical1:p0006", "text": "时间阈值可以调整。引导手指位置的凹槽是可选结构。", "kind": "paragraph"}, {"id": "technical1:p0007", "text": "本说明仅表达当前材料和保护意图，未对专利性或侵权风险作结论。", "kind": "paragraph"}], "warnings": []}], "warnings": ["未执行现有技术检索、新颖性/创造性、FTO 或最终法律结论评估。"], "bundle_sha256": "73b57fa11592e2513934154bed70ff60ad0e2de3479beb65beb56f0e5fc0becf"}, "review": {"schema_version": "1.0", "bundle_sha256": "73b57fa11592e2513934154bed70ff60ad0e2de3479beb65beb56f0e5fc0becf", "case_id": "deliberate-limit", "provenance": {"reviewer_kind": "ai", "model": "unknown", "method": "skill-guided", "skill_version": "0.1.0-alpha.1"}, "reviewed_block_ids": ["draft:p0001", "draft:p0002", "draft:p0003", "draft:p0004", "draft:p0005", "draft:p0006", "draft:p0007", "draft:p0008", "draft:p0009", "draft:p0010", "draft:p0011", "technical1:p0001", "technical1:p0002", "technical1:p0003", "technical1:p0004", "technical1:p0005", "technical1:p0006", "technical1:p0007"], "overview": {"summary": "初稿 A 的权利要求1把锁舌、解锁执行器、压力传感器、接近传感器及控制器组成一个装置，并把持续按压与手指位于解锁区域同时满足作为发送解锁信号的条件。权利要求2在此基础上增加按压时间阈值可调，权利要求3在此基础上增加引导手指的凹槽；二者各自直接引用权利要求1。说明书解释了时间和距离的检测及阈值设定。技术材料明确确认双传感器和同时满足是有意保留的限定，且当前不要求覆盖单压力传感器或先后独立触发方案。已读材料中未定位到需要列为发现的技术表达矛盾或尚待重问的保护取舍，因此沟通发现清单为空；这不表示已经具备提交条件。", "key_limitations": [{"text": "权利要求1要求锁舌、解锁执行器、压力传感器、接近传感器及控制器共同组成该装置；不能把稿件概括成仅有压力传感器的方案。", "evidence": [{"block_id": "draft:p0004", "quote": "包括锁舌、解锁执行器、压力传感器、接近传感器及控制器"}]}, {"text": "发送解锁信号受两个同时成立的条件限制：压力传感器检测到持续按压，接近传感器检测到手指位于解锁区域。单独满足一项不符合这里描述的触发条件。", "evidence": [{"block_id": "draft:p0004", "quote": "所述控制器仅在压力传感器检测到持续按压且接近传感器同时检测到操作者手指位于解锁区域时，向解锁执行器发送解锁信号。"}]}, {"text": "权利要求2承接权利要求1的全部要素，另要求持续按压时间阈值可调；权利要求1本身未明确要求可调。", "evidence": [{"block_id": "draft:p0005", "quote": "2. 根据权利要求1所述的装置，其中持续按压时间阈值可调。"}]}, {"text": "权利要求3承接权利要求1的全部要素，另要求解锁区域具有引导手指位置的凹槽；凹槽未列入权利要求1，说明书也把它作为可选结构。", "evidence": [{"block_id": "draft:p0006", "quote": "3. 根据权利要求1所述的装置，其中解锁区域具有用于引导手指位置的凹槽。"}, {"block_id": "draft:p0010", "quote": "凹槽用于引导手指放置，作为可选结构。"}]}, {"text": "说明书进一步说明压力传感器检测按压力及持续时间、接近传感器检测距离，并允许用户设定时间和距离阈值。这些说明书细节不能自动全部当作权利要求1的明示限定。", "evidence": [{"block_id": "draft:p0009", "quote": "压力传感器检测按压力及持续时间，接近传感器检测手指与解锁区域的距离"}, {"block_id": "draft:p0010", "quote": "时间和距离阈值由用户根据使用环境设定。"}]}]}, "technical_map": [{"point": "双传感器检测的持续按压与手指接近两个条件同时满足才解锁。", "basis": "technical_material", "source_evidence": [{"block_id": "technical1:p0004", "quote": "本次方案的核心是持续按压与手指接近两个条件同时满足才解锁；两个传感器和“同时满足”均为有意保留的要素。"}, {"block_id": "technical1:p0005", "quote": "研发人员本次不要求覆盖单压力传感器方案，也不要求覆盖先后独立触发的解锁方式。对这两种方案未提供验证资料。"}], "locations": [{"kind": "independent_claim", "label": "权利要求1", "evidence": [{"block_id": "draft:p0004", "quote": "所述控制器仅在压力传感器检测到持续按压且接近传感器同时检测到操作者手指位于解锁区域时，向解锁执行器发送解锁信号。"}]}, {"kind": "description", "label": "说明书[0001]—[0002]", "evidence": [{"block_id": "draft:p0008", "quote": "本教学方案采用持续按压与接近感应两个条件共同触发解锁。"}, {"block_id": "draft:p0009", "quote": "控制器在两项条件同时满足时驱动解锁执行器。"}]}], "note": "独权和说明书都记载了双条件共同触发关系。现有技术材料已确认这一取舍，不因其较窄而建议删除传感器或同时满足条件，也不把当前未要求的其他触发方案列为遗漏。"}, {"point": "持续按压的时间阈值可调整。", "basis": "technical_material", "source_evidence": [{"block_id": "technical1:p0006", "quote": "时间阈值可以调整。"}], "locations": [{"kind": "dependent_claim", "label": "权利要求2", "evidence": [{"block_id": "draft:p0005", "quote": "2. 根据权利要求1所述的装置，其中持续按压时间阈值可调。"}]}, {"kind": "description", "label": "说明书[0003]", "evidence": [{"block_id": "draft:p0010", "quote": "时间和距离阈值由用户根据使用环境设定。"}]}], "note": "时间阈值可调作为从权附加限定，说明书也有对应记载；未把说明书的距离阈值设定等同于权利要求2的时间阈值限定。"}, {"point": "引导手指位置的凹槽为可选结构。", "basis": "technical_material", "source_evidence": [{"block_id": "technical1:p0006", "quote": "引导手指位置的凹槽是可选结构。"}], "locations": [{"kind": "dependent_claim", "label": "权利要求3", "evidence": [{"block_id": "draft:p0006", "quote": "3. 根据权利要求1所述的装置，其中解锁区域具有用于引导手指位置的凹槽。"}]}, {"kind": "description", "label": "说明书[0003]", "evidence": [{"block_id": "draft:p0010", "quote": "凹槽用于引导手指放置，作为可选结构。"}]}], "note": "凹槽对独权所描述的组合不是明示必选要素，对权利要求3则是必选的附加限定。这与技术材料的可选定位一致。"}], "findings": [], "checks": [{"id": "claim_reading", "status": "performed", "note": "完整阅读权利要求1—3及全部说明书段落，解释了独权组合、两个从权各自增加的限定和说明书细节之间的关系。"}, {"id": "technical_alignment", "status": "performed", "note": "完整阅读并对照全部教学技术说明；双传感器、同时满足、时间阈值可调和可选凹槽均定位到相应稿件记载，已明确的范围取舍不重复列为待确认问题。"}, {"id": "internal_consistency", "status": "performed", "note": "检查已提供文本中的传感器角色、触发关系、阈值和凹槽定位，未发现需要列出的相互矛盾；此项不验证真实装置性能。"}, {"id": "figures", "status": "not_performed", "note": "材料明确未包含附图，本次也不检查附图本身。"}, {"id": "prior_art", "status": "not_performed", "note": "未开展现有技术检索或新颖性、创造性评估。"}, {"id": "legal_opinion", "status": "not_performed", "note": "未进行最终法律判断、授权概率或 FTO 评估。"}], "limitations": ["本次是 AI 按 Skill 进行的前向试用，精确模型标识不可见，未经过独立人工专家评估。", "本案为提交前的合成教学材料，仅阅读指定 bundle.json 与 reading.md 中初稿 A 和教学技术说明的全部18个段落块；未使用其他案件或外部证据。", "稿件未提供附图、实验结果或现有技术检索，无法验证防误开效果、实际装置性能或真实现有技术背景。", "未开展新颖性、创造性、FTO、充分公开、支持性或最终法律结论评估；零项发现不等于可以提交或必然授权。", "结构与逐字引文校验只能验证格式和引用存在，不能证明本次语义分析正确。"]}, "validation": {"status": "valid", "citations_checked": 18, "declared_reviewed_blocks": 18, "total_blocks": 18, "unreviewed_blocks": [], "warnings": ["未执行现有技术检索、新颖性/创造性、FTO 或最终法律结论评估。"], "meaning": "仅验证结构、版本及引文存在，不证明语义或法律判断正确。"}, "markdown": "# 专利第二意见 · 双条件锁扣\n\n版本 0.1.0-alpha.1 · 合成教学案例\n\n## 稿件在说什么\n\n初稿 A 的权利要求1把锁舌、解锁执行器、压力传感器、接近传感器及控制器组成一个装置，并把持续按压与手指位于解锁区域同时满足作为发送解锁信号的条件。权利要求2在此基础上增加按压时间阈值可调，权利要求3在此基础上增加引导手指的凹槽；二者各自直接引用权利要求1。说明书解释了时间和距离的检测及阈值设定。技术材料明确确认双传感器和同时满足是有意保留的限定，且当前不要求覆盖单压力传感器或先后独立触发方案。已读材料中未定位到需要列为发现的技术表达矛盾或尚待重问的保护取舍，因此沟通发现清单为空；这不表示已经具备提交条件。\n\n权利要求1要求锁舌、解锁执行器、压力传感器、接近传感器及控制器共同组成该装置；不能把稿件概括成仅有压力传感器的方案。\n\n- draft:p0004：「包括锁舌、解锁执行器、压力传感器、接近传感器及控制器」\n\n发送解锁信号受两个同时成立的条件限制：压力传感器检测到持续按压，接近传感器检测到手指位于解锁区域。单独满足一项不符合这里描述的触发条件。\n\n- draft:p0004：「所述控制器仅在压力传感器检测到持续按压且接近传感器同时检测到操作者手指位于解锁区域时，向解锁执行器发送解锁信号。」\n\n权利要求2承接权利要求1的全部要素，另要求持续按压时间阈值可调；权利要求1本身未明确要求可调。\n\n- draft:p0005：「2. 根据权利要求1所述的装置，其中持续按压时间阈值可调。」\n\n权利要求3承接权利要求1的全部要素，另要求解锁区域具有引导手指位置的凹槽；凹槽未列入权利要求1，说明书也把它作为可选结构。\n\n- draft:p0006：「3. 根据权利要求1所述的装置，其中解锁区域具有用于引导手指位置的凹槽。」\n\n- draft:p0010：「凹槽用于引导手指放置，作为可选结构。」\n\n说明书进一步说明压力传感器检测按压力及持续时间、接近传感器检测距离，并允许用户设定时间和距离阈值。这些说明书细节不能自动全部当作权利要求1的明示限定。\n\n- draft:p0009：「压力传感器检测按压力及持续时间，接近传感器检测手指与解锁区域的距离」\n\n- draft:p0010：「时间和距离阈值由用户根据使用环境设定。」\n\n## 值得沟通的发现\n\n本轮未形成需沟通的发现。这不等于通过全部检查或可以提交。\n\n## 技术要点与记载位置\n\n### 双传感器检测的持续按压与手指接近两个条件同时满足才解锁。\n\n依据：技术材料\n\n- technical1:p0004：「本次方案的核心是持续按压与手指接近两个条件同时满足才解锁；两个传感器和“同时满足”均为有意保留的要素。」\n\n- technical1:p0005：「研发人员本次不要求覆盖单压力传感器方案，也不要求覆盖先后独立触发的解锁方式。对这两种方案未提供验证资料。」\n\n权利要求1\n\n- draft:p0004：「所述控制器仅在压力传感器检测到持续按压且接近传感器同时检测到操作者手指位于解锁区域时，向解锁执行器发送解锁信号。」\n\n说明书\\[0001\\]—\\[0002\\]\n\n- draft:p0008：「本教学方案采用持续按压与接近感应两个条件共同触发解锁。」\n\n- draft:p0009：「控制器在两项条件同时满足时驱动解锁执行器。」\n\n独权和说明书都记载了双条件共同触发关系。现有技术材料已确认这一取舍，不因其较窄而建议删除传感器或同时满足条件，也不把当前未要求的其他触发方案列为遗漏。\n\n### 持续按压的时间阈值可调整。\n\n依据：技术材料\n\n- technical1:p0006：「时间阈值可以调整。」\n\n权利要求2\n\n- draft:p0005：「2. 根据权利要求1所述的装置，其中持续按压时间阈值可调。」\n\n说明书\\[0003\\]\n\n- draft:p0010：「时间和距离阈值由用户根据使用环境设定。」\n\n时间阈值可调作为从权附加限定，说明书也有对应记载；未把说明书的距离阈值设定等同于权利要求2的时间阈值限定。\n\n### 引导手指位置的凹槽为可选结构。\n\n依据：技术材料\n\n- technical1:p0006：「引导手指位置的凹槽是可选结构。」\n\n权利要求3\n\n- draft:p0006：「3. 根据权利要求1所述的装置，其中解锁区域具有用于引导手指位置的凹槽。」\n\n说明书\\[0003\\]\n\n- draft:p0010：「凹槽用于引导手指放置，作为可选结构。」\n\n凹槽对独权所描述的组合不是明示必选要素，对权利要求3则是必选的附加限定。这与技术材料的可选定位一致。\n\n## 给代理师的沟通清单\n\n本轮没有待沟通条目，可根据保护目标补充。\n\n## 复核范围与限制\n\n模型声明已阅 18/18 个段落。这是阅读声明，不是完整阅读的机械证明。\n\n- 权利要求理解：已执行。 完整阅读权利要求1—3及全部说明书段落，解释了独权组合、两个从权各自增加的限定和说明书细节之间的关系。\n\n- 技术材料对照：已执行。 完整阅读并对照全部教学技术说明；双传感器、同时满足、时间阈值可调和可选凹槽均定位到相应稿件记载，已明确的范围取舍不重复列为待确认问题。\n\n- 文本内部一致性：已执行。 检查已提供文本中的传感器角色、触发关系、阈值和凹槽定位，未发现需要列出的相互矛盾；此项不验证真实装置性能。\n\n- 附图核对：未执行。 材料明确未包含附图，本次也不检查附图本身。\n\n- 现有技术检索：未执行。 未开展现有技术检索或新颖性、创造性评估。\n\n- 最终法律意见：未执行。 未进行最终法律判断、授权概率或 FTO 评估。\n\n- 未执行现有技术检索、新颖性/创造性、FTO 或最终法律结论评估。\n\n- 本次是 AI 按 Skill 进行的前向试用，精确模型标识不可见，未经过独立人工专家评估。\n\n- 本案为提交前的合成教学材料，仅阅读指定 bundle.json 与 reading.md 中初稿 A 和教学技术说明的全部18个段落块；未使用其他案件或外部证据。\n\n- 稿件未提供附图、实验结果或现有技术检索，无法验证防误开效果、实际装置性能或真实现有技术背景。\n\n- 未开展新颖性、创造性、FTO、充分公开、支持性或最终法律结论评估；零项发现不等于可以提交或必然授权。\n\n- 结构与逐字引文校验只能验证格式和引用存在，不能证明本次语义分析正确。\n\n## 来源与版本\n\n意见来源：ai\n\n模型：unknown\n\n方法：skill-guided\n\nSkill 版本：0.1.0-alpha.1\n\n材料包 SHA-256：73b57fa11592e2513934154bed70ff60ad0e2de3479beb65beb56f0e5fc0becf\n\n仅验证结构、版本及引文存在，不证明语义或法律判断正确。\n\nHTML 报告包含可逐段核对的完整抽取文本。\n"}</script>
+<script type="application/json" id="report-data">{"word": {"parts": {"[Content_Types].xml": "\u003c?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?\u003e\u003cTypes xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"\u003e\u003cDefault Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/\u003e\u003cDefault Extension=\"xml\" ContentType=\"application/xml\"/\u003e\u003cOverride PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/\u003e\u003cOverride PartName=\"/word/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml\"/\u003e\u003c/Types\u003e", "_rels/.rels": "\u003c?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?\u003e\u003cRelationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"\u003e\u003cRelationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/\u003e\u003c/Relationships\u003e", "word/_rels/document.xml.rels": "\u003c?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?\u003e\u003cRelationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"\u003e\u003cRelationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/\u003e\u003c/Relationships\u003e", "word/styles.xml": "\u003c?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?\u003e\u003cw:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"\u003e\u003cw:style w:type=\"paragraph\" w:styleId=\"Normal\" w:default=\"1\"\u003e\u003cw:name w:val=\"Normal\"/\u003e\u003cw:next w:val=\"Normal\"/\u003e\u003cw:qFormat/\u003e\u003cw:pPr\u003e\u003cw:widowControl/\u003e\u003cw:spacing w:before=\"0\" w:after=\"120\" w:line=\"276\" w:lineRule=\"auto\"/\u003e\u003c/w:pPr\u003e\u003cw:rPr\u003e\u003cw:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:eastAsia=\"宋体\"/\u003e\u003cw:color w:val=\"191F25\"/\u003e\u003cw:sz w:val=\"24\"/\u003e\u003cw:lang w:val=\"en-US\" w:eastAsia=\"zh-CN\"/\u003e\u003c/w:rPr\u003e\u003c/w:style\u003e\u003cw:style w:type=\"paragraph\" w:styleId=\"Title\"\u003e\u003cw:name w:val=\"Title\"/\u003e\u003cw:basedOn w:val=\"Normal\"/\u003e\u003cw:next w:val=\"Normal\"/\u003e\u003cw:qFormat/\u003e\u003cw:pPr\u003e\u003cw:keepNext/\u003e\u003cw:widowControl/\u003e\u003cw:spacing w:before=\"0\" w:after=\"120\" w:line=\"276\" w:lineRule=\"auto\"/\u003e\u003c/w:pPr\u003e\u003cw:rPr\u003e\u003cw:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:eastAsia=\"宋体\"/\u003e\u003cw:b/\u003e\u003cw:color w:val=\"000000\"/\u003e\u003cw:sz w:val=\"36\"/\u003e\u003cw:lang w:val=\"en-US\" w:eastAsia=\"zh-CN\"/\u003e\u003c/w:rPr\u003e\u003c/w:style\u003e\u003cw:style w:type=\"paragraph\" w:styleId=\"Heading1\"\u003e\u003cw:name w:val=\"heading 1\"/\u003e\u003cw:basedOn w:val=\"Normal\"/\u003e\u003cw:next w:val=\"Normal\"/\u003e\u003cw:qFormat/\u003e\u003cw:pPr\u003e\u003cw:keepNext/\u003e\u003cw:widowControl/\u003e\u003cw:spacing w:before=\"220\" w:after=\"120\" w:line=\"276\" w:lineRule=\"auto\"/\u003e\u003cw:outlineLvl w:val=\"0\"/\u003e\u003c/w:pPr\u003e\u003cw:rPr\u003e\u003cw:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:eastAsia=\"宋体\"/\u003e\u003cw:b/\u003e\u003cw:color w:val=\"000000\"/\u003e\u003cw:sz w:val=\"30\"/\u003e\u003cw:lang w:val=\"en-US\" w:eastAsia=\"zh-CN\"/\u003e\u003c/w:rPr\u003e\u003c/w:style\u003e\u003cw:style w:type=\"paragraph\" w:styleId=\"Heading2\"\u003e\u003cw:name w:val=\"heading 2\"/\u003e\u003cw:basedOn w:val=\"Normal\"/\u003e\u003cw:next w:val=\"Normal\"/\u003e\u003cw:qFormat/\u003e\u003cw:pPr\u003e\u003cw:keepNext/\u003e\u003cw:widowControl/\u003e\u003cw:spacing w:before=\"150\" w:after=\"120\" w:line=\"276\" w:lineRule=\"auto\"/\u003e\u003cw:outlineLvl w:val=\"1\"/\u003e\u003c/w:pPr\u003e\u003cw:rPr\u003e\u003cw:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:eastAsia=\"宋体\"/\u003e\u003cw:b/\u003e\u003cw:color w:val=\"000000\"/\u003e\u003cw:sz w:val=\"25\"/\u003e\u003cw:lang w:val=\"en-US\" w:eastAsia=\"zh-CN\"/\u003e\u003c/w:rPr\u003e\u003c/w:style\u003e\u003cw:style w:type=\"paragraph\" w:styleId=\"Detail\"\u003e\u003cw:name w:val=\"Detail\"/\u003e\u003cw:basedOn w:val=\"Normal\"/\u003e\u003cw:next w:val=\"Normal\"/\u003e\u003cw:qFormat/\u003e\u003cw:pPr\u003e\u003cw:widowControl/\u003e\u003cw:spacing w:before=\"0\" w:after=\"50\" w:line=\"276\" w:lineRule=\"auto\"/\u003e\u003c/w:pPr\u003e\u003cw:rPr\u003e\u003cw:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:eastAsia=\"宋体\"/\u003e\u003cw:color w:val=\"384E52\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:lang w:val=\"en-US\" w:eastAsia=\"zh-CN\"/\u003e\u003c/w:rPr\u003e\u003c/w:style\u003e\u003c/w:styles\u003e"}, "questions": ["\u003c?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?\u003e\u003cw:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"\u003e\u003cw:body\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Title\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e双条件锁扣　代理师沟通单\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e合成教学案例　材料版本标识 73b57fa11592\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Heading1\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e请协助确认\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e", "\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Heading1\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e代理师回复\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e请按问题顺序填写。如已有相应安排，请注明稿件位置。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:tbl\u003e\u003cw:tblPr\u003e\u003cw:tblW w:w=\"9186\" w:type=\"dxa\"/\u003e\u003cw:tblBorders\u003e\u003cw:top w:val=\"single\" w:sz=\"5\" w:color=\"CED8D4\"/\u003e\u003cw:left w:val=\"single\" w:sz=\"5\" w:color=\"CED8D4\"/\u003e\u003cw:bottom w:val=\"single\" w:sz=\"5\" w:color=\"CED8D4\"/\u003e\u003cw:right w:val=\"single\" w:sz=\"5\" w:color=\"CED8D4\"/\u003e\u003cw:insideH w:val=\"single\" w:sz=\"5\" w:color=\"CED8D4\"/\u003e\u003cw:insideV w:val=\"single\" w:sz=\"5\" w:color=\"CED8D4\"/\u003e\u003c/w:tblBorders\u003e\u003cw:tblLayout w:type=\"fixed\"/\u003e\u003cw:tblCellMar\u003e\u003cw:top w:w=\"145\" w:type=\"dxa\"/\u003e\u003cw:left w:w=\"145\" w:type=\"dxa\"/\u003e\u003cw:bottom w:w=\"145\" w:type=\"dxa\"/\u003e\u003cw:right w:w=\"145\" w:type=\"dxa\"/\u003e\u003c/w:tblCellMar\u003e\u003c/w:tblPr\u003e\u003cw:tblGrid\u003e\u003cw:gridCol w:w=\"2620\"/\u003e\u003cw:gridCol w:w=\"6566\"/\u003e\u003c/w:tblGrid\u003e\u003cw:tr\u003e\u003cw:trPr\u003e\u003cw:trHeight w:val=\"1010\" w:hRule=\"atLeast\"/\u003e\u003c/w:trPr\u003e\u003cw:tc\u003e\u003cw:tcPr\u003e\u003cw:tcW w:w=\"2620\" w:type=\"dxa\"/\u003e\u003cw:shd w:fill=\"E9F0ED\"/\u003e\u003c/w:tcPr\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e处理建议或保留理由\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003c/w:tc\u003e\u003cw:tc\u003e\u003cw:tcPr\u003e\u003cw:tcW w:w=\"6566\" w:type=\"dxa\"/\u003e\u003c/w:tcPr\u003e\u003cw:p/\u003e\u003c/w:tc\u003e\u003c/w:tr\u003e\u003cw:tr\u003e\u003cw:trPr\u003e\u003cw:trHeight w:val=\"1010\" w:hRule=\"atLeast\"/\u003e\u003c/w:trPr\u003e\u003cw:tc\u003e\u003cw:tcPr\u003e\u003cw:tcW w:w=\"2620\" w:type=\"dxa\"/\u003e\u003cw:shd w:fill=\"E9F0ED\"/\u003e\u003c/w:tcPr\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e对应位置或待补材料\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003c/w:tc\u003e\u003cw:tc\u003e\u003cw:tcPr\u003e\u003cw:tcW w:w=\"6566\" w:type=\"dxa\"/\u003e\u003c/w:tcPr\u003e\u003cw:p/\u003e\u003c/w:tc\u003e\u003c/w:tr\u003e\u003cw:tr\u003e\u003cw:trPr\u003e\u003cw:trHeight w:val=\"1010\" w:hRule=\"atLeast\"/\u003e\u003c/w:trPr\u003e\u003cw:tc\u003e\u003cw:tcPr\u003e\u003cw:tcW w:w=\"2620\" w:type=\"dxa\"/\u003e\u003cw:shd w:fill=\"E9F0ED\"/\u003e\u003c/w:tcPr\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e下一步及负责人\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003c/w:tc\u003e\u003cw:tc\u003e\u003cw:tcPr\u003e\u003cw:tcW w:w=\"6566\" w:type=\"dxa\"/\u003e\u003c/w:tcPr\u003e\u003cw:p/\u003e\u003c/w:tc\u003e\u003c/w:tr\u003e\u003c/w:tbl\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e本单用于初稿沟通，修改申请文件需另行确认。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:sectPr\u003e\u003cw:pgSz w:w=\"11906\" w:h=\"16838\"/\u003e\u003cw:pgMar w:top=\"1260\" w:right=\"1360\" w:bottom=\"1260\" w:left=\"1360\" w:header=\"600\" w:footer=\"600\" w:gutter=\"0\"/\u003e\u003c/w:sectPr\u003e\u003c/w:body\u003e\u003c/w:document\u003e"], "report": ["\u003c?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?\u003e\u003cw:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"\u003e\u003cw:body\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Title\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e双条件锁扣　内部复核报告\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e合成教学案例　材料版本标识 73b57fa11592\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Heading1\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e技术目标\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e为了防止误开，只有持续按压、手指接近两个条件同时满足，锁扣才会打开。\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:hyperlink w:anchor=\"evidence_1\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[1]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003cw:hyperlink w:anchor=\"evidence_2\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[2]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Heading1\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e本轮沟通清单\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e", "\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e编号可跳转至文末原文。下文保留原始复核意见，清单修改后请另行核对依据。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e原复核意见未列必问项。技术说明已确认这两个条件是有意保留的，当前无需重复询问。以后若想覆盖其他触发方式，可补充材料再评估。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Heading1\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e稿件解读\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e稿件以持续按压和手指接近同时满足作为解锁条件，双传感器及同时满足均是材料明确确认的保护取舍。当前未发现需要纠正的技术表达矛盾；另列一项低优先级提示：未来保护目标变化时，可另行评估更宽布局。现有资料不支持直接删除这些限定，也不保证能够扩大范围。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e权利要求1要求锁舌、解锁执行器、压力传感器、接近传感器及控制器共同组成该装置；不能把稿件概括成仅有压力传感器的方案。\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:hyperlink w:anchor=\"evidence_3\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[3]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e发送解锁信号受两个同时成立的条件限制：压力传感器检测到持续按压，接近传感器检测到手指位于解锁区域。单独满足一项不符合这里描述的触发条件。\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:hyperlink w:anchor=\"evidence_4\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[4]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e权利要求2承接权利要求1的全部要素，另要求持续按压时间阈值可调；权利要求1本身未明确要求可调。\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:hyperlink w:anchor=\"evidence_5\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[5]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e权利要求3承接权利要求1的全部要素，另要求解锁区域具有引导手指位置的凹槽；凹槽未列入权利要求1，说明书也把它作为可选结构。\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:hyperlink w:anchor=\"evidence_6\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[6]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003cw:hyperlink w:anchor=\"evidence_7\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[7]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e说明书进一步说明压力传感器检测按压力及持续时间、接近传感器检测距离，并允许用户设定时间和距离阈值。这些说明书细节不能自动全部当作权利要求1的明示限定。\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:hyperlink w:anchor=\"evidence_8\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[8]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003cw:hyperlink w:anchor=\"evidence_9\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[9]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Heading1\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e原始复核意见\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Heading2\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003eF1　后续可选：保护目标变化时评估更宽布局\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e策略确认　仅供后续考虑\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e权利要求1要求双传感器及两个条件同时满足，技术说明明确确认这是本次有意保留的限定。材料同时说明本次不要求覆盖单压力传感器或先后独立触发方案，且未提供这两种方案的验证资料。\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:hyperlink w:anchor=\"evidence_4\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[4]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003cw:hyperlink w:anchor=\"evidence_10\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[10]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003cw:hyperlink w:anchor=\"evidence_11\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[11]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e可能影响　如果未来希望覆盖更多触发方式，可在补充技术材料、重新明确保护目标后，评估更宽的布局是否可行。现有资料不足以支持直接删除传感器或同时满足限定；这是一项后续选择，不是当前稿件缺陷，也不保证可以扩大范围。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e其他解释　当前双条件限定与已经确认的防误开方案和保护目标一致，保留现稿是合理选项；没有必要仅为追求范围更宽而改变本次取舍。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e原问题　如果以后希望覆盖其他触发方式，补充哪些技术资料后可以评估更宽的保护范围？\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Heading1\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e技术要点与记载位置\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Heading2\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e双传感器检测的持续按压与手指接近两个条件同时满足才解锁。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e技术材料\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:hyperlink w:anchor=\"evidence_10\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[10]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003cw:hyperlink w:anchor=\"evidence_11\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[11]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e申请稿 · 权利要求1　复核归类为独立权利要求\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:hyperlink w:anchor=\"evidence_4\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[4]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e申请稿 · 说明书[0001]　\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:hyperlink w:anchor=\"evidence_12\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[12]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e申请稿 · 说明书[0002]　\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:hyperlink w:anchor=\"evidence_13\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[13]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e独权和说明书都记载了双条件共同触发关系。现有技术材料已确认这一取舍，不因其较窄而建议删除传感器或同时满足条件，也不把当前未要求的其他触发方案列为遗漏。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Heading2\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e持续按压的时间阈值可调整。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e技术材料\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:hyperlink w:anchor=\"evidence_14\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[14]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e申请稿 · 权利要求2　复核归类为从属权利要求\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:hyperlink w:anchor=\"evidence_5\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[5]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e申请稿 · 说明书[0003]　\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:hyperlink w:anchor=\"evidence_9\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[9]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e时间阈值可调作为从权附加限定，说明书也有对应记载；未把说明书的距离阈值设定等同于权利要求2的时间阈值限定。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Heading2\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e引导手指位置的凹槽为可选结构。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e技术材料\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:hyperlink w:anchor=\"evidence_15\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[15]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e申请稿 · 权利要求3　复核归类为从属权利要求\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:hyperlink w:anchor=\"evidence_6\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[6]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e申请稿 · 说明书[0003]　\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:hyperlink w:anchor=\"evidence_7\"\u003e\u003cw:r\u003e\u003cw:rPr\u003e\u003cw:color w:val=\"155D58\"/\u003e\u003cw:sz w:val=\"21\"/\u003e\u003cw:u w:val=\"single\"/\u003e\u003c/w:rPr\u003e\u003cw:t\u003e[7]\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:hyperlink\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e凹槽对独权所描述的组合不是明示必选要素，对权利要求3则是必选的附加限定。这与技术材料的可选定位一致。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Heading1\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e复核范围与限制\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e权利要求理解（已执行）完整阅读权利要求1—3及全部说明书段落，解释了独权组合、两个从权各自增加的限定和说明书细节之间的关系。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e技术材料对照（已执行）原始试用已对照全部教学技术说明，双传感器、同时满足、时间阈值可调和可选凹槽均有相应稿件记载。当前取舍无需重复确认；F1仅提示未来目标变化时可另行评估，不将其视为现稿缺陷。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e文本内部一致性（已执行）检查已提供文本中的传感器角色、触发关系、阈值和凹槽定位，未发现需要列出的相互矛盾；此项不验证真实装置性能。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e附图核对（未执行）材料明确未包含附图，本次也不检查附图本身。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e现有技术检索（未执行）未开展现有技术检索或新颖性、创造性评估。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Normal\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e最终法律意见（未执行）未进行最终法律判断、授权概率或 FTO 评估。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e未执行现有技术检索、新颖性/创造性、FTO 或最终法律结论评估。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e本版由AI按2026-10-11作者反馈修订原始示例，保留原始阅读声明；不是一次新的前向测试，也不表示全部专业结论已获作者或独立专家验收。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e本案为提交前的合成教学材料，原始试用声明已阅读指定bundle.json与reading.md中全部18个段落块；本次按作者反馈增加后续策略提示，未补入其他案件或外部证据。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e稿件未提供附图、实验结果或现有技术检索，无法验证防误开效果、实际装置性能或真实现有技术背景。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e未开展新颖性、创造性、FTO、充分公开、支持性或最终法律结论评估；一项后续策略提示不等于当前稿件存在缺陷，也不表示可以直接扩大范围、提交或必然授权。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e结构与逐字引文校验只能验证格式和引用存在，不能证明本次语义分析正确。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e声明已阅 18/18 段。仅核对版本、结构、逐字引文及可识别的位置标记。引文是否支持意见、技术对照是否充分仍需人工判断。\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e来源 ai　模型 unknown　版本 0.1.0-alpha.1\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003eskill-guided；按作者反馈修订（2026-10-11），非新前向试用；2026-12-16 调整首屏与沟通措辞\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e材料包 SHA-256　73b57fa11592e2513934154bed70ff60ad0e2de3479beb65beb56f0e5fc0becf\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Heading1\"/\u003e\u003c/w:pPr\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e原文索引\u003c/w:t\u003e\u003c/w:r\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:bookmarkStart w:id=\"1\" w:name=\"evidence_1\"/\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e[1] 技术材料 · 第4段　「两个传感器和“同时满足”均为有意保留的要素。」\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:bookmarkEnd w:id=\"1\"/\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:bookmarkStart w:id=\"2\" w:name=\"evidence_2\"/\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e[2] 申请稿 · 权利要求1　「压力传感器检测到持续按压且接近传感器同时检测到操作者手指位于解锁区域时」\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:bookmarkEnd w:id=\"2\"/\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:bookmarkStart w:id=\"3\" w:name=\"evidence_3\"/\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e[3] 申请稿 · 权利要求1　「包括锁舌、解锁执行器、压力传感器、接近传感器及控制器」\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:bookmarkEnd w:id=\"3\"/\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:bookmarkStart w:id=\"4\" w:name=\"evidence_4\"/\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e[4] 申请稿 · 权利要求1　「所述控制器仅在压力传感器检测到持续按压且接近传感器同时检测到操作者手指位于解锁区域时，向解锁执行器发送解锁信号。」\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:bookmarkEnd w:id=\"4\"/\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:bookmarkStart w:id=\"5\" w:name=\"evidence_5\"/\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e[5] 申请稿 · 权利要求2　「2. 根据权利要求1所述的装置，其中持续按压时间阈值可调。」\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:bookmarkEnd w:id=\"5\"/\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:bookmarkStart w:id=\"6\" w:name=\"evidence_6\"/\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e[6] 申请稿 · 权利要求3　「3. 根据权利要求1所述的装置，其中解锁区域具有用于引导手指位置的凹槽。」\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:bookmarkEnd w:id=\"6\"/\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:bookmarkStart w:id=\"7\" w:name=\"evidence_7\"/\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e[7] 申请稿 · 说明书[0003]　「凹槽用于引导手指放置，作为可选结构。」\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:bookmarkEnd w:id=\"7\"/\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:bookmarkStart w:id=\"8\" w:name=\"evidence_8\"/\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e[8] 申请稿 · 说明书[0002]　「压力传感器检测按压力及持续时间，接近传感器检测手指与解锁区域的距离」\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:bookmarkEnd w:id=\"8\"/\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:bookmarkStart w:id=\"9\" w:name=\"evidence_9\"/\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e[9] 申请稿 · 说明书[0003]　「时间和距离阈值由用户根据使用环境设定。」\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:bookmarkEnd w:id=\"9\"/\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:bookmarkStart w:id=\"10\" w:name=\"evidence_10\"/\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e[10] 技术材料 · 第4段　「本次方案的核心是持续按压与手指接近两个条件同时满足才解锁；两个传感器和“同时满足”均为有意保留的要素。」\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:bookmarkEnd w:id=\"10\"/\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:bookmarkStart w:id=\"11\" w:name=\"evidence_11\"/\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e[11] 技术材料 · 第5段　「研发人员本次不要求覆盖单压力传感器方案，也不要求覆盖先后独立触发的解锁方式。对这两种方案未提供验证资料。」\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:bookmarkEnd w:id=\"11\"/\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:bookmarkStart w:id=\"12\" w:name=\"evidence_12\"/\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e[12] 申请稿 · 说明书[0001]　「本教学方案采用持续按压与接近感应两个条件共同触发解锁。」\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:bookmarkEnd w:id=\"12\"/\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:bookmarkStart w:id=\"13\" w:name=\"evidence_13\"/\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e[13] 申请稿 · 说明书[0002]　「控制器在两项条件同时满足时驱动解锁执行器。」\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:bookmarkEnd w:id=\"13\"/\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:bookmarkStart w:id=\"14\" w:name=\"evidence_14\"/\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e[14] 技术材料 · 第6段　「时间阈值可以调整。」\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:bookmarkEnd w:id=\"14\"/\u003e\u003c/w:p\u003e\u003cw:p\u003e\u003cw:pPr\u003e\u003cw:pStyle w:val=\"Detail\"/\u003e\u003c/w:pPr\u003e\u003cw:bookmarkStart w:id=\"15\" w:name=\"evidence_15\"/\u003e\u003cw:r\u003e\u003cw:t xml:space=\"preserve\"\u003e[15] 技术材料 · 第6段　「引导手指位置的凹槽是可选结构。」\u003c/w:t\u003e\u003c/w:r\u003e\u003cw:bookmarkEnd w:id=\"15\"/\u003e\u003c/w:p\u003e\u003cw:sectPr\u003e\u003cw:pgSz w:w=\"11906\" w:h=\"16838\"/\u003e\u003cw:pgMar w:top=\"1260\" w:right=\"1360\" w:bottom=\"1260\" w:left=\"1360\" w:header=\"600\" w:footer=\"600\" w:gutter=\"0\"/\u003e\u003c/w:sectPr\u003e\u003c/w:body\u003e\u003c/w:document\u003e"]}, "bundle": {"schema_version": "1.0", "tool_version": "0.1.0-alpha.1", "case": {"id": "deliberate-limit", "title": "双条件锁扣", "jurisdiction": "CN", "stage": "pre-filing", "origin": "synthetic"}, "created_at": "2026-09-20T04:53:48.091999+00:00", "documents": [{"id": "draft", "role": "application_draft", "filename": "draft.md", "sha256": "672b7960ab8c0362949ad199984dffbdb50f47e17b26e4f7828c71c22bb3c0d2", "format": "md", "blocks": [{"id": "draft:p0001", "text": "# 教学申请稿：双条件防误开锁扣", "kind": "heading"}, {"id": "draft:p0002", "text": "合成教学材料，不对应真实专利。版本：初稿 A。", "kind": "paragraph"}, {"id": "draft:p0003", "text": "# 权利要求书", "kind": "heading"}, {"id": "draft:p0004", "text": "1. 一种防误开启锁扣装置，包括锁舌、解锁执行器、压力传感器、接近传感器及控制器；所述控制器仅在压力传感器检测到持续按压且接近传感器同时检测到操作者手指位于解锁区域时，向解锁执行器发送解锁信号。", "kind": "paragraph"}, {"id": "draft:p0005", "text": "2. 根据权利要求1所述的装置，其中持续按压时间阈值可调。", "kind": "paragraph"}, {"id": "draft:p0006", "text": "3. 根据权利要求1所述的装置，其中解锁区域具有用于引导手指位置的凹槽。", "kind": "paragraph"}, {"id": "draft:p0007", "text": "# 说明书", "kind": "heading"}, {"id": "draft:p0008", "text": "[0001] 运输中的触碰可能引起锁扣误开。本教学方案采用持续按压与接近感应两个条件共同触发解锁。", "kind": "paragraph"}, {"id": "draft:p0009", "text": "[0002] 压力传感器检测按压力及持续时间，接近传感器检测手指与解锁区域的距离；控制器在两项条件同时满足时驱动解锁执行器。", "kind": "paragraph"}, {"id": "draft:p0010", "text": "[0003] 时间和距离阈值由用户根据使用环境设定。凹槽用于引导手指放置，作为可选结构。", "kind": "paragraph"}, {"id": "draft:p0011", "text": "[0004] 本文件没有包含附图、实验结果或现有技术检索。", "kind": "paragraph"}], "warnings": []}, {"id": "technical1", "role": "technical_material", "filename": "technical.md", "sha256": "d5085795ac9f9bfc0632efb64355a8ef0aed5199a193bbcd74bc5642268e4a74", "format": "md", "blocks": [{"id": "technical1:p0001", "text": "# 教学技术说明", "kind": "heading"}, {"id": "technical1:p0002", "text": "合成教学材料，用于检验复核是否会把有意采用的限定误判成错误。", "kind": "paragraph"}, {"id": "technical1:p0003", "text": "## 已确认的方案和本次目标", "kind": "heading"}, {"id": "technical1:p0004", "text": "本次方案的核心是持续按压与手指接近两个条件同时满足才解锁；两个传感器和“同时满足”均为有意保留的要素。", "kind": "paragraph"}, {"id": "technical1:p0005", "text": "研发人员本次不要求覆盖单压力传感器方案，也不要求覆盖先后独立触发的解锁方式。对这两种方案未提供验证资料。", "kind": "paragraph"}, {"id": "technical1:p0006", "text": "时间阈值可以调整。引导手指位置的凹槽是可选结构。", "kind": "paragraph"}, {"id": "technical1:p0007", "text": "本说明仅表达当前材料和保护意图，未对专利性或侵权风险作结论。", "kind": "paragraph"}], "warnings": []}], "warnings": ["未执行现有技术检索、新颖性/创造性、FTO 或最终法律结论评估。"], "bundle_sha256": "73b57fa11592e2513934154bed70ff60ad0e2de3479beb65beb56f0e5fc0becf"}, "review": {"schema_version": "1.0", "bundle_sha256": "73b57fa11592e2513934154bed70ff60ad0e2de3479beb65beb56f0e5fc0becf", "case_id": "deliberate-limit", "provenance": {"reviewer_kind": "ai", "model": "unknown", "method": "skill-guided；按作者反馈修订（2026-10-11），非新前向试用；2026-12-16 调整首屏与沟通措辞", "skill_version": "0.1.0-alpha.1"}, "reviewed_block_ids": ["draft:p0001", "draft:p0002", "draft:p0003", "draft:p0004", "draft:p0005", "draft:p0006", "draft:p0007", "draft:p0008", "draft:p0009", "draft:p0010", "draft:p0011", "technical1:p0001", "technical1:p0002", "technical1:p0003", "technical1:p0004", "technical1:p0005", "technical1:p0006", "technical1:p0007"], "overview": {"summary": "稿件以持续按压和手指接近同时满足作为解锁条件，双传感器及同时满足均是材料明确确认的保护取舍。当前未发现需要纠正的技术表达矛盾；另列一项低优先级提示：未来保护目标变化时，可另行评估更宽布局。现有资料不支持直接删除这些限定，也不保证能够扩大范围。", "key_limitations": [{"text": "权利要求1要求锁舌、解锁执行器、压力传感器、接近传感器及控制器共同组成该装置；不能把稿件概括成仅有压力传感器的方案。", "evidence": [{"block_id": "draft:p0004", "quote": "包括锁舌、解锁执行器、压力传感器、接近传感器及控制器"}]}, {"text": "发送解锁信号受两个同时成立的条件限制：压力传感器检测到持续按压，接近传感器检测到手指位于解锁区域。单独满足一项不符合这里描述的触发条件。", "evidence": [{"block_id": "draft:p0004", "quote": "所述控制器仅在压力传感器检测到持续按压且接近传感器同时检测到操作者手指位于解锁区域时，向解锁执行器发送解锁信号。"}]}, {"text": "权利要求2承接权利要求1的全部要素，另要求持续按压时间阈值可调；权利要求1本身未明确要求可调。", "evidence": [{"block_id": "draft:p0005", "quote": "2. 根据权利要求1所述的装置，其中持续按压时间阈值可调。"}]}, {"text": "权利要求3承接权利要求1的全部要素，另要求解锁区域具有引导手指位置的凹槽；凹槽未列入权利要求1，说明书也把它作为可选结构。", "evidence": [{"block_id": "draft:p0006", "quote": "3. 根据权利要求1所述的装置，其中解锁区域具有用于引导手指位置的凹槽。"}, {"block_id": "draft:p0010", "quote": "凹槽用于引导手指放置，作为可选结构。"}]}, {"text": "说明书进一步说明压力传感器检测按压力及持续时间、接近传感器检测距离，并允许用户设定时间和距离阈值。这些说明书细节不能自动全部当作权利要求1的明示限定。", "evidence": [{"block_id": "draft:p0009", "quote": "压力传感器检测按压力及持续时间，接近传感器检测手指与解锁区域的距离"}, {"block_id": "draft:p0010", "quote": "时间和距离阈值由用户根据使用环境设定。"}]}], "focus": {"goal": "为了防止误开，只有持续按压、手指接近两个条件同时满足，锁扣才会打开。", "evidence": [{"block_id": "technical1:p0004", "quote": "两个传感器和“同时满足”均为有意保留的要素。"}, {"block_id": "draft:p0004", "quote": "压力传感器检测到持续按压且接近传感器同时检测到操作者手指位于解锁区域时"}], "reason": "技术说明已确认这两个条件是有意保留的，当前无需重复询问。以后若想覆盖其他触发方式，可补充材料再评估。"}}, "technical_map": [{"point": "双传感器检测的持续按压与手指接近两个条件同时满足才解锁。", "basis": "technical_material", "source_evidence": [{"block_id": "technical1:p0004", "quote": "本次方案的核心是持续按压与手指接近两个条件同时满足才解锁；两个传感器和“同时满足”均为有意保留的要素。"}, {"block_id": "technical1:p0005", "quote": "研发人员本次不要求覆盖单压力传感器方案，也不要求覆盖先后独立触发的解锁方式。对这两种方案未提供验证资料。"}], "locations": [{"label": "申请稿 · 权利要求1", "classification": "复核归类为独立权利要求", "evidence": [{"block_id": "draft:p0004", "quote": "所述控制器仅在压力传感器检测到持续按压且接近传感器同时检测到操作者手指位于解锁区域时，向解锁执行器发送解锁信号。"}]}, {"label": "申请稿 · 说明书[0001]", "classification": "", "evidence": [{"block_id": "draft:p0008", "quote": "本教学方案采用持续按压与接近感应两个条件共同触发解锁。"}]}, {"label": "申请稿 · 说明书[0002]", "classification": "", "evidence": [{"block_id": "draft:p0009", "quote": "控制器在两项条件同时满足时驱动解锁执行器。"}]}], "note": "独权和说明书都记载了双条件共同触发关系。现有技术材料已确认这一取舍，不因其较窄而建议删除传感器或同时满足条件，也不把当前未要求的其他触发方案列为遗漏。"}, {"point": "持续按压的时间阈值可调整。", "basis": "technical_material", "source_evidence": [{"block_id": "technical1:p0006", "quote": "时间阈值可以调整。"}], "locations": [{"label": "申请稿 · 权利要求2", "classification": "复核归类为从属权利要求", "evidence": [{"block_id": "draft:p0005", "quote": "2. 根据权利要求1所述的装置，其中持续按压时间阈值可调。"}]}, {"label": "申请稿 · 说明书[0003]", "classification": "", "evidence": [{"block_id": "draft:p0010", "quote": "时间和距离阈值由用户根据使用环境设定。"}]}], "note": "时间阈值可调作为从权附加限定，说明书也有对应记载；未把说明书的距离阈值设定等同于权利要求2的时间阈值限定。"}, {"point": "引导手指位置的凹槽为可选结构。", "basis": "technical_material", "source_evidence": [{"block_id": "technical1:p0006", "quote": "引导手指位置的凹槽是可选结构。"}], "locations": [{"label": "申请稿 · 权利要求3", "classification": "复核归类为从属权利要求", "evidence": [{"block_id": "draft:p0006", "quote": "3. 根据权利要求1所述的装置，其中解锁区域具有用于引导手指位置的凹槽。"}]}, {"label": "申请稿 · 说明书[0003]", "classification": "", "evidence": [{"block_id": "draft:p0010", "quote": "凹槽用于引导手指放置，作为可选结构。"}]}], "note": "凹槽对独权所描述的组合不是明示必选要素，对权利要求3则是必选的附加限定。这与技术材料的可选定位一致。"}], "findings": [{"id": "F1", "status": "question", "priority": "low", "title": "后续可选：保护目标变化时评估更宽布局", "observation": "权利要求1要求双传感器及两个条件同时满足，技术说明明确确认这是本次有意保留的限定。材料同时说明本次不要求覆盖单压力传感器或先后独立触发方案，且未提供这两种方案的验证资料。", "impact": "如果未来希望覆盖更多触发方式，可在补充技术材料、重新明确保护目标后，评估更宽的布局是否可行。现有资料不足以支持直接删除传感器或同时满足限定；这是一项后续选择，不是当前稿件缺陷，也不保证可以扩大范围。", "alternative_explanation": "当前双条件限定与已经确认的防误开方案和保护目标一致，保留现稿是合理选项；没有必要仅为追求范围更宽而改变本次取舍。", "question": "如果以后希望覆盖其他触发方式，补充哪些技术资料后可以评估更宽的保护范围？", "evidence": [{"block_id": "draft:p0004", "quote": "所述控制器仅在压力传感器检测到持续按压且接近传感器同时检测到操作者手指位于解锁区域时，向解锁执行器发送解锁信号。"}, {"block_id": "technical1:p0004", "quote": "本次方案的核心是持续按压与手指接近两个条件同时满足才解锁；两个传感器和“同时满足”均为有意保留的要素。"}, {"block_id": "technical1:p0005", "quote": "研发人员本次不要求覆盖单压力传感器方案，也不要求覆盖先后独立触发的解锁方式。对这两种方案未提供验证资料。"}], "scope": "cross_material"}], "checks": [{"id": "claim_reading", "status": "performed", "note": "完整阅读权利要求1—3及全部说明书段落，解释了独权组合、两个从权各自增加的限定和说明书细节之间的关系。"}, {"id": "technical_alignment", "status": "performed", "note": "原始试用已对照全部教学技术说明，双传感器、同时满足、时间阈值可调和可选凹槽均有相应稿件记载。当前取舍无需重复确认；F1仅提示未来目标变化时可另行评估，不将其视为现稿缺陷。"}, {"id": "internal_consistency", "status": "performed", "note": "检查已提供文本中的传感器角色、触发关系、阈值和凹槽定位，未发现需要列出的相互矛盾；此项不验证真实装置性能。"}, {"id": "figures", "status": "not_performed", "note": "材料明确未包含附图，本次也不检查附图本身。"}, {"id": "prior_art", "status": "not_performed", "note": "未开展现有技术检索或新颖性、创造性评估。"}, {"id": "legal_opinion", "status": "not_performed", "note": "未进行最终法律判断、授权概率或 FTO 评估。"}], "limitations": ["本版由AI按2026-10-11作者反馈修订原始示例，保留原始阅读声明；不是一次新的前向测试，也不表示全部专业结论已获作者或独立专家验收。", "本案为提交前的合成教学材料，原始试用声明已阅读指定bundle.json与reading.md中全部18个段落块；本次按作者反馈增加后续策略提示，未补入其他案件或外部证据。", "稿件未提供附图、实验结果或现有技术检索，无法验证防误开效果、实际装置性能或真实现有技术背景。", "未开展新颖性、创造性、FTO、充分公开、支持性或最终法律结论评估；一项后续策略提示不等于当前稿件存在缺陷，也不表示可以直接扩大范围、提交或必然授权。", "结构与逐字引文校验只能验证格式和引用存在，不能证明本次语义分析正确。"], "revision": {"date": "2026-10-11", "source_review": "examples/deliberate-limit/reference/review.json", "source_review_sha256": "82b26ffd737c4fff830a0ddf1393142212e11b3f05bcd361c4b14ae7dece8a64", "basis": "项目作者于2026-10-11要求简化复核报告，并为案例2增加低优先级的后续范围评估提示。", "scope": "简化摘要和说明来源边界；仅案例2新增一项后续可选策略提示，其他两例原有发现不变。", "presentation": {"date": "2026-12-16", "scope": "按既有合成案例提炼首屏、短问句和引文，标注对照范围。沿用原始阅读声明，未新增发现或人工验收。"}}}, "validation": {"status": "valid", "citations_checked": 23, "declared_reviewed_blocks": 18, "total_blocks": 18, "unreviewed_blocks": [], "warnings": ["未执行现有技术检索、新颖性/创造性、FTO 或最终法律结论评估。"], "meaning": "仅核对版本、结构、逐字引文及可识别的位置标记。引文是否支持意见、技术对照是否充分仍需人工判断。"}, "markdown": "# 专利第二意见 · 双条件锁扣\n\n版本 0.2.0-alpha.1 · 合成教学案例\n\n## 技术目标\n\n为了防止误开，只有持续按压、手指接近两个条件同时满足，锁扣才会打开。\n\n- 技术材料 · 第4段：「两个传感器和“同时满足”均为有意保留的要素。」\n\n- 申请稿 · 权利要求1：「压力传感器检测到持续按压且接近传感器同时检测到操作者手指位于解锁区域时」\n\n**本轮暂无必问项**\n\n技术说明已确认这两个条件是有意保留的，当前无需重复询问。以后若想覆盖其他触发方式，可补充材料再评估。\n\n## 稿件解读\n\n稿件以持续按压和手指接近同时满足作为解锁条件，双传感器及同时满足均是材料明确确认的保护取舍。当前未发现需要纠正的技术表达矛盾；另列一项低优先级提示：未来保护目标变化时，可另行评估更宽布局。现有资料不支持直接删除这些限定，也不保证能够扩大范围。\n\n权利要求1要求锁舌、解锁执行器、压力传感器、接近传感器及控制器共同组成该装置；不能把稿件概括成仅有压力传感器的方案。\n\n- 申请稿 · 权利要求1：「包括锁舌、解锁执行器、压力传感器、接近传感器及控制器」\n\n发送解锁信号受两个同时成立的条件限制：压力传感器检测到持续按压，接近传感器检测到手指位于解锁区域。单独满足一项不符合这里描述的触发条件。\n\n- 申请稿 · 权利要求1：「所述控制器仅在压力传感器检测到持续按压且接近传感器同时检测到操作者手指位于解锁区域时，向解锁执行器发送解锁信号。」\n\n权利要求2承接权利要求1的全部要素，另要求持续按压时间阈值可调；权利要求1本身未明确要求可调。\n\n- 申请稿 · 权利要求2：「2. 根据权利要求1所述的装置，其中持续按压时间阈值可调。」\n\n权利要求3承接权利要求1的全部要素，另要求解锁区域具有引导手指位置的凹槽；凹槽未列入权利要求1，说明书也把它作为可选结构。\n\n- 申请稿 · 权利要求3：「3. 根据权利要求1所述的装置，其中解锁区域具有用于引导手指位置的凹槽。」\n\n- 申请稿 · 说明书\\[0003\\]：「凹槽用于引导手指放置，作为可选结构。」\n\n说明书进一步说明压力传感器检测按压力及持续时间、接近传感器检测距离，并允许用户设定时间和距离阈值。这些说明书细节不能自动全部当作权利要求1的明示限定。\n\n- 申请稿 · 说明书\\[0002\\]：「压力传感器检测按压力及持续时间，接近传感器检测手指与解锁区域的距离」\n\n- 申请稿 · 说明书\\[0003\\]：「时间和距离阈值由用户根据使用环境设定。」\n\n## 值得沟通的发现\n\n### F1 · 后续可选：保护目标变化时评估更宽布局\n\n策略确认 · 优先级 low\n\n权利要求1要求双传感器及两个条件同时满足，技术说明明确确认这是本次有意保留的限定。材料同时说明本次不要求覆盖单压力传感器或先后独立触发方案，且未提供这两种方案的验证资料。\n\n**为什么值得关注**\n\n如果未来希望覆盖更多触发方式，可在补充技术材料、重新明确保护目标后，评估更宽的布局是否可行。现有资料不足以支持直接删除传感器或同时满足限定；这是一项后续选择，不是当前稿件缺陷，也不保证可以扩大范围。\n\n**可能的合理解释**\n\n当前双条件限定与已经确认的防误开方案和保护目标一致，保留现稿是合理选项；没有必要仅为追求范围更宽而改变本次取舍。\n\n- 申请稿 · 权利要求1：「所述控制器仅在压力传感器检测到持续按压且接近传感器同时检测到操作者手指位于解锁区域时，向解锁执行器发送解锁信号。」\n\n- 技术材料 · 第4段：「本次方案的核心是持续按压与手指接近两个条件同时满足才解锁；两个传感器和“同时满足”均为有意保留的要素。」\n\n- 技术材料 · 第5段：「研发人员本次不要求覆盖单压力传感器方案，也不要求覆盖先后独立触发的解锁方式。对这两种方案未提供验证资料。」\n\n**后续可选 · 不列入默认清单**\n\n如果以后希望覆盖其他触发方式，补充哪些技术资料后可以评估更宽的保护范围？\n\n## 技术要点与记载位置\n\n### 双传感器检测的持续按压与手指接近两个条件同时满足才解锁。\n\n依据：技术材料\n\n- 技术材料 · 第4段：「本次方案的核心是持续按压与手指接近两个条件同时满足才解锁；两个传感器和“同时满足”均为有意保留的要素。」\n\n- 技术材料 · 第5段：「研发人员本次不要求覆盖单压力传感器方案，也不要求覆盖先后独立触发的解锁方式。对这两种方案未提供验证资料。」\n\n复核归类为独立权利要求\n\n- 申请稿 · 权利要求1：「所述控制器仅在压力传感器检测到持续按压且接近传感器同时检测到操作者手指位于解锁区域时，向解锁执行器发送解锁信号。」\n\n- 申请稿 · 说明书\\[0001\\]：「本教学方案采用持续按压与接近感应两个条件共同触发解锁。」\n\n- 申请稿 · 说明书\\[0002\\]：「控制器在两项条件同时满足时驱动解锁执行器。」\n\n独权和说明书都记载了双条件共同触发关系。现有技术材料已确认这一取舍，不因其较窄而建议删除传感器或同时满足条件，也不把当前未要求的其他触发方案列为遗漏。\n\n### 持续按压的时间阈值可调整。\n\n依据：技术材料\n\n- 技术材料 · 第6段：「时间阈值可以调整。」\n\n复核归类为从属权利要求\n\n- 申请稿 · 权利要求2：「2. 根据权利要求1所述的装置，其中持续按压时间阈值可调。」\n\n- 申请稿 · 说明书\\[0003\\]：「时间和距离阈值由用户根据使用环境设定。」\n\n时间阈值可调作为从权附加限定，说明书也有对应记载；未把说明书的距离阈值设定等同于权利要求2的时间阈值限定。\n\n### 引导手指位置的凹槽为可选结构。\n\n依据：技术材料\n\n- 技术材料 · 第6段：「引导手指位置的凹槽是可选结构。」\n\n复核归类为从属权利要求\n\n- 申请稿 · 权利要求3：「3. 根据权利要求1所述的装置，其中解锁区域具有用于引导手指位置的凹槽。」\n\n- 申请稿 · 说明书\\[0003\\]：「凹槽用于引导手指放置，作为可选结构。」\n\n凹槽对独权所描述的组合不是明示必选要素，对权利要求3则是必选的附加限定。这与技术材料的可选定位一致。\n\n## 给代理师的沟通清单\n\n本轮暂无必问项。\n\n## 复核范围与限制\n\n模型声明已阅 18/18 个段落。这是阅读声明，不是完整阅读的机械证明。\n\n- 权利要求理解：已执行。 完整阅读权利要求1—3及全部说明书段落，解释了独权组合、两个从权各自增加的限定和说明书细节之间的关系。\n\n- 技术材料对照：已执行。 原始试用已对照全部教学技术说明，双传感器、同时满足、时间阈值可调和可选凹槽均有相应稿件记载。当前取舍无需重复确认；F1仅提示未来目标变化时可另行评估，不将其视为现稿缺陷。\n\n- 文本内部一致性：已执行。 检查已提供文本中的传感器角色、触发关系、阈值和凹槽定位，未发现需要列出的相互矛盾；此项不验证真实装置性能。\n\n- 附图核对：未执行。 材料明确未包含附图，本次也不检查附图本身。\n\n- 现有技术检索：未执行。 未开展现有技术检索或新颖性、创造性评估。\n\n- 最终法律意见：未执行。 未进行最终法律判断、授权概率或 FTO 评估。\n\n- 未执行现有技术检索、新颖性/创造性、FTO 或最终法律结论评估。\n\n- 本版由AI按2026-10-11作者反馈修订原始示例，保留原始阅读声明；不是一次新的前向测试，也不表示全部专业结论已获作者或独立专家验收。\n\n- 本案为提交前的合成教学材料，原始试用声明已阅读指定bundle.json与reading.md中全部18个段落块；本次按作者反馈增加后续策略提示，未补入其他案件或外部证据。\n\n- 稿件未提供附图、实验结果或现有技术检索，无法验证防误开效果、实际装置性能或真实现有技术背景。\n\n- 未开展新颖性、创造性、FTO、充分公开、支持性或最终法律结论评估；一项后续策略提示不等于当前稿件存在缺陷，也不表示可以直接扩大范围、提交或必然授权。\n\n- 结构与逐字引文校验只能验证格式和引用存在，不能证明本次语义分析正确。\n\n## 来源与版本\n\n意见来源：ai\n\n模型：unknown\n\n方法：skill-guided；按作者反馈修订（2026-10-11），非新前向试用；2026-12-16 调整首屏与沟通措辞\n\nSkill 版本：0.1.0-alpha.1\n\n材料包 SHA-256：73b57fa11592e2513934154bed70ff60ad0e2de3479beb65beb56f0e5fc0becf\n\n仅核对版本、结构、逐字引文及可识别的位置标记。引文是否支持意见、技术对照是否充分仍需人工判断。\n\nHTML 报告包含可逐段核对的完整抽取文本。\n", "source_labels": {"draft:p0001": "申请稿 · 第1段", "draft:p0002": "申请稿 · 第2段", "draft:p0003": "申请稿 · 第3段", "draft:p0004": "申请稿 · 权利要求1", "draft:p0005": "申请稿 · 权利要求2", "draft:p0006": "申请稿 · 权利要求3", "draft:p0007": "申请稿 · 第7段", "draft:p0008": "申请稿 · 说明书[0001]", "draft:p0009": "申请稿 · 说明书[0002]", "draft:p0010": "申请稿 · 说明书[0003]", "draft:p0011": "申请稿 · 说明书[0004]", "technical1:p0001": "技术材料 · 第1段", "technical1:p0002": "技术材料 · 第2段", "technical1:p0003": "技术材料 · 第3段", "technical1:p0004": "技术材料 · 第4段", "technical1:p0005": "技术材料 · 第5段", "technical1:p0006": "技术材料 · 第6段", "technical1:p0007": "技术材料 · 第7段"}, "view": {"heading": "技术目标", "goal": "为了防止误开，只有持续按压、手指接近两个条件同时满足，锁扣才会打开。", "excerpts": [{"block_id": "technical1:p0004", "quote": "两个传感器和“同时满足”均为有意保留的要素。"}, {"block_id": "draft:p0004", "quote": "压力传感器检测到持续按压且接近传感器同时检测到操作者手指位于解锁区域时"}], "boundary": "", "action": "本轮暂无必问项", "message": "技术说明已确认这两个条件是有意保留的，当前无需重复询问。以后若想覆盖其他触发方式，可补充材料再评估。", "notes": ""}}</script>
 <script>
 "use strict";
 const data=JSON.parse(document.getElementById("report-data").textContent);
@@ -200,40 +307,63 @@ const $=function(id){return document.getElementById(id);};
 const el=function(tag,text,className){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;};
 const stateLabels={confirmed_issue:"确认问题",risk:"疑似风险",question:"策略确认",performed:"已执行",limited:"部分执行",not_performed:"未执行"};
 const checkLabels={claim_reading:"权利要求理解",technical_alignment:"技术材料对照",internal_consistency:"文本内部一致性",figures:"附图核对",prior_art:"现有技术检索",legal_opinion:"最终法律意见"};
-const priorityLabels={high:"优先讨论",medium:"常规关注",low:"补充确认"};
+const priorityLabels={high:"优先讨论",medium:"常规关注",low:"低优先级"};
 const provenanceLabels={ai:"AI 复核",human:"人工复核",ai_with_human_review:"AI 与人工复核"};
-const locationLabels={independent_claim:"独立权利要求",dependent_claim:"从属权利要求",description:"说明书"};
+const view=data.view;
 const sourceIndex=new Map(),references=new Map();
 let selected=null;
 function paragraph(parent,text,className){parent.append(el("p",text,className));}
+const reader=$("source");
+$("close-source").addEventListener("click",()=>reader.close());
+reader.addEventListener("click",event=>{
+ if(event.target!==reader)return;
+ const box=reader.getBoundingClientRect();
+ if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)reader.close();
+});
+function clearSelection(){
+ if(!selected)return;
+ selected.node.classList.remove("selected");selected.textNode.textContent=selected.text;selected=null;
+}
+$("open-source").addEventListener("click",()=>{
+ clearSelection();$("source-status").textContent="本次复核使用的完整抽取文本";
+ reader.showModal();$("source-body").scrollTop=0;
+});
 function goToEvidence(item){
  const target=sourceIndex.get(item.block_id);if(!target)return;
- if(selected){selected.node.classList.remove("selected");selected.textNode.textContent=selected.text;}
+ clearSelection();
  target.node.classList.add("selected");
  const start=target.text.indexOf(item.quote);
  target.textNode.replaceChildren(document.createTextNode(target.text.slice(0,start)),el("mark",item.quote),document.createTextNode(target.text.slice(start+item.quote.length)));
  selected=target;
+ $("source-status").textContent="已定位 "+target.label+" · 高亮部分为逐字引文";
+ reader.showModal();
  const body=$("source-body"),mark=target.textNode.querySelector("mark");
  const headerHeight=target.heading.getBoundingClientRect().height;
- body.scrollTop+=mark.getBoundingClientRect().top-body.getBoundingClientRect().top-headerHeight-14;
- if(window.matchMedia("(max-width:900px)").matches)$("source").scrollIntoView({block:"start"});
- $("source-status").textContent="已定位 "+target.label+"（"+item.block_id+"）；高亮为逐字引文。";
+ // Show the paragraph label when it fits. For long blocks keep the quotation in view.
+ const fromTop=target.node.getBoundingClientRect().top;
+ const highlight=mark.getBoundingClientRect();
+ const room=body.clientHeight-headerHeight;
+ const top=highlight.bottom-fromTop<room-18?fromTop:highlight.top;
+ body.scrollTop+=top-body.getBoundingClientRect().top-headerHeight-Math.max(6,Math.min(100,(room-(highlight.bottom-top))/3));
 }
-function evidence(items){
+function evidence(items,excerpt=false){
  const row=el("div",undefined,"citations");
  items.forEach(function(item){
   const target=sourceIndex.get(item.block_id),key=JSON.stringify([item.block_id,item.quote]);
   if(!references.has(key))references.set(key,{number:references.size+1,item:item,source:target});
   const ref=references.get(key),button=el("button",undefined,"cite");button.type="button";
   button.append(el("span","["+ref.number+"]","cite-number"),document.createTextNode(target.label));
-  button.title=item.block_id+"：「"+item.quote+"」";button.setAttribute("aria-label","核对 "+target.label+"，"+item.block_id+"："+item.quote);
+  if(excerpt)button.append(el("q",item.quote));
+  button.title=target.label+"：「"+item.quote+"」";button.setAttribute("aria-label","核对 "+target.label+"："+item.quote);
   button.addEventListener("click",function(){goToEvidence(item);});row.append(button);
  });return row;
 }
 document.title=bundle.case.title+" · 专利第二意见";
 $("case-title").textContent=bundle.case.title;
-$("finding-count").textContent=review.findings.length?"本轮提出 "+review.findings.length+" 项沟通发现":"本轮未形成需沟通的发现";
-$("origin-label").textContent=bundle.case.origin==="synthetic"?"合成教学案例":"用户提供材料";
+const optionalFindings=review.findings.filter(function(f){return f.status==="question"&&f.priority==="low";}).length;
+const coreFindings=review.findings.length-optionalFindings;
+$("finding-count").textContent=[coreFindings?coreFindings+" 项重点":"",optionalFindings?optionalFindings+" 项可选":""].filter(Boolean).join(" · ");
+$("origin-label").textContent=(bundle.case.origin==="synthetic"?"合成教学案例":"用户提供材料")+" · "+provenanceLabels[review.provenance.reviewer_kind];
 const metaItems=[["复核对象","中国 · 发明专利申请稿"],["程序阶段",bundle.case.stage==="pre-filing"?"提交前草稿":"程序阶段未确认"],["意见来源",provenanceLabels[review.provenance.reviewer_kind]],["材料建立",bundle.created_at.slice(0,10)]];
 metaItems.forEach(function(item){const pair=el("div");pair.append(el("dt",item[0]),el("dd",item[1]));$("meta").append(pair);});
 const technicalCount=bundle.documents.filter(function(doc){return doc.role!=="application_draft";}).length;
@@ -244,50 +374,152 @@ bundle.documents.forEach(function(doc){
  const heading=el("h3",undefined,"document-heading");heading.append(el("strong",label),el("span",doc.filename));$("source-body").append(heading);
  doc.blocks.forEach(function(block,index){
   const node=el("div",undefined,"source-block"),id=el("span",undefined,"block-id");
-  id.append(el("span","第 "+(index+1)+" 段"),el("code",block.id));node.append(id);
+  const readableLabel=data.source_labels&&data.source_labels[block.id]||label+" · 第"+(index+1)+"段";
+  id.append(el("span",readableLabel));node.dataset.blockId=block.id;node.append(id);
   const textNode=el("p",block.text,"source-text");node.append(textNode);
-  sourceIndex.set(block.id,{node:node,textNode:textNode,text:block.text,label:label+" · 第"+(index+1)+"段",filename:doc.filename,heading:heading});
+  sourceIndex.set(block.id,{node:node,textNode:textNode,text:block.text,label:readableLabel,filename:doc.filename,heading:heading});
   $("source-body").append(node);
  });
 });
-paragraph($("overview-content"),review.overview.summary,"summary");
-if(review.overview.key_limitations.length)paragraph($("overview-content"),"关键限定与理解要点","subheading");
+$("brief-heading").textContent=view.heading;
+const brief=$("brief");
+paragraph(brief,view.goal,"summary");
+if(view.boundary)paragraph(brief,view.boundary,"subtle");
+view.excerpts.forEach(function(item){
+ const line=el("div",undefined,"brief-line");line.append(evidence([item],true));$("excerpt-list").append(line);
+});
+if(!view.excerpts.length){
+ $("excerpts").classList.add("no-quotes");$("excerpts").querySelector("h2").textContent="材料原文";
+}
+const action=el("div",undefined,"brief-action"+(view.notes?"":" no-ask"));
+action.append(el("strong",view.action));paragraph(action,view.message);brief.append(action);
+if(view.notes){const link=el("a","编辑沟通清单 →","discussion-link");link.href="#communication";action.append(link);}
+const keyDetails=el("details",undefined,"section-details");keyDetails.id="key-details";
+keyDetails.append(el("summary",review.overview.key_limitations.length?"稿件解读与 "+review.overview.key_limitations.length+" 项关键限定":"稿件解读"));
+if(review.overview.focus)paragraph(keyDetails,review.overview.summary,"summary");
 const keyLimits=el("ol",undefined,"limitations-list");
 review.overview.key_limitations.forEach(function(item){const li=el("li");paragraph(li,item.text);li.append(evidence(item.evidence));keyLimits.append(li);});
-$("overview-content").append(keyLimits);
+if(review.overview.key_limitations.length||review.overview.focus){keyDetails.append(keyLimits);$("overview-content").append(keyDetails);}
 if(!review.findings.length){
  const empty=el("div",undefined,"empty");empty.append(el("strong","本轮未形成需沟通的发现"));
  paragraph(empty,"这不等于通过全部检查或可以提交。请继续查看材料范围和未执行事项。");$("findings-content").append(empty);
 }
 function opinionRow(label,text,className){
  const row=el("div",undefined,"opinion-row"+(className?" "+className:"")),content=el("div");
- paragraph(content,text);paragraph(row,label);row.append(content);return{row:row,content:content};
+ // Only break at complete sentences. Preserve all source strings verbatim.
+ const parts=text.split(/(?<=。)(?![”」』）])/u);
+ let group="";
+ for(const part of parts){
+  if(group.length>=48&&part){paragraph(content,group);group="";}
+  group+=part;
+ }
+ if(group)paragraph(content,group);
+ paragraph(row,label);row.append(content);return{row:row,content:content};
 }
 review.findings.forEach(function(f){
  const card=el("article",undefined,"finding"),tags=el("div",undefined,"tags");
- tags.append(el("span",stateLabels[f.status],"tag "+f.status),el("span",priorityLabels[f.priority],"priority"));
+ tags.append(el("span",stateLabels[f.status],"tag "+f.status),el("span",priorityLabels[f.priority]+(f.status==="question"&&f.priority==="low"?" · 后续可选":""),"priority"));
  const heading=el("div",undefined,"finding-heading");heading.append(el("span",f.id,"finding-number"),el("h3",f.title));card.append(tags,heading);
- const body=el("div",undefined,"finding-body"),observation=opinionRow("观察",f.observation);observation.content.append(evidence(f.evidence));body.append(observation.row);
- body.append(opinionRow("可能影响",f.impact).row,opinionRow("合理解释",f.alternative_explanation).row);
- const details=el("details");details.append(el("summary","展开逐字依据"));
- f.evidence.forEach(function(item){details.append(el("blockquote",sourceIndex.get(item.block_id).label+"（"+item.block_id+"）：「"+item.quote+"」"));});
- body.append(details,opinionRow("建议确认",f.question,"question-row").row);card.append(body);$("findings-content").append(card);
+ const body=el("div",undefined,"finding-body"),observation=opinionRow("观察",f.observation,"observation");body.append(observation.row);
+ const refs=el("details",undefined,"evidence-details");
+ refs.append(el("summary","逐字依据（"+f.evidence.length+" 处）"));
+ const details=el("details",undefined,"finding-details");details.append(el("summary","可能影响与其他解释"));
+ details.append(opinionRow("可能影响",f.impact).row,opinionRow("合理解释",f.alternative_explanation).row);
+ f.evidence.forEach(function(item){refs.append(evidence([item],true));});
+ const discuss=el("a","前往沟通清单 →","discussion-link");discuss.href="#communication";
+ body.append(details,refs);card.append(body);
+ if(f.status==="question"&&f.priority==="low"){
+  const extra=el("details",undefined,"section-details");extra.append(el("summary","后续可选 · "+f.title.replace(/^后续可选：/,"")));
+  paragraph(body,"不列入默认清单。"+f.question,"subtle");extra.append(card);$("findings-content").append(extra);
+ }else{body.append(discuss);$("findings-content").append(card);}
 });
 review.technical_map.forEach(function(point){
  const card=el("article",undefined,"mapping");card.append(el("h3",point.point));
  paragraph(card,point.basis==="technical_material"?"依据：技术材料":"依据：仅申请稿，原始技术目标未确认","basis");card.append(evidence(point.source_evidence));
  const table=el("table",undefined,"location-table");table.setAttribute("aria-label",point.point+"的记载位置");const tbody=el("tbody");
  point.locations.forEach(function(location){
-  const row=el("tr"),head=el("th",locationLabels[location.kind]);head.scope="row";const cell=el("td");
-  paragraph(cell,location.label);cell.append(evidence(location.evidence));row.append(head,cell);tbody.append(row);
+  location.evidence.forEach(function(item){
+   const row=el("tr"),head=el("th");head.scope="row";head.append(evidence([item]));
+   if(location.classification)paragraph(head,location.classification,"subtle");
+   const cell=el("td");paragraph(cell,"「"+item.quote+"」");row.append(head,cell);tbody.append(row);
+  });
  });
  if(point.locations.length){table.append(tbody);card.append(table);}
  paragraph(card,point.note,"subtle");$("mapping-content").append(card);
 });
 if(!review.technical_map.length)paragraph($("mapping-content"),"本轮未列出技术要点映射。","subtle");
-const notes=review.findings.map(function(f){return f.id+" · "+f.title+"\n"+f.question+"\n依据：\n"+f.evidence.map(function(e){return e.block_id+"：「"+e.quote+"」";}).join("\n");}).join("\n\n")||"本轮没有待沟通条目，可根据保护目标补充。";
-$("notes").value=notes;$("print-notes").textContent=notes;
-$("notes").addEventListener("input",function(){$("print-notes").textContent=$("notes").value;});
+const notes=$("notes");
+notes.value=view.notes;
+notes.placeholder=view.notes?"清单已清空，可补充问题。":"本轮暂无必问项，可自行补充。";
+function syncNotes(){
+ const empty=!notes.value.trim();
+ $("print-notes").textContent=empty?emptyNotes():notes.value;
+ $("word-questions").disabled=empty;
+ $("word-questions").textContent=empty?"清单为空，暂不生成沟通单":"导出代理师沟通单 .docx";
+ $("copy-notes").disabled=empty;$("download-notes").disabled=empty;
+ $("action-status").textContent="";
+}
+function emptyNotes(){return view.notes?"清单已清空。":"本轮暂无必问项。";}
+syncNotes();notes.addEventListener("input",syncNotes);
+review.findings.filter(f=>!(f.status==="question"&&f.priority==="low")).forEach(function(f){
+ paragraph($("communication-evidence"),"原始意见 "+f.id+" · "+f.title);
+ $("communication-evidence").append(evidence(f.evidence));
+});
+if(!view.notes)$("note-sources").remove();
+if(view.notes)paragraph($("communication-evidence"),"引用对应原始意见，编辑清单不会改变引用。","subtle");
+// DOCX uses the same XML parts as the CLI. All filenames are fixed ASCII.
+// A stored ZIP keeps downloads local and works from a standalone file:// page.
+function wordBytes(kind,value){
+ const plan=data.word, [before,after]=plan[kind];
+ const literal=value.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]/gu,"\ufffd")
+  .replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+  .replace(/\r\n?|\n/g,'</w:t><w:br/><w:t xml:space="preserve">')
+  .replaceAll("\t",'</w:t><w:tab/><w:t xml:space="preserve">');
+ const files={...plan.parts,"word/document.xml":before+literal+after};
+ const enc=new TextEncoder(),parts=[],directory=[];
+ const table=Uint32Array.from({length:256},(_,i)=>{
+  for(let j=0;j<8;j++)i=(i>>>1)^((i&1)?0xedb88320:0);return i;
+ });
+ const u16=n=>[n&255,(n>>>8)&255],u32=n=>[...u16(n),...u16(n>>>16)];
+ let offset=0,dirSize=0;
+ for(const [path,content] of Object.entries(files)){
+  const name=enc.encode(path),body=enc.encode(content);
+  if(offset+body.length>0x7fffffff)throw Error("Word file too large");
+  let crc=0xffffffff;
+  for(const b of body)crc=(crc>>>8)^table[(crc^b)&255];
+  const fields=[...u16(20),...u16(0),...u16(0),...u16(0),...u16(33),...u32(~crc),
+   ...u32(body.length),...u32(body.length),...u16(name.length),...u16(0)];
+  const header=new Uint8Array([...u32(0x04034b50),...fields,...name]);
+  const entry=new Uint8Array([...u32(0x02014b50),...u16(20),...fields,...u16(0),...u16(0),
+   ...u16(0),...u32(0),...u32(offset),...name]);
+  parts.push(header,body);directory.push(entry);offset+=header.length+body.length;dirSize+=entry.length;
+ }
+ const count=directory.length;
+ const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(count),...u16(count),
+  ...u32(dirSize),...u32(offset),...u16(0)]);
+ return new Blob([...parts,...directory,end]);
+}
+function exportWord(kind){
+ const external=kind==="questions",empty=!notes.value.trim();
+ if(external&&empty)return;
+ const label=external?"代理师沟通单":"内部复核报告";
+ try{
+  download(wordBytes(kind,empty?emptyNotes():notes.value),bundle.case.id+"-"+label+".docx",
+   "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+  $("action-status").textContent=label+"已请求下载。请在分享前核对文件内容。";
+ }catch(error){$("action-status").textContent="生成 Word 失败，当前文字仍在。请先复制清单或下载 Markdown。";}
+}
+$("word-questions").addEventListener("click",()=>exportWord("questions"));
+$("word-report").addEventListener("click",()=>exportWord("report"));
+
+function currentMarkdown(){
+ if(notes.value===view.notes)return data.markdown;
+ const heading="## 给代理师的沟通清单\n\n",start=data.markdown.indexOf(heading)+heading.length;
+ const end=data.markdown.indexOf("\n\n## 复核范围与限制",start);
+ // Indented plain text keeps arbitrary edits (including HTML and links) inert.
+ const content=notes.value.trim()?notes.value.split("\n").map(line=>"    "+line).join("\n"):emptyNotes();
+ return data.markdown.slice(0,start)+content+data.markdown.slice(end);
+}
 function download(text,name,type){
  const url=URL.createObjectURL(new Blob([text],{type:type})),link=el("a");link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
  setTimeout(function(){URL.revokeObjectURL(url);},1000);
@@ -297,17 +529,22 @@ $("copy-notes").addEventListener("click",async function(){
  catch(error){$("notes").focus();$("notes").select();$("action-status").textContent="浏览器未允许自动复制，已选中清单，请按 Ctrl+C 或使用系统复制。";}
 });
 $("download-notes").addEventListener("click",function(){download($("notes").value,bundle.case.id+"-questions.txt","text/plain;charset=utf-8");$("action-status").textContent="已发起编辑后清单的下载。";});
-$("download-report").addEventListener("click",function(){download(data.markdown,bundle.case.id+"-report.md","text/markdown;charset=utf-8");$("action-status").textContent="已发起原始报告下载；当前清单编辑请单独导出。";});
+$("download-report").addEventListener("click",function(){download(currentMarkdown(),bundle.case.id+"-report.md","text/markdown;charset=utf-8");$("action-status").textContent="已发起完整报告下载，包含当前沟通清单。";});
 let printDetails=null;
 window.addEventListener("beforeprint",function(){
  if(printDetails)return;
  printDetails=Array.from(document.querySelectorAll("details")).map(function(node){const state={node:node,open:node.open};node.open=true;return state;});
- $("print-notes").textContent=$("notes").value;
+ syncNotes();
 });
 window.addEventListener("afterprint",function(){if(printDetails)printDetails.forEach(function(state){state.node.open=state.open;});printDetails=null;});
 $("print-report").addEventListener("click",function(){window.print();});
 paragraph($("scope-content"),"模型声明已阅 "+validation.declared_reviewed_blocks+" / "+validation.total_blocks+" 个段落。这是阅读声明，不是完整阅读的机械证明。","subtle");
-if(validation.unreviewed_blocks.length)paragraph($("scope-content"),"部分复核：未声明阅读 "+validation.unreviewed_blocks.join("、"),"scope-warning");
+review.checks.filter(function(check){return check.status==="limited";}).forEach(function(check){paragraph($("scope-summary"),checkLabels[check.id]+"：部分执行。"+check.note,"scope-warning");});
+const notPerformed=review.checks.filter(function(check){return check.status==="not_performed";}).map(function(check){return checkLabels[check.id];});
+paragraph($("scope-summary"),"本轮未执行："+notPerformed.join("、")+"。","subtle");
+if(!technicalCount)paragraph($("scope-summary"),"未提供技术材料，无法判断原始发明是否完整写入申请稿。","subtle");
+if(validation.unreviewed_blocks.length)paragraph($("scope-summary"),"部分复核：未声明阅读 "+validation.unreviewed_blocks.map(function(id){return sourceIndex.get(id).label;}).join("、"),"scope-warning");
+validation.warnings.forEach(function(text){paragraph($("scope-summary"),text,"subtle");});
 const checks=el("div",undefined,"checks");
 review.checks.forEach(function(check){
  const card=el("div",undefined,"check"),title=el("div",undefined,"check-title");
@@ -322,14 +559,16 @@ paragraph(provenance,"方法："+review.provenance.method+" · 材料建立时�
 paragraph(provenance,"材料包 SHA-256："+bundle.bundle_sha256);
 paragraph(provenance,"已校验 "+validation.citations_checked+" 处引用。"+validation.meaning);$("scope-content").append(provenance);
 references.forEach(function(ref){
- const li=el("li");li.append(el("strong",ref.source.label+" · "+ref.source.filename+" "),el("code",ref.item.block_id));paragraph(li,"「"+ref.item.quote+"」");$("reference-list").append(li);
+ const li=el("li");li.append(el("strong",ref.source.label+" · "+ref.source.filename));paragraph(li,"「"+ref.item.quote+"」");$("reference-list").append(li);
 });
 const navLinks=Array.from(document.querySelectorAll(".nav a"));
 function updateNavigation(){
  let current="overview";document.querySelectorAll("main>.section").forEach(function(section){if(section.getBoundingClientRect().top<=130)current=section.id;});
+ if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-3)current="scope";
  navLinks.forEach(function(link){if(link.hash==="#"+current)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");});
 }
 window.addEventListener("scroll",updateNavigation,{passive:true});
+updateNavigation();
 </script>
 </body>
 </html>
